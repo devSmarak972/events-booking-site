@@ -104,8 +104,7 @@ export function createRoom(canvas) {
     const s = archPath(new THREE.Shape(), w, 1, sp, top); s.holes.push(archPath(new THREE.Path(), w - th, 1.0, sp, top - th));
     add(new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.06, bevelSegments: 2, curveSegments: 30 }), mat, 0, 0, -1.5);
   });
-  // key block and side columns
-  add(new THREE.TorusGeometry(0.5, 0.11, 10, 28), gold, 0, 6.34, -1.2); add(new THREE.SphereGeometry(0.36, 20, 16), plaster, 0, 6.34, -1.25);
+  // side columns
   [-1, 1].forEach((s) => {
     add(cyl(.34, .38, 4.6, 18), plaster, s * 6.1, 3.1, -1.1); add(box(.95, .3, .95), gold, s * 6.1, 5.5, -1.1); add(box(1, .8, 1), plaster, s * 6.1, .5, -1.1);
     for (let i = 0; i < 3; i++) add(new THREE.TorusGeometry(.36, .05, 8, 24), gold, s * 6.1, 1.1 + i * 2.05, -1.1).rotation.x = Math.PI / 2;
@@ -245,8 +244,8 @@ export function createRoom(canvas) {
   function amp(x, z, ry, s) { const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; g.scale.setScalar(s); st.add(g); add(box(1, .95, .45), black, 0, .5, 0, g); add(box(.86, .6, .02), lam(0xffffff, { map: grille }), 0, .42, .235, g); add(box(.86, .16, .02), std(0xd9c8a0), 0, .84, .235, g); for (let i = 0; i < 6; i++) { const k = add(cyl(.028, .028, .05, 10), black, -.33 + i * .12, .84, .26, g); k.rotation.x = Math.PI / 2; } add(new THREE.SphereGeometry(.025, 8, 8), new THREE.MeshBasicMaterial({ color: 0xff4a30 }), .37, .84, .25, g); }
   amp(-3.3, -5, .25, 1.1); amp(3.2, -5, -.25, 1.25);
   function cable(pts, color) { add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((q) => V(...q))), 70, .022, 6), std(color, { roughness: .5 }), 0, 0, 0, st); }
-  cable([[-3.3, .3, -4.7], [-3, .03, -4.2], [-3.6, .03, -3.2], [-2.6, .03, -2.4], [-1.6, .03, -2.9], [-1.5, .4, -3], [-1.5, .95, -3]], 0xe23b28);
-  cable([[3.2, .3, -4.7], [3.6, .03, -4], [2.7, .03, -3.3], [3.2, .03, -2.3], [2.1, .03, -2.5], [2, .6, -3.2], [2.05, .95, -3.2]], 0xf0b04a);
+  cable([[-3.3, .3, -4.7], [-3, .03, -4.2], [-3.6, .03, -3.2], [-2.6, .03, -2.4], [-1.6, .03, -2.9], [-1.5, .03, -3]], 0xe23b28);
+  cable([[3.2, .3, -4.7], [3.6, .03, -4], [2.7, .03, -3.3], [3.2, .03, -2.3], [2.1, .03, -2.5], [2, .03, -3.2]], 0xf0b04a);
   cable([[.05, .04, -1.92], [.3, .03, -1.7], [.9, .03, -1.4], [1.6, .03, -1.9], [3, .03, -1.2], [4.6, .03, -1.6], [5.6, .03, -3]], 0x2f8ab0);
   cable([[-1.5, .03, -1.7], [-2.4, .03, -1.2], [-3.2, .03, -1.7], [-4.4, .03, -1.3], [-5.5, .03, -2.4]], 0x2c8f6a);
   function micStand(x, z, h, bare) { add(cyl(.016, .016, h, 8), steel, x, h / 2, z, st); add(cyl(.17, .2, .05, 20), black, x, .03, z, st); if (bare) return; const m = add(cyl(.026, .02, .18, 10), black, x, h + .04, z - .05, st); m.rotation.x = 1.2; add(new THREE.SphereGeometry(.052, 14, 10), steel, x, h + .07, z - .15, st); }
@@ -382,7 +381,7 @@ export function createRoom(canvas) {
   const stacked = group(1.1, 1.06 + 1.28, -1.5); [0, 1, 2].forEach((i) => { const m = add(new THREE.TorusGeometry(.2 - i * .02, .03, 8, 26), std([0xe23b28, 0x2f8ab0, 0xf0b04a][i], { roughness: .5 }), -.3 + i * .3, .05, 0, stacked); m.rotation.x = Math.PI / 2; });
   // one cable across the stage, with its jack
   const cablePath = new THREE.CatmullRomCurve3([[-6, 1.1, -1.2], [-4.4, 1.1, -.8], [-3.2, 1.1, -1.3], [-2, 1.1, -.75], [-1, 1.1, -1.4], [-.2, 1.1, -.9], [.6, 1.1, -1.3], [.35, 1.12, -1.75], [.03, 1.3, -1.92], [.02, 2.3, -1.9], [0, 2.5, -1.92]].map((q) => V(...q)));
-  const cableM = add(new THREE.TubeGeometry(cablePath, 260, .03, 8), std(0xe23b28, { roughness: .45 }));
+  const cableM = add(new THREE.TubeGeometry(cablePath, 260, .02, 8), std(0xe23b28, { roughness: .45 }));
   const jack = group(0, 0, 0); add(cyl(.045, .03, .16, 12), rubber, 0, -.02, 0, jack); add(cyl(.05, .05, .16, 14), chrome, 0, .13, 0, jack); add(cyl(.026, .026, .2, 12), gold, 0, .3, 0, jack); add(new THREE.ConeGeometry(.026, .07, 12), gold, 0, .43, 0, jack);
   // microphone on its clip, big enough to look at
   const micG = group(0, 2.52, -1.95); (function () {
@@ -505,7 +504,7 @@ export function createRoom(canvas) {
   function aim(x, ax, y, z) { dir.set(ax - x.root.position.x, y - x.root.position.y + .32, z - x.root.position.z).normalize(); x.pivot.quaternion.copy(q1.setFromUnitVectors(down, dir)); }
   function hall(s, t) {
     const { house, open, energy, hit, stageUp } = s, out = s.out;
-    hemi.intensity = mix(.16, 1.9, house) + (s.fill || 0); hemi.color.setRGB(1, mix(.72, .93, house), mix(.62, .84, house));
+    hemi.intensity = mix(.24, 1.9, house) + (s.fill || 0); hemi.color.setRGB(1, mix(.72, .93, house), mix(.62, .84, house));
     globes.forEach((g) => g.material.color.setRGB(mix(.34, 1, house), mix(.16, .9, house), mix(.1, .7, house)));
     lampShades.forEach((l, i) => { const k = .82 + .18 * Math.sin(t * 6 + i * 2) * Math.sin(t * 2.3 + i); l.material.color.setRGB(k, .68 * k, .34 * k); });
     scene.fog.color.lerpColors(darkFog, warmFog, house); scene.fog.density = mix(.016, .004, house); renderer.setClearColor(scene.fog.color);

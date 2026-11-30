@@ -19,7 +19,7 @@ npm test        # same as: node tests/logic.test.js
 
 ## What works
 
-- **Dates** are generated for the next 28 days in Chicago time. A show disappears once it has started. Mondays, Dec 24, Dec 25 and Jan 1 are dark. The test runs every day of a year at four times of day and asserts no past event.
+- **Dates** are generated for the next 28 days in Chicago time. A show disappears once it has started. The hall is closed on Mondays, Dec 24, Dec 25 and Jan 1. The test runs every day of a year at four times of day and asserts no past event.
 - **Browse** by kind of night and by date. An empty day names the next night.
 - **Seating plan** with eleven tables of four, nine bar stools and sixty standing places. Every seat is a real button with its price and its distance from the microphone. A sightline shows on hover and focus. Suppers and classes only sell tables. "Seat us together" picks the closest free group.
 - **Hold timer** of eight minutes. It survives a reload and releases the places when it runs out.
@@ -29,20 +29,21 @@ npm test        # same as: node tests/logic.test.js
 
 ## The motion
 
+One Three.js hall, one canvas. It moves to whichever of three places is on screen, so every drawn scene has the same light and the same hand. Reading text, prices and buttons never move. Headings finish within 400 ms.
+
 | Where | What it does |
 | --- | --- |
-| Opening (sticky, 560vh) | A Three.js hall. House lights drop, footlights come up, a velvet curtain opens on a four-piece band, par cans snap on one at a time and sweep through haze, the crowd stands and puts its hands up, the camera moves over their heads, ticket confetti falls and the house lights come back. The marquee drops its letters and slides new ones in along the rails, one by one, for the next act, its times and its price. A cue caller names each cue. |
-| Poster wall | Each bill is pasted up from the top with the paper roll running down the sheet. Sheets flap with scroll speed. Filters rearrange the wall with Flip. |
-| Seating plan | Tables roll in and chairs fly off a stack by the side door. The slip prints out. |
-| Load-in | One red cable runs the height of the section with a jack plug at its head, through five pieces of gear: a flight case opens, a mic stands up, a wedge thumps with its LEDs, a ticket roll spins, a par can swings. |
-| Supper (sticky, 420vh) | A lazy Susan seen from above turns one course at a time. Plates stay upright. The candle flickers. |
-| Light desk | Scroll rides six faders over a small stage until you touch one, then they are yours. |
-| House rules | The reel turns and pays out tickets that tear off at their perforations. |
-| Street | Dusk falls, windows come on in random order, the marquee lists the next three shows and the train crosses the elevated track. |
-| Footer | The ghost light. Its pool follows the pointer. |
-| Everywhere | The navigation is a mixing desk scribble strip. Its fader tracks the page. |
+| Opening | Scroll runs the show: house lights out, curtain, lamps through haze, crowd up, ticket confetti, house lights back. The marquee drops its letters and slides the next ones onto the rails. |
+| Poster wall | Sheets of different sizes over torn older bills. Each rolls down the wall as it comes up from the bottom edge, a spot walks the wall, and the filters rearrange the sheets with Flip. |
+| Seating plan | Tables and chairs are set out, and a spot walks down the floor. |
+| A concert day | The same hall at 2, 4, 5, 7 and 8 pm: road cases, a cable run to the microphone, a monitor with a live meter, the ticket roll as the crowd walks in, then house lights down. The run sheet marks the hour. |
+| Supper club | A lazy Susan turns one course at a time and the menu marks it. |
+| Lighting class | Six faders drive the lamps in the hall. Scroll rides them until you touch one. |
+| House rules | The ticket reel turns beside the strip. |
+| Street and footer | The front of the hall with its next three shows on the marquee, then the ghost light on the empty stage. |
+| Everywhere | The header is a mixing desk scribble strip with a fader that tracks the page. |
 
-Libraries from jsDelivr at exact versions: GSAP 3.13.0 (ScrollTrigger, SplitText, Flip), Lenis 1.1.13, Three.js 0.170.0. With reduced motion nothing is pinned or hidden and the room is a still. Without WebGL or the CDN a drawn room stands in. Without JavaScript the bills and rules are still readable.
+Libraries from jsDelivr at exact versions: GSAP 3.13.0 (ScrollTrigger, SplitText, Flip), Lenis 1.1.13, Three.js 0.170.0. With reduced motion nothing is pinned or hidden and each scene is a still. Without WebGL or the CDN a drawn room stands in. Without JavaScript the bills and rules are still readable.
 
 ## Files
 
@@ -51,9 +52,9 @@ index.html
 css/style.css
 js/logic.js     pure rules: dates, seats, holds, totals, waitlist, code
 js/posters.js   twelve posters
-js/art.js       plan, gear, supper table, rig, reel, street
+js/art.js       seating plan and ticket reel
 js/booking.js   wall, plan and slip
-js/room.js      the Three.js hall
+js/room.js      the Three.js hall and street
 js/motion.js    scroll motion
 tests/logic.test.js
 ```

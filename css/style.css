@@ -36,7 +36,7 @@ a { color: inherit; }
 
 /* the scribble strip of a mixing desk, with a fader that shows where you are. It tucks away while you read down. */
 .strip { position: fixed; inset: 0 0 auto 0; z-index: 60; height: var(--strip); background: #2b2730; box-shadow: 0 2px 0 #4c4652, 0 10px 24px rgba(20,6,18,.35); transition: transform .3s; }
-.strip.away:not(:focus-within) { transform: translateY(-118%); }
+.strip.away:not(:focus-within) { transform: translateY(-140%); }
 .strip-rail { position: absolute; left: 0; right: 0; bottom: -4px; height: 5px; background: #0d0a10; }
 .strip-cap { position: absolute; left: 0; bottom: -9px; width: 40px; height: 22px; border-radius: 3px; background: linear-gradient(90deg, #8d8791, #e9e6ea 14%, #a19ba5 46%, #17131a 47%, #17131a 53%, #a19ba5 54%, #e9e6ea 86%, #777); box-shadow: 0 3px 5px rgba(0,0,0,.5); }
 .strip nav { height: 100%; display: flex; align-items: center; gap: 16px; padding: 0 var(--gut); }
@@ -53,7 +53,7 @@ a { color: inherit; }
 .motion .hero-stage { position: sticky; top: 0; }
 .hero-still, .hero-room { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero-room { opacity: 0; transition: opacity .6s; }
-.room-on .hero-room { opacity: 1; }
+.room-on .hero-room { opacity: 1; } .room-on .hero-still { display: none; }
 .board { position: absolute; left: var(--gut); top: calc(var(--strip) + 34px); width: min(33vw, 500px); }
 .sign { position: relative; transform-origin: 50% -40px; }
 .sign::before, .sign::after { content: ''; position: absolute; top: -120px; height: 130px; width: 8px; background: repeating-linear-gradient(#3a2a2e 0 10px, #8d7a70 10px 14px); left: 12%; }
@@ -126,7 +126,7 @@ a { color: inherit; }
 .none { font-size: 1.4rem; font-weight: 600; max-width: 48ch; }
 
 /* ---------- seats ---------- */
-.seats { color: #fff6e2; background: radial-gradient(80% 60% at 40% 30%, rgba(255,214,140,.3), transparent 70%), linear-gradient(transparent 60%, rgba(0,20,16,.45)), repeating-linear-gradient(90deg, rgba(0,0,0,.28) 0 2px, rgba(255,255,255,.07) 2px 5px, transparent 5px 92px), #14654f; padding: clamp(56px, 6vw, 90px) var(--gut) 90px; overflow: clip; }
+.seats { color: #fff6e2; background: radial-gradient(80% 60% at 40% 30%, rgba(255,214,140,.1), transparent 70%), linear-gradient(transparent 60%, rgba(0,20,16,.45)), repeating-linear-gradient(90deg, rgba(0,0,0,.28) 0 2px, rgba(255,255,255,.04) 2px 5px, transparent 5px 92px), #0f5443; padding: clamp(56px, 6vw, 90px) var(--gut) 90px; overflow: clip; }
 .seats-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: end; margin-bottom: 36px; }
 .night label { display: block; font-weight: 700; }
 .night select, .slip { color: var(--ink); }
@@ -136,7 +136,7 @@ a { color: inherit; }
 .plan { position: relative; aspect-ratio: 1000/760; box-shadow: 0 26px 40px rgba(0,20,14,.5); }
 .plan-art { width: 100%; height: 100%; overflow: visible; }
 .plan-word { font: 900 30px var(--display); }
-.plan-small { font: 800 23px var(--display); fill: #1d0c14; }
+.plan-small { font: 800 24px var(--display); fill: #fff; stroke: #4a2014; stroke-width: 5px; paint-order: stroke; }
 .plan-num { font: 900 20px var(--display); fill: var(--ink); }
 .standers ellipse { fill: none; stroke: #8f4a48; stroke-width: 1.6; }
 .standers circle { fill: none; stroke: #8f4a48; stroke-width: 1.6; }
@@ -188,7 +188,7 @@ a { color: inherit; }
 .inside-stage, .outside-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: radial-gradient(90% 80% at 62% 40%, #e2a08a, #8a4a44 60%, #3a1c22); }
 .inside-stage canvas, .outside-stage canvas, .inside-stage img, .outside-stage img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 1; object-fit: cover; }
 .part { position: relative; }
-.part:nth-of-type(1) { margin-top: -100svh; }
+.part-day, .part-visit { margin-top: -100svh; }
 .hold { position: sticky; top: 0; min-height: 100svh; display: flex; align-items: center; padding: calc(var(--strip) + 16px) var(--gut) 24px; }
 .motion .part-day { height: 440vh; } .motion .part-supper { height: 320vh; } .motion .part-desk { height: 220vh; } .motion .part-visit { height: 260vh; } .motion .part-foot { height: 160vh; }
 .paper-card { width: min(37vw, 520px); padding: 30px 32px 32px; color: var(--ink); background: linear-gradient(100deg, rgba(255,255,255,.5), transparent 30% 60%, rgba(90,40,20,.12)), #f8f1df; box-shadow: 0 2px 0 #d8caa8, 0 24px 40px rgba(20,4,8,.5); rotate: -.6deg; }
@@ -224,7 +224,7 @@ a { color: inherit; }
 
 /* ---------- footer ---------- */
 .foot { color: #f9ecd2; }
-.foot .hold { align-items: flex-end; padding-bottom: 40px; background: linear-gradient(transparent 55%, rgba(22,6,12,.82) 88%); }
+.foot .hold { align-items: flex-end; padding-bottom: 40px; background: linear-gradient(transparent 35%, rgba(22,6,12,.88) 66%); }
 .foot-in { width: 100%; } .foot-in p { text-shadow: 0 0 14px #1a0a10, 0 0 4px #1a0a10; }
 .foot-in .foot-name { font: 900 clamp(2.9rem, 12.6vw, 15rem)/.84 var(--display); letter-spacing: -.02em; margin: 0 0 18px -.04em; color: #f3cf78; white-space: nowrap; text-shadow: none; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 0 26px; } .foot-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-shadow: 0 0 14px #1a0a10; }
