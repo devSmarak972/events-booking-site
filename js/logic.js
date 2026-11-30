@@ -11,37 +11,37 @@
   var MAX_SEATS = 6;
   var HOLD_MS = 8 * 60 * 1000;
   var STANDING = 60;
-  // shortcut: one fixed rate per kind of event, replace with a tax table before anyone is charged
-  var TAX = { show: 0.09, meal: 0.1075, none: 0 };
+  // shortcut: one estimate for every taxed night, replace with a tax table before anyone is charged
+  var ESTIMATED_TAX_RATE = 0.09;
 
   var CLOSED = ['12-24', '12-25', '01-01'];
   var TYPES = { concert: 'Concerts', comedy: 'Comedy', supper: 'Supper clubs', class: 'Classes' };
 
-  // weekday: 0 Sunday to 6 Saturday. slot picks which alternate week it plays. Prices are cents, tax included.
+  // weekday: 0 Sunday to 6 Saturday. slot picks which alternate week it plays. Prices are cents, estimated tax included.
   var ACTS = [
-    { id: 'salt-lick', title: 'Salt Lick Telegraph', type: 'concert', weekday: 4, slot: 1, doors: '19:00', start: '20:00', ages: '21 and over', tax: 'show', price: { table: 3200, stool: 2600, floor: 2200 },
+    { id: 'salt-lick', title: 'Salt Lick Telegraph', type: 'concert', weekday: 4, slot: 1, doors: '19:00', start: '20:00', ages: '21 and over', taxed: true, price: { table: 3200, stool: 2600, floor: 2200 },
       blurb: 'Five-piece honky-tonk with pedal steel, upright bass and a telegraph key on one song.' },
-    { id: 'swans', title: 'The Municipal Swans', type: 'concert', weekday: 5, slot: 0, doors: '19:00', start: '20:00', ages: '18 and over', tax: 'show', price: { table: 3600, stool: 3000, floor: 2500 },
+    { id: 'swans', title: 'The Municipal Swans', type: 'concert', weekday: 5, slot: 0, doors: '19:00', start: '20:00', ages: '18 and over', taxed: true, price: { table: 3600, stool: 3000, floor: 2500 },
       blurb: 'Chamber pop for voice, harmonium and string trio. They bring their own music stands.' },
-    { id: 'grackle', title: 'Grackle Court', type: 'concert', weekday: 6, slot: 0, doors: '20:00', start: '21:00', ages: '18 and over', tax: 'show', price: { table: 3000, stool: 2600, floor: 2000 },
+    { id: 'grackle', title: 'Grackle Court', type: 'concert', weekday: 6, slot: 0, doors: '20:00', start: '21:00', ages: '18 and over', taxed: true, price: { table: 3000, stool: 2600, floor: 2000 },
       blurb: 'Three people, two bass amps, forty minutes. We hand out earplugs at the door.' },
-    { id: 'odile', title: 'Odile Fontaine Quartet', type: 'concert', weekday: 3, slot: 0, doors: '18:30', start: '19:30', ages: 'All ages', tax: 'show', price: { table: 3400, stool: 2800, floor: 2200 },
+    { id: 'odile', title: 'Odile Fontaine Quartet', type: 'concert', weekday: 3, slot: 0, doors: '18:30', start: '19:30', ages: 'All ages', taxed: true, price: { table: 3400, stool: 2800, floor: 2200 },
       blurb: 'Trumpet, piano, bass and drums. Two sets with a half hour between them.' },
-    { id: 'tuba', title: 'Tuba Repair Society', type: 'concert', weekday: 6, slot: 1, doors: '19:00', start: '20:00', ages: 'All ages', tax: 'show', price: { table: 3000, stool: 2600, floor: 2200 },
+    { id: 'tuba', title: 'Tuba Repair Society', type: 'concert', weekday: 6, slot: 1, doors: '19:00', start: '20:00', ages: 'All ages', taxed: true, price: { table: 3000, stool: 2600, floor: 2200 },
       blurb: 'Nine-piece street brass. They start at the front door and walk in through the crowd.' },
-    { id: 'moth', title: 'Moth Radio', type: 'concert', weekday: 5, slot: 1, doors: '20:00', start: '21:00', ages: '18 and over', tax: 'show', price: { table: 3200, stool: 2800, floor: 2300 },
+    { id: 'moth', title: 'Moth Radio', type: 'concert', weekday: 5, slot: 1, doors: '20:00', start: '21:00', ages: '18 and over', taxed: true, price: { table: 3200, stool: 2800, floor: 2300 },
       blurb: 'Slow organ, tape echo and an oil-wheel projector pointed at the back wall.' },
-    { id: 'late-slip', title: 'Tardy Slip', type: 'comedy', weekday: 4, slot: 0, doors: '19:00', start: '20:00', ages: '18 and over', tax: 'show', price: { table: 2400, stool: 2000, floor: 1600 },
+    { id: 'late-slip', title: 'Tardy Slip', type: 'comedy', weekday: 4, slot: 0, doors: '19:00', start: '20:00', ages: '18 and over', taxed: true, price: { table: 2400, stool: 2000, floor: 1600 },
       blurb: 'Six comics, ten minutes each. Arrive after eight and the host writes you one.' },
-    { id: 'nadia', title: 'Nadia Quill: Adult Supervision', type: 'comedy', weekday: 3, slot: 1, doors: '18:30', start: '19:30', ages: '16 and over', tax: 'show', price: { table: 2800, stool: 2400, floor: 2000 },
+    { id: 'nadia', title: 'Nadia Quill: Adult Supervision', type: 'comedy', weekday: 3, slot: 1, doors: '18:30', start: '19:30', ages: '16 and over', taxed: true, price: { table: 2800, stool: 2400, floor: 2000 },
       blurb: 'One hour on being the only grown-up in a house of three grown-ups.' },
-    { id: 'lakefront', title: 'Lakefront Supper', type: 'supper', weekday: 0, slot: 0, doors: '17:00', start: '17:30', ages: 'All ages', tax: 'meal', price: { table: 7800 },
+    { id: 'lakefront', title: 'Lakefront Supper', type: 'supper', weekday: 0, slot: 0, doors: '17:00', start: '17:30', ages: 'All ages', taxed: true, price: { table: 7800 },
       blurb: 'Four courses at shared tables. Smoked whitefish, rye and a pie. Piano between plates.' },
-    { id: 'dumpling', title: 'Dumpling Cabaret', type: 'supper', weekday: 0, slot: 1, doors: '17:00', start: '17:30', ages: 'All ages', tax: 'meal', price: { table: 7200 },
+    { id: 'dumpling', title: 'Dumpling Cabaret', type: 'supper', weekday: 0, slot: 1, doors: '17:00', start: '17:30', ages: 'All ages', taxed: true, price: { table: 7200 },
       blurb: 'Twelve dumplings in four rounds, with a magician, a tap dancer and a saw player.' },
-    { id: 'solder', title: 'Solder Your Own Cable', type: 'class', weekday: 2, slot: 0, doors: '18:15', start: '18:30', ages: '14 and over', tax: 'none', price: { table: 5500 },
+    { id: 'solder', title: 'Solder Your Own Cable', type: 'class', weekday: 2, slot: 0, doors: '18:15', start: '18:30', ages: '14 and over', taxed: false, price: { table: 5500 },
       blurb: 'Two hours at the bench. You leave with a ten foot guitar cable you made.' },
-    { id: 'desk', title: 'First Night on the Desk', type: 'class', weekday: 2, slot: 1, doors: '18:15', start: '18:30', ages: '14 and over', tax: 'none', price: { table: 4500 },
+    { id: 'desk', title: 'First Night on the Desk', type: 'class', weekday: 2, slot: 1, doors: '18:15', start: '18:30', ages: '14 and over', taxed: false, price: { table: 4500 },
       blurb: 'Run our lighting desk for an evening. Patch, focus, then busk three songs.' }
   ];
 
@@ -158,11 +158,11 @@
     return pick.length < n ? [] : pick.slice(0, n).map(function (s) { return s.id; });
   }
 
-  // Prices already include tax. The tax line says how much of the total is tax.
+  // Prices already include the estimated tax. The tax line says how much of the total that is.
   function totals(event, seats, floor) {
     var total = floor * (event.act.price.floor || 0);
     seats.forEach(function (id) { total += event.act.price[seatById(id).zone]; });
-    var rate = TAX[event.act.tax];
+    var rate = event.act.taxed ? ESTIMATED_TAX_RATE : 0;
     return { total: total, tax: total - Math.round(total / (1 + rate)), rate: rate };
   }
   function fromPrice(act) { return Math.min.apply(null, Object.values(act.price)); }
@@ -224,7 +224,7 @@
     return (h % 12 || 12) + (p[1] === '00' ? '' : ':' + p[1]) + (h < 12 ? ' am' : ' pm');
   }
 
-  return { TZ: TZ, DAYS_AHEAD: DAYS_AHEAD, MAX_SEATS: MAX_SEATS, HOLD_MS: HOLD_MS, STANDING: STANDING, CAPACITY: CAPACITY, TYPES: TYPES, ACTS: ACTS, SEATS: SEATS, MIC: MIC, TAX: TAX,
+  return { TZ: TZ, DAYS_AHEAD: DAYS_AHEAD, MAX_SEATS: MAX_SEATS, HOLD_MS: HOLD_MS, STANDING: STANDING, CAPACITY: CAPACITY, TYPES: TYPES, ACTS: ACTS, SEATS: SEATS, MIC: MIC, ESTIMATED_TAX_RATE: ESTIMATED_TAX_RATE,
     addDays: addDays, weekday: weekday, chicagoNow: chicagoNow, schedule: schedule, filterEvents: filterEvents, findEvent: findEvent, seatById: seatById, isTaken: isTaken, fill: fill,
     floorLeft: floorLeft, seatsLeft: seatsLeft, placesLeft: placesLeft, checkPick: checkPick, bestSeats: bestSeats, totals: totals, fromPrice: fromPrice, usd: usd, usdFull: usdFull,
     startHold: startHold, msLeft: msLeft, clock: clock, checkContact: checkContact, checkWaitlist: checkWaitlist, code: code, codeGrid: codeGrid, longDate: longDate, shortDate: shortDate, clock12: clock12, hash: hash };

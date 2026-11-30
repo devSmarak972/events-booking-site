@@ -63,11 +63,11 @@ for (let n = 1; n <= 4; n++) {
 }
 assert.deepEqual(L.bestSeats(full, 2, []), []);
 
-// money, tax included
-const t = L.totals({ act: { price: { table: 3200, stool: 2600, floor: 2200 }, tax: 'show' } }, ['T1-1', 'B1'], 2);
+// money, estimated tax included
+const t = L.totals({ act: { price: { table: 3200, stool: 2600, floor: 2200 }, taxed: true } }, ['T1-1', 'B1'], 2);
 assert.equal(t.total, 3200 + 2600 + 4400);
-assert.equal(t.tax, 10200 - Math.round(10200 / 1.09));
-assert.equal(L.totals({ act: { price: { table: 5500 }, tax: 'none' } }, ['T1-1'], 0).tax, 0);
+assert.equal(t.tax, 10200 - Math.round(10200 / (1 + L.ESTIMATED_TAX_RATE)));
+assert.equal(L.totals({ act: { price: { table: 5500 }, taxed: false } }, ['T1-1'], 0).tax, 0);
 assert.equal(L.usd(2200), '$22');
 assert.equal(L.usdFull(842), '$8.42');
 

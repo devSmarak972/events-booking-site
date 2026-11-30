@@ -114,7 +114,7 @@
     if (active) { picked = active.seats.slice(); floor = active.floor; }
     night.value = ev.id;
     var a = ev.act, pr = a.price;
-    $('#night-info').textContent = L.longDate(ev.date) + '. Doors ' + L.clock12(ev.doors) + ', starts ' + L.clock12(ev.start) + '. ' + a.ages + '. ' + (pr.floor ? 'Table ' + L.usd(pr.table) + ', bar stool ' + L.usd(pr.stool) + ', standing ' + L.usd(pr.floor) + ', tax included.' : 'Table ' + L.usd(pr.table) + (a.tax === 'none' ? ', no tax on classes.' : ', tax included.'));
+    $('#night-info').textContent = L.longDate(ev.date) + '. Doors ' + L.clock12(ev.doors) + ', starts ' + L.clock12(ev.start) + '. ' + a.ages + '. ' + (pr.floor ? 'Table ' + L.usd(pr.table) + ', bar stool ' + L.usd(pr.stool) + ', standing ' + L.usd(pr.floor) + ', estimated tax included.' : 'Table ' + L.usd(pr.table) + (!a.taxed ? ', no tax on classes.' : ', estimated tax included.'));
     paintPlan(); renderSlip();
   }
   function mineIds() { return [].concat.apply([], holds.filter(function (h) { return h.eventId === ev.id; }).map(function (h) { return h.seats; })); }
@@ -138,7 +138,7 @@
     var t = L.totals(ev, picked, floor), tab = picked.filter(function (id) { return id[0] === 'T'; }), bar = picked.filter(function (id) { return id[0] === 'B'; }), p = ev.act.price;
     var row = function (n, label, cents) { return n ? '<li><span>' + n + ' ' + label + '</span><span>' + L.usdFull(n * cents) + '</span></li>' : ''; };
     return '<ul class="slip-lines">' + picked.map(function (id) { return '<li class="slip-seat">' + L.seatById(id).label + '</li>'; }).join('') + row(tab.length, 'at a table', p.table) + row(bar.length, 'at the bar', p.stool) + row(floor, 'standing', p.floor) + '</ul>' +
-      '<p class="slip-total"><span>Total</span><b>' + L.usdFull(t.total) + '</b></p><p class="slip-tax">' + (t.rate ? 'Includes ' + L.usdFull(t.tax) + ' tax at ' + (t.rate * 100).toFixed(2).replace(/\.?0+$/, '') + '%. No booking fee.' : 'No tax on classes. No booking fee.') + '</p>';
+      '<p class="slip-total"><span>Total</span><b>' + L.usdFull(t.total) + '</b></p><p class="slip-tax">' + (t.rate ? 'Includes ' + L.usdFull(t.tax) + ' estimated tax at ' + (t.rate * 100).toFixed(2).replace(/\.?0+$/, '') + '%. No booking fee.' : 'No tax on classes. No booking fee.') + '</p>';
   }
   function contactFields(btn, extra) {
     return '<form class="slip-form" novalidate><p><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" aria-describedby="e-name"><span class="err" id="e-name"></span></p><p><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" aria-describedby="e-email"><span class="err" id="e-email"></span></p>' + (extra || '') + '<button class="btn" type="submit">' + btn + '</button></form>';
@@ -169,7 +169,7 @@
     var e = L.findEvent(events, h.eventId), t = L.totals(e, h.seats, h.floor), g = L.codeGrid(h.code), r = '';
     g.forEach(function (row, y) { row.forEach(function (v, x) { if (v) r += 'M' + x + ' ' + y + 'h1v1h-1z'; }); });
     var where = h.seats.map(function (id) { return L.seatById(id).label; }).concat(h.floor ? [h.floor + ' standing'] : []).join('. ');
-    return '<div class="ticket"><div class="ticket-main"><p class="ticket-hall">Quarter Inch Hall</p><p class="ticket-act">' + esc(e.act.title) + '</p><p>' + L.longDate(e.date) + '<br>Doors ' + L.clock12(e.doors) + ', starts ' + L.clock12(e.start) + '</p><p>' + esc(where) + '</p><p>Held for ' + esc(h.name) + '</p><p>' + L.usdFull(t.total) + ' to pay, tax included</p></div><div class="ticket-stub"><svg viewBox="-2 -2 29 29" role="img" aria-label="Pattern for hold ' + esc(h.code) + ', not scannable"><rect x="-2" y="-2" width="29" height="29" fill="#fff"/><path d="' + r + '"/></svg><b>' + esc(h.code) + '</b></div><p class="ticket-stamp">Hold, not a paid ticket</p></div>' +
+    return '<div class="ticket"><div class="ticket-main"><p class="ticket-hall">Quarter Inch Hall</p><p class="ticket-act">' + esc(e.act.title) + '</p><p>' + L.longDate(e.date) + '<br>Doors ' + L.clock12(e.doors) + ', starts ' + L.clock12(e.start) + '</p><p>' + esc(where) + '</p><p>Held for ' + esc(h.name) + '</p><p>' + L.usdFull(t.total) + ' to pay, estimated tax included</p></div><div class="ticket-stub"><svg viewBox="-2 -2 29 29" role="img" aria-label="Pattern for hold ' + esc(h.code) + ', not scannable"><rect x="-2" y="-2" width="29" height="29" fill="#fff"/><path d="' + r + '"/></svg><b>' + esc(h.code) + '</b></div><p class="ticket-stamp">Hold, not a paid ticket</p></div>' +
       '<p>This hold is saved on this device. Online booking is not switched on yet, so nothing was sent to the hall, nothing was charged, and this will not get you in at the door.</p><button type="button" class="btn" data-do="more">Pick more places</button> <button type="button" class="link" data-do="drop">Delete this hold</button>';
   }
   function tick() {

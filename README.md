@@ -23,7 +23,7 @@ npm test        # same as: node tests/logic.test.js
 - **Browse** by kind of night and by date. An empty day names the next night.
 - **Seating plan** with eleven tables of four, nine bar stools and sixty standing places. Every seat is a real button with its price and its distance from the microphone. A sightline shows on hover and focus. Suppers and classes only sell tables. "Seat us together" picks the closest free group.
 - **Hold timer** of eight minutes. It survives a reload and releases the places when it runs out.
-- **Totals** are tax included, and the slip says how much of the total is tax. The rates (9% shows, 10.75% meals, none on classes) are placeholders, not tax advice.
+- **Totals** include an estimated tax, and the slip says how much of the total that is. The rate is one constant, `ESTIMATED_TAX_RATE` in `js/logic.js`. It is a placeholder, not tax advice. Classes are untaxed.
 - **Waitlist** when a night is full.
 - **Ticket** with a generated pattern in the manner of a QR code. It is not scannable and it is stamped "Hold, not a paid ticket". Everything stays in `localStorage`, and the page says that online booking is not switched on.
 
