@@ -8,7 +8,7 @@ for (let i = 0; i < 366; i++) {
     const ev = L.schedule({ date, time });
     assert.ok(ev.length >= 18, date);
     ev.forEach((e) => assert.ok(e.date > date || (e.date === date && e.start > time), e.id + ' vs ' + date + ' ' + time));
-    ev.forEach((e) => assert.notEqual(L.weekday(e.date), 1, 'dark on Mondays'));
+    ev.forEach((e) => assert.notEqual(L.weekday(e.date), 1, 'closed on Mondays'));
     assert.ok(new Set(ev.map((e) => e.act.id)).size >= 11, 'a holiday can leave at most one act without a date');
     ev.forEach((e) => assert.ok(!['12-24', '12-25', '01-01'].includes(e.date.slice(5)), 'closed on ' + e.date));
     assert.equal(new Set(ev.map((e) => e.id)).size, ev.length);

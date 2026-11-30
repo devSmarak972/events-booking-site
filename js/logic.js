@@ -20,29 +20,29 @@
   // weekday: 0 Sunday to 6 Saturday. slot picks which alternate week it plays. Prices are cents, estimated tax included.
   var ACTS = [
     { id: 'salt-lick', title: 'Salt Lick Telegraph', type: 'concert', weekday: 4, slot: 1, doors: '19:00', start: '20:00', ages: '21 and over', taxed: true, price: { table: 3200, stool: 2600, floor: 2200 },
-      blurb: 'Five-piece honky-tonk with pedal steel, upright bass and a telegraph key on one song.' },
+      blurb: 'Five-piece honky-tonk band with pedal steel and upright bass.' },
     { id: 'swans', title: 'The Municipal Swans', type: 'concert', weekday: 5, slot: 0, doors: '19:00', start: '20:00', ages: '18 and over', taxed: true, price: { table: 3600, stool: 3000, floor: 2500 },
-      blurb: 'Chamber pop for voice, harmonium and string trio. They bring their own music stands.' },
+      blurb: 'Chamber pop for voice, harmonium and string trio.' },
     { id: 'grackle', title: 'Grackle Court', type: 'concert', weekday: 6, slot: 0, doors: '20:00', start: '21:00', ages: '18 and over', taxed: true, price: { table: 3000, stool: 2600, floor: 2000 },
-      blurb: 'Three people, two bass amps, forty minutes. We hand out earplugs at the door.' },
+      blurb: 'Loud trio with two bass amps. The set is forty minutes. Earplugs are free at the door.' },
     { id: 'odile', title: 'Odile Fontaine Quartet', type: 'concert', weekday: 3, slot: 0, doors: '18:30', start: '19:30', ages: 'All ages', taxed: true, price: { table: 3400, stool: 2800, floor: 2200 },
-      blurb: 'Trumpet, piano, bass and drums. Two sets with a half hour between them.' },
+      blurb: 'Trumpet, piano, bass and drums. Two sets with a thirty minute break.' },
     { id: 'tuba', title: 'Tuba Repair Society', type: 'concert', weekday: 6, slot: 1, doors: '19:00', start: '20:00', ages: 'All ages', taxed: true, price: { table: 3000, stool: 2600, floor: 2200 },
-      blurb: 'Nine-piece street brass. They start at the front door and walk in through the crowd.' },
+      blurb: 'Nine-piece street brass band. The show starts at the front door.' },
     { id: 'moth', title: 'Moth Radio', type: 'concert', weekday: 5, slot: 1, doors: '20:00', start: '21:00', ages: '18 and over', taxed: true, price: { table: 3200, stool: 2800, floor: 2300 },
-      blurb: 'Slow organ, tape echo and an oil-wheel projector pointed at the back wall.' },
+      blurb: 'Organ and tape echo, with an oil-wheel projector on the back wall.' },
     { id: 'late-slip', title: 'Tardy Slip', type: 'comedy', weekday: 4, slot: 0, doors: '19:00', start: '20:00', ages: '18 and over', taxed: true, price: { table: 2400, stool: 2000, floor: 1600 },
-      blurb: 'Six comics, ten minutes each. Arrive after eight and the host writes you one.' },
+      blurb: 'Stand-up showcase. Six comics, ten minutes each.' },
     { id: 'nadia', title: 'Nadia Quill: Adult Supervision', type: 'comedy', weekday: 3, slot: 1, doors: '18:30', start: '19:30', ages: '16 and over', taxed: true, price: { table: 2800, stool: 2400, floor: 2000 },
-      blurb: 'One hour on being the only grown-up in a house of three grown-ups.' },
+      blurb: 'One hour of stand-up about living with two grown children.' },
     { id: 'lakefront', title: 'Lakefront Supper', type: 'supper', weekday: 0, slot: 0, doors: '17:00', start: '17:30', ages: 'All ages', taxed: true, price: { table: 7800 },
-      blurb: 'Four courses at shared tables. Smoked whitefish, rye and a pie. Piano between plates.' },
+      blurb: 'Four courses at shared tables: soup, smoked whitefish, pork chop and cherry pie.' },
     { id: 'dumpling', title: 'Dumpling Cabaret', type: 'supper', weekday: 0, slot: 1, doors: '17:00', start: '17:30', ages: 'All ages', taxed: true, price: { table: 7200 },
-      blurb: 'Twelve dumplings in four rounds, with a magician, a tap dancer and a saw player.' },
+      blurb: 'Twelve dumplings in four rounds, with a magician and a tap dancer.' },
     { id: 'solder', title: 'Solder Your Own Cable', type: 'class', weekday: 2, slot: 0, doors: '18:15', start: '18:30', ages: '14 and over', taxed: false, price: { table: 5500 },
-      blurb: 'Two hours at the bench. You leave with a ten foot guitar cable you made.' },
+      blurb: 'Two hours at the bench. You make a ten foot guitar cable and take it home.' },
     { id: 'desk', title: 'First Night on the Desk', type: 'class', weekday: 2, slot: 1, doors: '18:15', start: '18:30', ages: '14 and over', taxed: false, price: { table: 4500 },
-      blurb: 'Run our lighting desk for an evening. Patch, focus, then busk three songs.' }
+      blurb: 'Two and a half hours on our lighting desk: patch, focus, then light three songs.' }
   ];
 
   function toUTC(iso) {

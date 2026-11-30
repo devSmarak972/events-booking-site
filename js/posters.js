@@ -40,7 +40,7 @@
       return '<rect width="400" height="600" fill="#12474f"/><circle cx="200" cy="250" r="120" fill="#f2b5a0"/>' + rep(5, function (i) { return '<circle cx="200" cy="250" r="' + (128 + i * 9) + '" fill="none" stroke="#f2b5a0" stroke-width="' + (4 - i * .7) + '"/>'; }) +
         reeds + '<rect y="414" width="400" height="186" fill="#0e3a40"/>' + swan(0) + swan(1) + water +
         t(200, 62, 30, 'The Municipal', "'Limelight',serif", '#f4faf4', MID) + fit(52, 112, 296, 58, 'SWANS', "'Limelight',serif", '#f2b5a0') +
-        '<path d="M60 536q140 -26 280 0v44q-140 20 -280 0z" fill="#12474f"/>' + t(200, 558, 25, d, "'Limelight',serif", '#e8c35a', MID) + t(200, 580, 17, 'Quarter Inch Hall, eight o’clock', "'Limelight',serif", '#f4faf4', MID);
+        '<path d="M60 536q140 -26 280 0v44q-140 20 -280 0z" fill="#12474f"/>' + t(200, 556, 27, d, "'Limelight',serif", '#e8c35a', MID) + t(200, 584, 23, 'Quarter Inch Hall, 8 pm', "'Limelight',serif", '#f4faf4', MID);
     },
     /* linocut, one black block on red */
     grackle: function (d) {
@@ -54,7 +54,7 @@
         rep(6, function (i) { return '<path d="M' + (318 + i * 8) + ' ' + (400 + i * 6) + 'l' + (12 + i * 4) + ' 62" stroke="#f3ece4" stroke-width="1.8"/>'; }) +
         '<path d="M214 446l-8 54m0 0l-26 14m26 -14l-2 22m2 -22l22 12M262 466l2 36m0 0l-22 16m22 -16l2 20m-2 -20l24 10" stroke="#17100f" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M0 520Q100 506 200 518T400 512V600H0Z" fill="#17100f"/>' +
         '<path d="M0 0H400V112Q300 130 200 118T0 124Z" fill="#17100f"/>' + fit(20, 92, 360, 86, 'Grackle', "'UnifrakturCook',serif", '#f3ece4') + t(380, 152, 46, 'Court', "'UnifrakturCook',serif", '#f3ece4', 'text-anchor="end" stroke="#17100f" stroke-width="10" paint-order="stroke"') +
-        t(22, 558, 32, d, "'UnifrakturCook',serif", '#f5d24a') + t(22, 584, 20, 'Nine sharp, Quarter Inch Hall, bring ears', BS, '#f3ece4', 'font-weight="700"');
+        t(22, 554, 34, d, "'UnifrakturCook',serif", '#f5d24a') + t(22, 588, 27, 'Quarter Inch Hall, 9 pm', BS, '#f3ece4', 'font-weight="700"');
     },
     /* mid-century jazz sleeve */
     odile: function (d) {
@@ -67,8 +67,8 @@
         rep(3, function (i) { var x = -66 + i * 34; return '<rect x="' + (x - 11) + '" y="-16" width="22" height="84" rx="4" fill="#f6cf6a" stroke="#14213a" stroke-width="4"/><path d="M' + x + ' -16v-22" stroke="#14213a" stroke-width="6"/><ellipse cx="' + x + '" cy="-40" rx="11" ry="5" fill="#f7f8f5" stroke="#14213a" stroke-width="3"/><path d="M' + (x - 5) + ' -8v68" stroke="#fff3cf" stroke-width="3"/>'; }) + '</g>' +
         '<rect y="452" width="400" height="148" fill="#14213a"/>' + keys +
         t(148, 62, 66, 'odile', BS, '#f7f8f5', 'font-weight="900" letter-spacing="-1"') + t(148, 122, 66, 'fontaine', BS, '#f7f8f5', 'font-weight="900" letter-spacing="-1"') + t(148, 148, 25, 'quartet', BS, '#f0a63a', 'font-weight="700"') +
-        t(20, 60, 18, 'trumpet', BODY, '#14213a', 'font-weight="700"') + t(20, 82, 18, 'piano', BODY, '#14213a', 'font-weight="700"') + t(20, 104, 18, 'bass', BODY, '#14213a', 'font-weight="700"') + t(20, 126, 18, 'drums', BODY, '#14213a', 'font-weight="700"') +
-        t(20, 564, 34, d, BS, '#f0a63a', 'font-weight="900"') + t(20, 588, 20, 'Two sets from 7:30, Quarter Inch Hall', BS, '#f7f8f5', 'font-weight="600"');
+        t(16, 60, 24, 'trumpet', BODY, '#14213a', 'font-weight="700"') + t(16, 88, 24, 'piano', BODY, '#14213a', 'font-weight="700"') + t(16, 116, 24, 'bass', BODY, '#14213a', 'font-weight="700"') + t(16, 144, 24, 'drums', BODY, '#14213a', 'font-weight="700"') +
+        t(20, 560, 34, d, BS, '#f0a63a', 'font-weight="900"') + t(20, 590, 27, 'Quarter Inch Hall, 7:30 pm', BS, '#f7f8f5', 'font-weight="700"');
     },
     /* carnival offset print, giant bell */
     tuba: function (d) {
@@ -82,7 +82,7 @@
         // the wrench and the note popping out of the bell
         '<g transform="translate(200 258) rotate(38)"><path d="M-9 -20h18v96q-9 10 -18 0z" fill="#dfe6e8" stroke="#22333a" stroke-width="4"/><path d="M-30 -62c-4 22 8 40 30 42c22 -2 34 -20 30 -42l-16 22h-28z" fill="#dfe6e8" stroke="#22333a" stroke-width="4"/><path d="M-3 0v62" stroke="#8b9aa0" stroke-width="3"/></g>' +
         rep(46, function () { return '<rect x="' + f1(r() * 400) + '" y="' + f1(60 + r() * 400) + '" width="7" height="12" fill="' + ['#e0472f', '#f4f7f1', '#f3c431', '#7cc6b0'][Math.floor(r() * 4)] + '" transform="rotate(' + f1(r() * 90) + ' ' + f1(r() * 400) + ' 300)"/>'; }) +
-        '<path d="M0 500L400 470V600H0Z" fill="#e0472f"/>' + t(22, 556, 46, d, "'Chango',sans-serif", '#f4f7f1', 'transform="rotate(-4 22 556)" textLength="350" lengthAdjust="spacingAndGlyphs"') + t(24, 588, 22, 'Parade in at eight, Quarter Inch Hall', BS, '#f4f7f1', 'font-weight="700"');
+        '<path d="M0 500L400 470V600H0Z" fill="#e0472f"/>' + t(22, 556, 46, d, "'Chango',sans-serif", '#f4f7f1', 'transform="rotate(-4 22 556)" textLength="350" lengthAdjust="spacingAndGlyphs"') + t(24, 590, 28, 'Quarter Inch Hall, 8 pm', BS, '#f4f7f1', 'font-weight="700"');
     },
     /* psychedelic, three warm inks */
     moth: function (d) {
@@ -99,19 +99,19 @@
         '<circle cx="192" cy="222" r="6" fill="#f4d9a8"/><circle cx="208" cy="222" r="6" fill="#f4d9a8"/>' +
         '<defs><path id="mA" d="M16 136C90 50 150 130 200 96S330 40 388 128"/><path id="mB" d="M20 482C100 420 150 520 210 474S330 440 384 486"/></defs>' +
         '<text font-size="78" font-family="\'Shrikhand\',serif" fill="#f4d9a8" stroke="#4b1a1e" stroke-width="10" paint-order="stroke" ' + MID + '><textPath href="#mA" startOffset="50%" textLength="330" lengthAdjust="spacingAndGlyphs">Moth Radio</textPath></text>' +
-        '<path d="M0 500Q100 470 200 506T400 498V600H0Z" fill="#4b1a1e"/>' + t(200, 554, 36, d, "'Shrikhand',serif", '#f2a73b', MID) + t(200, 584, 20, 'Nine o’clock, Quarter Inch Hall', "'Shrikhand',serif", '#f4d9a8', MID);
+        '<path d="M0 500Q100 470 200 506T400 498V600H0Z" fill="#4b1a1e"/>' + t(200, 552, 36, d, "'Shrikhand',serif", '#f2a73b', MID) + t(200, 586, 25, 'Quarter Inch Hall, 9 pm', "'Shrikhand',serif", '#f4d9a8', MID);
     },
     /* a school late slip, stamped */
     'late-slip': function (d) {
       var TW = "'Special Elite',monospace", pen = '#22489c', ink = '#4a2430';
-      function row(y, a, b) { return t(44, y, 17, a, TW, ink) + '<path d="M' + (a.length * 10 + 48) + ' ' + (y + 5) + 'H356" stroke="' + ink + '" stroke-width="1.2"/>' + t(a.length * 10 + 58, y - 1, 27, b, "'Nanum Pen Script',cursive", pen); }
-      function check(y, s, on) { return '<rect x="46" y="' + (y - 14) + '" width="16" height="16" fill="none" stroke="' + ink + '" stroke-width="1.6"/>' + (on ? '<path d="M48 ' + (y - 8) + 'l6 8l18 -26" fill="none" stroke="' + pen + '" stroke-width="3.4" stroke-linecap="round"/>' : '') + t(78, y, 18, s, TW, ink); }
+      function row(y, a, b) { return t(44, y, 21, a, TW, ink) + '<path d="M' + (a.length * 12.6 + 50) + ' ' + (y + 5) + 'H356" stroke="' + ink + '" stroke-width="1.2"/>' + t(a.length * 12.6 + 60, y - 1, 27, b, "'Nanum Pen Script',cursive", pen); }
+      function check(y, s, on) { return '<rect x="46" y="' + (y - 14) + '" width="16" height="16" fill="none" stroke="' + ink + '" stroke-width="1.6"/>' + (on ? '<path d="M48 ' + (y - 8) + 'l6 8l18 -26" fill="none" stroke="' + pen + '" stroke-width="3.4" stroke-linecap="round"/>' : '') + t(78, y, 21, s, TW, ink); }
       return '<rect width="400" height="600" fill="#46695a"/>' + rep(40, function (i) { return '<path d="M' + ((i * 97) % 400) + ' ' + ((i * 61) % 600) + 'q' + (20 + i % 30) + ' ' + (i % 9 - 4) + ' ' + (60 + i) + ' 0" stroke="#5a7d6d" stroke-width="3" fill="none" opacity=".6"/>'; }) +
         '<g transform="rotate(2.4 200 300)"><rect x="30" y="34" width="348" height="540" fill="#30493f" opacity=".5"/><path d="M24 26H376V566H24Z" fill="#f7bfca"/>' + rep(18, function (i) { return '<path d="M24 ' + (186 + i * 21) + 'H376" stroke="#e795a6" stroke-width="1"/>'; }) + '<path d="M24 26H376V54H24Z" fill="#eda4b3"/>' + rep(17, function (i) { return '<circle cx="' + (36 + i * 20.5) + '" cy="40" r="5" fill="#46695a"/>'; }) +
-        t(44, 98, 46, 'TARDY SLIP', TW, ink, 'textLength="312" lengthAdjust="spacingAndGlyphs"') + t(44, 128, 17, 'Stand-up, six comics, one bell', TW, ink) + '<path d="M44 142H356M44 146H356" stroke="' + ink + '" stroke-width="1.6"/>' +
-        row(180, 'Pupil', 'you and two friends') + row(222, 'Date', d) + row(264, 'Arrived', 'after the host did') + t(44, 306, 17, 'Reason given', TW, ink) +
-        check(338, 'Bus', 0) + check(368, 'Other bus', 1) + check(398, 'Dog, imaginary', 1) + check(428, 'Was in the bathroom', 0) + check(458, 'Working on five minutes', 1) +
-        t(44, 504, 17, 'Report to', TW, ink) + t(148, 503, 29, 'the Hall, 8 pm', "'Nanum Pen Script',cursive", pen) + '<path d="M140 510H356" stroke="' + ink + '" stroke-width="1.2"/><path d="M220 548c10 -28 22 -20 16 -4s18 -24 24 -8s16 -18 24 -4s30 -10 44 -8" fill="none" stroke="' + pen + '" stroke-width="2.6"/>' +
+        t(44, 98, 46, 'TARDY SLIP', TW, ink, 'textLength="312" lengthAdjust="spacingAndGlyphs"') + t(44, 130, 22, 'Stand-up, six comics', TW, ink) + '<path d="M44 142H356M44 146H356" stroke="' + ink + '" stroke-width="1.6"/>' +
+        row(180, 'Pupil', 'you and two friends') + row(222, 'Date', d) + row(264, 'Arrived', 'after the host did') + t(44, 306, 21, 'Reason given', TW, ink) +
+        check(338, 'Bus', 0) + check(368, 'Other bus', 1) + check(398, 'Dog, imaginary', 1) + check(428, 'Was in the bathroom', 0) + check(458, 'New five minutes', 1) +
+        t(44, 504, 21, 'Report to', TW, ink) + t(172, 503, 30, 'the Hall, 8 pm', "'Nanum Pen Script',cursive", pen) + '<path d="M166 510H356" stroke="' + ink + '" stroke-width="1.2"/><path d="M220 548c10 -28 22 -20 16 -4s18 -24 24 -8s16 -18 24 -4s30 -10 44 -8" fill="none" stroke="' + pen + '" stroke-width="2.6"/>' +
         '<g transform="rotate(-17 284 384)" opacity=".86"><rect x="206" y="348" width="166" height="72" rx="6" fill="none" stroke="#c4231d" stroke-width="6"/><rect x="214" y="356" width="150" height="56" rx="3" fill="none" stroke="#c4231d" stroke-width="2"/>' + t(289, 401, 44, 'FUNNY', TW, '#c4231d', MID + ' textLength="134" lengthAdjust="spacingAndGlyphs"') + '</g></g>';
     },
     /* halftone portrait, two ink overprint */
@@ -126,7 +126,7 @@
         '<path d="M194 342q10 -9 20 0M102 340L70 328M304 340l32 -12" stroke="#b5261e" stroke-width="11" fill="none"/><path d="M204 378q-16 30 4 32q8 0 12 -4" stroke="#c9694d" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M164 444q42 -16 78 4q-34 22 -78 -4Z" fill="#b5261e"/><path d="M166 444q38 2 74 4" stroke="#6f120d" stroke-width="3"/>' +
         '<circle cx="98" cy="414" r="11" fill="#f0c431" stroke="#243a73" stroke-width="3"/><circle cx="314" cy="414" r="11" fill="#f0c431" stroke="#243a73" stroke-width="3"/>' +
         fit(22, 78, 356, 70, 'NADIA QUILL', "'Alfa Slab One',serif", '#243a73') + fit(22, 112, 356, 30, 'Adult Supervision', "'Alfa Slab One',serif", '#b5261e') +
-        '<rect y="512" width="400" height="88" fill="#b5261e"/>' + t(200, 558, 38, d, "'Alfa Slab One',serif", '#f7e0d0', MID) + t(200, 586, 21, '7:30 pm, Quarter Inch Hall', BS, '#f7e0d0', MID + ' font-weight="700"');
+        '<rect y="512" width="400" height="88" fill="#b5261e"/>' + t(200, 554, 38, d, "'Alfa Slab One',serif", '#f7e0d0', MID) + t(200, 588, 27, 'Quarter Inch Hall, 7:30 pm', BS, '#f7e0d0', MID + ' font-weight="700"');
     },
     /* lithographed menu cover, fish on a plate */
     lakefront: function (d) {
@@ -138,7 +138,7 @@
         // lemon, dill
         '<g transform="translate(284 438)"><circle r="31" fill="#f1c634" stroke="#24363d" stroke-width="3"/><circle r="25" fill="#fdf0a6"/>' + rep(8, function (i) { return '<path d="M0 0L' + f1(cos(i * T / 8) * 23) + ' ' + f1(sin(i * T / 8) * 23) + '" stroke="#f1c634" stroke-width="3"/>'; }) + '</g><g stroke="#3d7a3b" fill="none" stroke-width="3"><path d="M96 452q40 -20 86 -14"/>' + rep(9, function (i) { return '<path d="M' + (104 + i * 9) + ' ' + (449 - i) + 'l' + (i % 2 ? 8 : 5) + ' ' + (i % 2 ? -20 : 18) + 'm-3 ' + (i % 2 ? 9 : -8) + 'l8 ' + (i % 2 ? -5 : 5) + '" stroke-width="2"/>'; }) + '</g>' +
         '<rect width="400" height="150" fill="#24566e"/><path d="M0 150' + rep(10, function () { return 'q20 18 40 0'; }) + 'V120H0Z" fill="#24566e"/>' + fit(34, 78, 332, 62, 'Lakefront', "'Yeseva One',serif", '#f1c634') + t(200, 130, 46, 'Supper', "'Yeseva One',serif", '#f3f8fa', MID) +
-        '<rect x="40" y="522" width="320" height="64" fill="#24566e"/>' + t(200, 552, 28, d, "'Yeseva One',serif", '#f1c634', MID) + t(200, 577, 18, 'Four courses, sit down 5:30', "'Yeseva One',serif", '#f3f8fa', MID);
+        '<rect x="40" y="522" width="320" height="64" fill="#24566e"/>' + t(200, 552, 28, d, "'Yeseva One',serif", '#f1c634', MID) + t(200, 580, 23, 'Four courses, 5:30 pm', "'Yeseva One',serif", '#f3f8fa', MID);
     },
     /* deco cabaret bill, steamer from above */
     dumpling: function (d) {
@@ -152,7 +152,7 @@
         dumpling(200, 258, 0, 1) + dumpling(112, 320, -14, 2) + dumpling(288, 318, 12, 3) + dumpling(156, 426, -6, 3) + dumpling(250, 424, 8, 2) +
         '<g fill="none" stroke="#f8eedd" stroke-width="5" opacity=".8" stroke-linecap="round"><path d="M60 250q-24 -30 0 -56t0 -54M340 250q24 -30 0 -56t0 -54"/></g>' +
         fit(26, 122, 348, 56, 'DUMPLING', "'Monoton',serif", '#f8eedd') + fit(56, 164, 288, 38, 'CABARET', "'Monoton',serif", '#e0a43b') +
-        '<path d="M200 520L390 538V596H10V538Z" fill="#e0a43b"/>' + t(200, 566, 34, d, BS, '#4a1714', MID + ' font-weight="900"') + t(200, 588, 19, 'Twelve dumplings, three acts, 5:30 pm', BS, '#4a1714', MID + ' font-weight="700"');
+        '<path d="M200 520L390 538V596H10V538Z" fill="#e0a43b"/>' + t(200, 566, 34, d, BS, '#4a1714', MID + ' font-weight="900"') + t(200, 591, 25, 'Quarter Inch Hall, 5:30 pm', BS, '#4a1714', MID + ' font-weight="700"');
     },
     /* workshop drawing, exploded jack plug */
     solder: function (d) {
@@ -163,16 +163,16 @@
         '<path d="M0 58C10 66 14 76 14 84L9 94H-9L-14 84C-14 76 -10 66 0 58Z"/><path d="M-12 104h24v9h-24z" fill="' + w + '"/><path d="M-13 123h26v76h-26z"/><path d="M-13 136h26M-5 123v76" stroke-width="1"/><path d="M-30 210h60v12h-60zM-24 222h48v20h-48z"/>' + rep(5, function (i) { return '<path d="M-24 ' + (225 + i * 4) + 'h48" stroke-width="1"/>'; }) + '<path d="M-9 252h18v34l-5 10h-8l-5 -10zM9 262h16v12h-16"/><path d="M-30 310h60l4 92q-34 12 -68 0z"/>' + rep(9, function (i) { return '<path d="M' + (-26 + i * 6.5) + ' 314l' + f1(-1 + i * .3) + ' 88" stroke-width="1"/>'; }) + '<path d="M-20 416h40l-8 62h-24z"/>' + rep(6, function (i) { return '<path d="M' + (-18 + i * 1.2) + ' ' + (424 + i * 9) + 'h' + (36 - i * 2.4) + '" stroke-width="1.4"/>'; }) + '<path d="M-9 490C-9 540 -40 560 -110 556S-220 566 -270 600M9 490C9 560 -30 580 -108 576S-200 586 -240 604" fill="none"/><path d="M0 40V600" stroke-dasharray="10 5 2 5" stroke-width="1" fill="none"/></g>' +
         // iron
         '<g transform="translate(214 352) rotate(-146)" fill="#e39a35" stroke="#16384c" stroke-width="3"><path d="M16 -5h60v10h-60L0 0z" fill="#d5dde1"/><path d="M76 -9h18v18h-18z" fill="#9aa8ae"/><path d="M94 -13q50 -8 96 0q8 13 0 26q-46 8 -96 0z"/><path d="M110 -10v20M122 -11v22M134 -12v24" stroke-width="2"/></g><g stroke="' + w + '" stroke-width="2" fill="none" opacity=".9"><path d="M222 330q-10 -20 4 -34t-2 -34"/><path d="M236 334q-8 -16 4 -28"/></g>' +
-        [[84, 'tip'], [108, 'insulator'], [160, 'sleeve'], [232, 'collar'], [272, 'solder lug'], [360, 'shell'], [448, 'strain relief']].map(function (a) { return '<path d="M300 ' + a[0] + 'h16" stroke="' + w + '" stroke-width="1.4"/>' + t(320, a[0] + 5, 16, a[1], ST, w, 'font-weight="600"'); }).join('') +
+        [[84, 'tip'], [108, 'insulator'], [160, 'sleeve'], [232, 'collar'], [272, 'solder lug'], [360, 'shell'], [448, 'relief']].map(function (a) { return '<path d="M300 ' + a[0] + 'h16" stroke="' + w + '" stroke-width="1.4"/>' + t(318, a[0] + 6, 20, a[1], ST, w, 'font-weight="600"'); }).join('') +
         t(24, 74, 62, 'SOLDER', ST, w, 'font-weight="900" textLength="190" lengthAdjust="spacingAndGlyphs"') + t(24, 118, 40, 'YOUR OWN', ST, w, 'font-weight="900" textLength="190" lengthAdjust="spacingAndGlyphs"') + t(24, 172, 58, 'CABLE', ST, '#f0b04a', 'font-weight="900" textLength="150" lengthAdjust="spacingAndGlyphs"') +
-        '<rect x="16" y="432" width="186" height="104" fill="#2d6a8e" stroke="' + w + '" stroke-width="2"/><path d="M16 466H202M16 500H202" stroke="' + w + '" stroke-width="1.4"/>' + t(26, 457, 21, d, ST, '#f0b04a', 'font-weight="800"') + t(26, 491, 20, 'Bench class, 6:30 pm', ST, w, 'font-weight="600"') + t(26, 525, 20, 'Quarter Inch Hall', ST, w, 'font-weight="600"');
+        '<rect x="16" y="432" width="186" height="104" fill="#2d6a8e" stroke="' + w + '" stroke-width="2"/><path d="M16 466H202M16 500H202" stroke="' + w + '" stroke-width="1.4"/>' + t(26, 458, 24, d, ST, '#f0b04a', 'font-weight="800"') + t(26, 492, 23, 'Class, 6:30 pm', ST, w, 'font-weight="600"') + t(26, 526, 23, 'Quarter Inch Hall', ST, w, 'font-weight="600"');
     },
     /* Swiss grid, knobs and faders */
     desk: function (d) {
       var r = rng(33);
       var knobs = rep(4, function (j) { return rep(5, function (i) { var x = 52 + i * 74, y = 226 + j * 62, a = -2.3 + r() * 4.6, c = (i + j) % 4 === 0 ? '#e23b28' : '#15181c'; return '<circle cx="' + x + '" cy="' + y + '" r="24" fill="' + c + '"/><circle cx="' + x + '" cy="' + y + '" r="17" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/><path d="M' + x + ' ' + y + 'L' + f1(x + sin(a) * 21) + ' ' + f1(y - cos(a) * 21) + '" stroke="#fff" stroke-width="5"/>' + rep(11, function (k) { var b = -2.35 + k * .47; return '<path d="M' + f1(x + sin(b) * 27) + ' ' + f1(y - cos(b) * 27) + 'L' + f1(x + sin(b) * 31) + ' ' + f1(y - cos(b) * 31) + '" stroke="#15181c" stroke-width="1.4"/>'; }); }); });
       var faders = rep(10, function (i) { var x = 34 + i * 37, h = [30, 62, 18, 84, 50, 8, 70, 38, 92, 56][i]; return '<rect x="' + (x - 2.5) + '" y="452" width="5" height="120" fill="#15181c"/>' + rep(7, function (k) { return '<path d="M' + (x + 8) + ' ' + (458 + k * 18) + 'h7" stroke="#15181c" stroke-width="1.4"/>'; }) + '<rect x="' + (x - 11) + '" y="' + (546 - h) + '" width="22" height="34" fill="' + (i === 8 ? '#e23b28' : '#fff') + '" stroke="#15181c" stroke-width="2.4"/><path d="M' + (x - 11) + ' ' + (563 - h) + 'h22" stroke="#15181c" stroke-width="2.4"/>'; });
-      return '<rect width="400" height="600" fill="#eceff0"/><rect width="400" height="188" fill="#e23b28"/>' + t(22, 66, 50, 'First night', BODY, '#fff', 'font-weight="800" letter-spacing="-2"') + t(22, 116, 50, 'on the desk', BODY, '#fff', 'font-weight="800" letter-spacing="-2"') + t(22, 152, 18, d + ', 6:30 pm', BODY, '#fff', 'font-weight="700"') + t(22, 174, 18, 'Lighting class, Quarter Inch Hall', BODY, '#fff', 'font-weight="700"') + knobs + '<path d="M0 438H400" stroke="#15181c" stroke-width="3"/>' + faders;
+      return '<rect width="400" height="600" fill="#eceff0"/><rect width="400" height="188" fill="#e23b28"/>' + t(22, 66, 50, 'First night', BODY, '#fff', 'font-weight="800" letter-spacing="-2"') + t(22, 116, 50, 'on the desk', BODY, '#fff', 'font-weight="800" letter-spacing="-2"') + t(22, 150, 23, d + ', 6:30 pm', BODY, '#fff', 'font-weight="700"') + t(22, 177, 23, 'Quarter Inch Hall', BODY, '#fff', 'font-weight="700"') + knobs + '<path d="M0 438H400" stroke="#15181c" stroke-width="3"/>' + faders;
     }
   };
 

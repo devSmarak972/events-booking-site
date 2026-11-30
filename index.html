@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@500..900&family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Big+Shoulders+Stencil:wght@600..900&family=Chango&family=Limelight&family=Monoton&family=Nanum+Pen+Script&family=Rye&family=Shrikhand&family=Special+Elite&family=UnifrakturCook:wght@700&family=Yeseva+One&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<noscript><style>.seats-grid, .night, .cue, .day .gear { display: none; }</style></noscript>
+<noscript><style>.seats-grid, .night, .cue, .rig-desk { display: none; }</style></noscript>
 </head>
 <body>
 <a class="skip" href="#posters">Skip to what is on</a>
@@ -21,12 +21,12 @@
 <header class="strip">
   <div class="strip-rail" aria-hidden="true"><i class="strip-cap"></i></div>
   <nav aria-label="Main">
-    <a class="strip-logo" href="#top" aria-label="Quarter Inch Hall, back to the top"><svg viewBox="0 0 120 24" aria-hidden="true"><path d="M2 12l7-6 6 2v8l-6 2zM16 8h4v8h-4zM21 8h24v8H21zM46 4h6v16h-6zM53 3h38l5 3v12l-5 3H53zM97 8l14 2v4l-14 2z"/><path d="M111 12c6 0 7 5 9 8" fill="none" stroke="currentColor" stroke-width="3"/></svg></a>
+    <a class="strip-logo" href="#top"><svg viewBox="0 0 120 24" aria-hidden="true"><path d="M2 12l7-6 6 2v8l-6 2zM16 8h4v8h-4zM21 8h24v8H21zM46 4h6v16h-6zM53 3h38l5 3v12l-5 3H53zM97 8l14 2v4l-14 2z"/><path d="M111 12c6 0 7 5 9 8" fill="none" stroke="currentColor" stroke-width="3"/></svg><span>Quarter Inch Hall</span></a>
     <ul>
-      <li><a href="#posters">What is on</a></li>
+      <li class="wide-only"><a href="#posters">What is on</a></li>
       <li><a href="#seats">Seats</a></li>
-      <li class="wide-only"><a href="#day">Load-in</a></li>
-      <li><a href="#supper">Supper</a></li>
+      <li class="wide-only"><a href="#day">Show day</a></li>
+      <li class="wide-only"><a href="#supper">Supper</a></li>
       <li class="wide-only"><a href="#classes">Classes</a></li>
       <li class="wide-only"><a href="#rules">House rules</a></li>
       <li><a href="#visit">Visit</a></li>
@@ -42,28 +42,31 @@
       <g stroke="#0a4a3b" stroke-width="12" opacity=".7"><path d="M340 300V716M400 270V716M460 250V716M520 240V716M580 230V716M640 225V716M700 222V716M760 222V716M820 225V716M880 232V716M940 240V716M1000 252V716M1060 270V716M1110 300V716"/></g><path d="M240 720H1200V790H240Z" fill="#0c4639"/>
       <g fill="#3a1c2b"><circle cx="120" cy="800" r="46"/><path d="M50 900q0-70 70-70t70 70z"/><circle cx="330" cy="820" r="46"/><path d="M260 900q0-60 70-60t70 60z"/><circle cx="540" cy="800" r="46"/><path d="M470 900q0-70 70-70t70 70z"/><circle cx="760" cy="826" r="46"/><path d="M690 900q0-50 70-50t70 50z"/><circle cx="980" cy="804" r="46"/><path d="M910 900q0-70 70-70t70 70z"/><circle cx="1200" cy="820" r="46"/><path d="M1130 900q0-60 70-60t70 60z"/></g>
     </svg>
-    <canvas class="hero-room" role="img" aria-label="Inside the hall, seen from the back. A green velvet curtain opens on a four-piece band, stage lights sweep through haze and the crowd puts its hands up."></canvas>
+    <canvas class="hero-room" aria-hidden="true"></canvas>
     <h1 id="hero-title" class="sr">Quarter Inch Hall, a live room in Logan Square, Chicago</h1>
-    <div class="sign" aria-hidden="true">
-      <div class="sign-name">Quarter Inch Hall</div>
-      <div class="sign-face">
-        <div class="sign-row"><span class="line">A LOUD LITTLE</span></div>
-        <div class="sign-row"><span class="line">ROOM IN LOGAN</span></div>
-        <div class="sign-row"><span class="line">SQUARE</span></div>
+    <div class="board">
+      <div class="sign" aria-hidden="true">
+        <div class="sign-name">Quarter Inch Hall</div>
+        <div class="sign-face">
+          <div class="sign-row"><span class="line">A LOUD LITTLE</span></div>
+          <div class="sign-row"><span class="line">ROOM IN LOGAN</span></div>
+          <div class="sign-row"><span class="line">SQUARE</span></div>
+        </div>
+        <p class="cue"><b>Cue 1</b> <span>House lights up</span></p>
+      </div>
+      <div class="stub">
+        <p>Concerts, comedy, supper and classes in a hall with 113 places. Pick a night and choose your seat.</p>
+        <a class="btn" href="#posters">See every show</a>
       </div>
     </div>
-    <div class="stub">
-      <p>Concerts, comedy, supper and classes in a hall with 113 places. Pick a night, then pick the actual chair.</p>
-      <div class="stub-acts"><a class="btn" href="#posters">See the next 28 nights</a></div>
-    </div>
-    <p class="cue" aria-hidden="true"><b>Cue 1</b> <span>House lights up, doors open</span></p>
   </div>
 </section>
 
 <section class="wall" id="posters" aria-labelledby="posters-title">
+  <div class="wall-spot" aria-hidden="true"></div>
   <div class="wall-head">
-    <h2 id="posters-title">The next 28 nights, pasted up</h2>
-    <p>Bands, comics, two kitchens and a workbench. The room is dark on Mondays, Christmas Eve, Christmas Day and New Year’s Day. Prices include estimated tax, and there is no booking fee.</p>
+    <h2 id="posters-title">On the wall</h2>
+    <p>Every show in the next four weeks. Pick a kind of show or a date. The hall is closed on Mondays, Christmas Eve, Christmas Day and New Year’s Day. Prices include estimated tax, and there is no booking fee.</p>
   </div>
   <div class="filters" hidden>
     <div class="types" role="group" aria-label="Kind of night"></div>
@@ -89,7 +92,7 @@
 
 <section class="seats" id="seats" aria-labelledby="seats-title">
   <div class="seats-head">
-    <h2 id="seats-title">Choose the chair</h2>
+    <h2 id="seats-title">Choose your seat</h2>
     <div class="night">
       <label for="night">Night</label>
       <select id="night"></select>
@@ -107,80 +110,76 @@
   </div>
 </section>
 
-<section class="day" id="day" aria-labelledby="day-title">
-  <svg class="day-cable" aria-hidden="true"></svg>
-  <h2 id="day-title">Six hours before the first song</h2>
-  <ol class="day-list">
-    <li><div class="gear" data-gear="case"></div><div class="day-text"><h3>2 pm, load-in</h3><p>The van backs up to the alley door. There are four steps and no elevator, so the bass amp goes first while arms are fresh.</p></div></li>
-    <li><div class="gear" data-gear="mic"></div><div class="day-text"><h3>4 pm, line check</h3><p>Every microphone gets tapped and named out loud. Sixteen channels on the desk, and we write each one on tape.</p></div></li>
-    <li><div class="gear" data-gear="wedge"></div><div class="day-text"><h3>5 pm, soundcheck</h3><p>The band plays two songs to an empty floor. Monitors are turned up until the singer stops pointing at the ceiling.</p></div></li>
-    <li><div class="gear" data-gear="roll"></div><div class="day-text"><h3>7 pm, doors</h3><p>Tickets come off a roll at the booth. Held seats are kept for thirty minutes after doors, then they go to the waitlist.</p></div></li>
-    <li><div class="gear" data-gear="par"></div><div class="day-text"><h3>8 pm, house to half</h3><p>The house lights go down in eight seconds. The bar stops the blender. Somebody always whoops too early.</p></div></li>
-  </ol>
-</section>
-
-<section class="supper" id="supper" aria-labelledby="supper-title">
-  <div class="supper-stage">
-    <div class="supper-copy">
-      <h2 id="supper-title">Sundays turn over slowly</h2>
+<div class="inside">
+  <div class="inside-stage" aria-hidden="true"></div>
+  <section class="part part-day" id="day" aria-labelledby="day-title">
+    <div class="hold"><div class="paper-card runsheet">
+      <h2 id="day-title">A concert day</h2>
+      <ol>
+        <li><b>2 pm</b><span>Load-in. Gear comes in from the alley, up four steps.</span></li>
+        <li><b>4 pm</b><span>Line check. Sixteen channels, tested one at a time.</span></li>
+        <li><b>5 pm</b><span>Soundcheck. The band plays two songs to set the monitors.</span></li>
+        <li><b>7 pm</b><span>Doors. Held seats are kept for thirty minutes.</span></li>
+        <li><b>8 pm</b><span>House lights down.</span></li>
+      </ol>
+    </div></div>
+  </section>
+  <section class="part part-supper" id="supper" aria-labelledby="supper-title">
+    <div class="hold"><div class="paper-card menu">
+      <h2 id="supper-title">Sunday supper club</h2>
       <p class="supper-price">Lakefront Supper is $78 a head, estimated tax included, at shared tables of four. Gratuity is not added.</p>
       <ol class="courses">
-        <li><h3>Celery root soup</h3><p>Rye crumbs, chive oil, a spoon of sour cream.</p></li>
-        <li><h3>Smoked whitefish</h3><p>Pickled beet, horseradish, buttered pumpernickel.</p></li>
-        <li><h3>Pork chop and cabbage</h3><p>Grilled on the bone, mustard, caraway. Mushroom steak for vegetarians.</p></li>
-        <li><h3>Sour cherry pie</h3><p>Lattice top, vanilla ice cream, coffee if you ask.</p></li>
+        <li><b>Celery root soup</b><span>Rye crumbs, chive oil, sour cream</span></li>
+        <li><b>Smoked whitefish</b><span>Pickled beet, horseradish, pumpernickel</span></li>
+        <li><b>Pork chop and cabbage</b><span>Or mushroom steak, with mustard and caraway</span></li>
+        <li><b>Sour cherry pie</b><span>Vanilla ice cream and coffee</span></li>
       </ol>
-      <button class="btn btn-gold" type="button" data-act="lakefront">Pick a supper table</button>
-    </div>
-    <svg class="lazy" viewBox="-500 -500 1000 1000" role="img" aria-label="A round table seen from above with four plates on a turning board: soup, smoked whitefish, pork chop and cherry pie"></svg>
-  </div>
-</section>
-
-<section class="desk" id="classes" aria-labelledby="desk-title">
-  <div class="desk-head">
-    <h2 id="desk-title">Tuesday, you run the lights</h2>
-    <p>First Night on the Desk is $45 for two and a half hours. Try it here. Drag a fader or use the arrow keys.</p>
-    <button class="btn" type="button" data-act="desk">Pick a class night</button>
-  </div>
-  <div class="rig">
-    <svg class="rig-stage" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-    <div class="rig-desk"></div>
-  </div>
-</section>
+      <button class="btn" type="button" data-act="lakefront">Pick a supper table</button>
+    </div></div>
+  </section>
+  <section class="part part-desk" id="classes" aria-labelledby="desk-title">
+    <div class="hold"><div class="console">
+      <div class="console-head"><h2 id="desk-title">Tuesday lighting class</h2>
+      <p>First Night on the Desk is $45 for two and a half hours. Drag a fader to change the lights in the room.</p></div>
+      <div class="rig-desk"></div>
+      <button class="btn" type="button" data-act="desk">Pick a class night</button>
+    </div></div>
+  </section>
+</div>
 
 <section class="rules" id="rules" aria-labelledby="rules-title">
   <div class="rules-head">
-    <h2 id="rules-title">Read the back of the ticket</h2>
+    <h2 id="rules-title">House rules</h2>
     <svg class="reel" viewBox="-160 -160 320 320" aria-hidden="true"></svg>
   </div>
   <ol class="tickets">
     <li><h3>Ages</h3><p>The age is on each bill. All ages means under-sixteens come with an adult. Bring photo ID for 18 and 21 nights.</p></li>
     <li><h3>Price</h3><p>One number, estimated tax included. No booking fee, no door surcharge, no printing charge.</p></li>
-    <li><h3>Changing your mind</h3><p>Tell us by noon on the day and your seat goes to the waitlist. After noon it is yours to give away.</p></li>
+    <li><h3>Changing your mind</h3><p>Tell us by noon on the day and your seat goes to the waitlist. After noon you can give it to someone else.</p></li>
     <li><h3>Access</h3><p>Step-free through the side door. Tables 1, 4 and 9 have room for a wheelchair, and a companion sits free.</p></li>
     <li><h3>Volume</h3><p>Foam earplugs are free at the bar. Table 10 and the stools at the far end are the quietest places.</p></li>
-    <li><h3>Late</h3><p>Come in between songs. For comedy, come in between comics, or expect to be spoken to.</p></li>
+    <li><h3>Late</h3><p>Come in between songs, or between comics on comedy nights.</p></li>
   </ol>
 </section>
 
-<section class="visit" id="visit" aria-labelledby="visit-title">
-  <svg class="street" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="The front of the hall at dusk with its lit marquee, next to the elevated train tracks"></svg>
-  <div class="visit-card">
-    <h2 id="visit-title">Under the tracks in Logan Square</h2>
-    <p>Take the Blue Line toward O’Hare and get off in Logan Square. Look for the marquee. Bike racks are on the sidewalk and street parking fills by 7 pm.</p>
-    <dl><div><dt>Bar</dt><dd>Opens with doors, closes one hour after the last song</dd></div><div><dt>Box office</dt><dd>At the booth from doors, Tuesday to Sunday</dd></div><div><dt>Kitchen</dt><dd>Sundays only</dd></div></dl>
-  </div>
-</section>
+<div class="outside">
+  <div class="outside-stage" aria-hidden="true"></div>
+  <section class="part part-visit" id="visit" aria-labelledby="visit-title">
+    <div class="hold"><div class="paper-card">
+      <h2 id="visit-title">Getting here</h2>
+      <p>The hall is in Logan Square, next to the elevated Blue Line. Bike racks are on the sidewalk. Street parking is usually full by 7 pm.</p>
+      <dl><div><dt>Bar</dt><dd>Opens with doors, closes one hour after the last song</dd></div><div><dt>Box office</dt><dd>At the booth from doors, Tuesday to Sunday</dd></div><div><dt>Kitchen</dt><dd>Sundays only</dd></div></dl>
+    </div></div>
+  </section>
+  <footer class="part part-foot foot">
+    <div class="hold"><div class="foot-in">
+      <p class="foot-name">Quarter Inch Hall</p>
+      <p>Logan Square, Chicago. Closed on Mondays. The ghost light stays on overnight.</p>
+      <ul class="foot-links"><li><a href="#posters">What is on</a></li><li><a href="#seats">Seating plan</a></li><li><a href="#rules">House rules</a></li><li><a href="#visit">Getting here</a></li></ul>
+    </div></div>
+  </footer>
+</div>
 </main>
-
-<footer class="foot">
-  <div class="foot-glow" aria-hidden="true"></div>
-  <svg class="ghost" viewBox="0 0 120 520" aria-hidden="true"><g fill="none" stroke="#b9a58a" stroke-width="5"><path d="M60 120V500M22 506h76M60 480l-30 26M60 480l30 26"/><path d="M60 24c-30 0-38 26-38 48s16 46 38 46 38-24 38-46-8-48-38-48zM60 24v94M22 70h76M30 40q30 12 60 0M30 100q30-12 60 0" stroke-width="2.5"/></g><path class="ghost-bulb" d="M60 38c-18 0-24 16-22 30 2 12 12 18 13 30h18c1-12 11-18 13-30 2-14-4-30-22-30z" fill="#ffe7b0"/><path d="M52 98h16v16H52z" fill="#b9a58a"/><path d="M60 120C66 240 46 300 60 400s-20 90 60 112" fill="none" stroke="#0b0a0d" stroke-width="4"/></svg>
-  <p class="foot-line">When everyone has gone home, one bulb stays lit on the stage.</p>
-  <p class="foot-name" aria-hidden="true">Quarter Inch Hall</p>
-  <ul class="foot-links"><li><a href="#posters">What is on</a></li><li><a href="#seats">Seating plan</a></li><li><a href="#rules">House rules</a></li><li><a href="#visit">Getting here</a></li></ul>
-  <p class="foot-note">Quarter Inch Hall, Logan Square, Chicago. Dark on Mondays.</p>
-</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>

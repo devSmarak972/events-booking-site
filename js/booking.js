@@ -21,8 +21,8 @@
   wall.innerHTML = L.ACTS.map(function (a) {
     var dates = events.filter(function (e) { return e.act.id === a.id; });
     if (!dates.length) return '';
-    return '<li class="bill" data-id="' + a.id + '"><button type="button" class="bill-poster" data-ev="' + dates[0].id + '" aria-label="Choose seats for ' + esc(a.title) + ', ' + L.longDate(dates[0].date) + '"><span class="paper">' + P.svg(a, L.shortDate(dates[0].date).replace(' ', ', ')) + '<i class="curl" aria-hidden="true"></i></span></button>' +
-      '<h3>' + esc(a.title) + '</h3><p>' + esc(a.blurb) + ' ' + a.ages + '.</p><p class="bill-price">' + (Object.keys(a.price).length > 1 ? 'From ' : '') + L.usd(L.fromPrice(a)) + ', show ' + L.clock12(a.start) + '</p><div class="bill-dates"></div></li>';
+    return '<li class="bill" data-id="' + a.id + '"><button type="button" class="bill-poster" data-ev="' + dates[0].id + '" aria-label="Choose seats for ' + esc(a.title) + ', ' + L.longDate(dates[0].date) + '"><span class="paper">' + P.svg(a, L.shortDate(dates[0].date).replace(' ', ', ')) + '<i class="curl" aria-hidden="true"></i><i class="tape" aria-hidden="true"></i></span></button>' +
+      '<div class="bill-info"><h3>' + esc(a.title) + '</h3><p>' + esc(a.blurb) + ' ' + a.ages + '.</p><p class="bill-price">' + (Object.keys(a.price).length > 1 ? 'From ' : '') + L.usd(L.fromPrice(a)) + ', show ' + L.clock12(a.start) + '</p><div class="bill-dates"></div></div></li>';
   }).join('');
   $$('.bill').forEach(function (li) {
     var h = L.hash(li.dataset.id);
@@ -41,7 +41,7 @@
   var dayHtml = '';
   for (var i = 0; i < L.DAYS_AHEAD; i++) {
     var iso = L.addDays(now.date, i), some = events.some(function (e) { return e.date === iso; }), sd = L.shortDate(iso).split(' ');
-    dayHtml += '<button type="button" data-date="' + iso + '" aria-pressed="false" aria-label="' + L.longDate(iso) + (some ? '' : ', no show') + '"' + (some ? '' : ' class="dark"') + '><span>' + sd[0] + '</span><b>' + sd[2] + '</b><span>' + (some ? sd[1] : 'dark') + '</span></button>';
+    dayHtml += '<button type="button" data-date="' + iso + '" aria-pressed="false" aria-label="' + L.longDate(iso) + (some ? '' : ', no show') + '"' + (some ? '' : ' class="dark"') + '><span>' + sd[0] + '</span><b>' + sd[2] + '</b><span>' + (some ? sd[1] : 'closed') + '</span></button>';
   }
   days.innerHTML = dayHtml;
 
@@ -56,12 +56,13 @@
     });
     $$('button', types).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.type === filt.type); });
     $$('button', days).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.date === filt.date); });
+    wall.classList.toggle('filtered', filt.type !== 'all' || !!filt.date);
     var none = $('.none'); none.hidden = !!list.length;
     if (!list.length) {
       var next = L.filterEvents(events, filt.type, '').find(function (e) { return e.date > filt.date; }) || events[0];
       none.innerHTML = 'Nothing like that on ' + L.longDate(filt.date) + '. Next up is ' + esc(next.act.title) + ', ' + L.longDate(next.date) + '. <button type="button" class="link" data-reset>Show every night</button>';
     }
-    $('.count').textContent = list.length + (list.length === 1 ? ' night' : ' nights') + (filt.date ? ' on ' + L.longDate(filt.date) : ' from ' + L.longDate(now.date) + ' to ' + L.longDate(L.addDays(now.date, L.DAYS_AHEAD - 1)));
+    $('.count').textContent = list.length + (list.length === 1 ? ' show' : ' shows') + (filt.date ? ' on ' + L.longDate(filt.date) : ' from ' + L.longDate(now.date) + ' to ' + L.longDate(L.addDays(now.date, L.DAYS_AHEAD - 1)));
     if (Flip) Flip.from(state, { duration: 0.7, ease: 'power3.inOut', stagger: 0.02, absolute: true, onEnter: function (els) { return gsap.fromTo(els, { rotation: -14, scale: 0.6, opacity: 0 }, { rotation: 0, scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(1.8)' }); }, onComplete: function () { window.ScrollTrigger.refresh(); } });
   }
   types.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { filt.type = b.dataset.type; applyFilter(); } });
@@ -232,13 +233,7 @@
   var deskEl = $('.rig-desk');
   deskEl.innerHTML = window.RIG.names.map(function (n, i) { return '<div class="ch"><input type="range" id="ch' + i + '" min="0" max="100" value="' + [80, 35, 95, 60, 20, 70][i] + '"><label for="ch' + i + '"><b style="background:' + window.RIG.gels[i] + '"></b>' + n + '</label></div>'; }).join('');
   window.paintRig = function () {
-    var beams = $$('.rig-beam'), lens = $$('.rig-lens');
-    $$('.rig-desk input').forEach(function (inp, i) { beams[i].style.opacity = inp.value / 100; lens[i].style.opacity = 0.15 + inp.value / 118; });
+    if (window.hallRoom) $$('.rig-desk input').forEach(function (inp, i) { window.hallRoom.levels[i] = inp.value / 100; });
   };
-  deskEl.addEventListener('input', window.paintRig); window.paintRig();
-
-  /* ---------- street marquee and its two poster cases ---------- */
-  var up = events.filter(function (e) { return e.act.type !== 'class'; }).slice(0, 3);
-  $('#mq-lines').innerHTML = up.map(function (e, i) { var s = (L.shortDate(e.date).split(' ')[0] + ' ' + e.act.title.replace(/:.*/, '')).toUpperCase(); return '<text x="800" y="' + (495 + i * 40) + '"' + (s.length > 26 ? ' textLength="530" lengthAdjust="spacingAndGlyphs"' : '') + '>' + esc(s) + '</text>'; }).join('');
-  ['#case-a', '#case-b'].forEach(function (id, i) { $(id).innerHTML = '<rect x="-8" y="-8" width="126" height="176" fill="#e0a83e"/>' + P.svg(up[i].act, L.shortDate(up[i].date).replace(' ', ', ')).replace('<svg ', '<svg width="110" height="160" preserveAspectRatio="none" ').replace(/tubaArc/g, 'tubaArcS' + i).replace(/#?\bm([AB])\b/g, function (m) { return m + 's' + i; }); });
+  deskEl.addEventListener('input', window.paintRig);
 })();
