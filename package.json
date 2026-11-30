@@ -1,0 +1,8 @@
+{
+  "name": "events-booking-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static site for a fictional independent venue in Chicago, with a scroll-run 3D room and a working seat hold.",
+  "author": "Smarak Kanjilal <smarakdev@gmail.com>",
+  "scripts": { "test": "node tests/logic.test.js" }
+}
