@@ -1,7 +1,7 @@
-/* Drawings used by the page: the seating plan and the ticket reel. */
+/* Drawings used by the page: the seating plan. */
 (function () {
   'use strict';
-  var T = Math.PI * 2, C = Math.cos, S = Math.sin, L = window.HallLogic;
+  var L = window.HallLogic;
   function rep(n, f) { var o = ''; for (var i = 0; i < n; i++) o += f(i); return o; }
   function f1(n) { return Math.round(n * 10) / 10; }
   var $ = function (s) { return document.querySelector(s); };
@@ -26,8 +26,4 @@
     '<rect class="plan-light" x="11" y="11" width="978" height="738" fill="url(#pl)" style="mix-blend-mode:multiply" opacity=".8"/><ellipse class="plan-spot" cx="0" cy="0" rx="120" ry="100" fill="#fff2c8" opacity=".28"/><g class="plan-stand" transform="translate(250 640)"><rect x="-14" y="-6" width="640" height="84" fill="#f2d9c8" opacity=".92"/><g class="standers">' + rep(L.STANDING, function (i) { return '<g transform="translate(' + f1((i % 20) * 31.6 + 6 + (Math.floor(i / 20) % 2) * 9) + ' ' + (10 + Math.floor(i / 20) * 26) + ')"><ellipse rx="10" ry="6"/><circle r="5.4"/></g>'; }) + '</g></g>';
 
   window.RIG = { gels: ['#ff9a4a', '#ff7a6b', '#ffe08a', '#8fd0ff', '#ffa0c0', '#a8e6b8'], names: ['Amber', 'Rose', 'Straw', 'Steel', 'Pink', 'Mint'] };
-
-  /* ---------- ticket reel ---------- */
-  $('.reel').innerHTML = '<defs><radialGradient id="rl" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#5a1028" stop-opacity=".55"/></radialGradient></defs><g class="reel-turn"><circle r="150" fill="#f2afa3" stroke="#241127" stroke-width="5"/>' + rep(18, function (i) { return '<circle cx="' + (i % 2) + '" r="' + (144 - i * 5) + '" fill="none" stroke="#d98f84" stroke-width="2"/>'; }) + rep(28, function (i) { var a = i / 28 * T; return '<path d="M' + f1(C(a) * 128) + ' ' + f1(S(a) * 128) + 'L' + f1(C(a) * 147) + ' ' + f1(S(a) * 147) + '" stroke="#7a2d3a" stroke-width="3"/>'; }) + '<circle r="48" fill="#c9a36a" stroke="#241127" stroke-width="5"/><circle r="24" fill="#241127"/><path d="M0 -46v20M0 46v-20" stroke="#8c6a38" stroke-width="7"/></g><circle r="150" fill="url(#rl)"/>';
-
 })();

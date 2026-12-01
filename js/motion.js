@@ -17,19 +17,24 @@
     b.innerHTML = h; $('.sign-face').appendChild(b);
   })();
 
+  // the sign already says the name, so the header keeps quiet while the sign is on screen
+  if (window.IntersectionObserver) new IntersectionObserver(function (e) { $('.strip').classList.toggle('signed', e[0].isIntersecting); }).observe($('.sign-name'));
+
   var shows = window.Hall.events.filter(function (e) { return e.act.type !== 'class'; }), next = shows[0];
-  var parts = ['day', 'supper', 'classes'].map(function (id) { return document.getElementById(id); });
+  var parts = ['day', 'supper', 'classes', 'rules'].map(function (id) { return document.getElementById(id); });
   var hero = $('.hero'), heroStage = $('.hero-stage'), inside = $('.inside'), insideStage = $('.inside-stage'), outside = $('.outside'), outsideStage = $('.outside-stage'), foot = $('.foot');
   var room = null, mode = '', onHero = function () {}, onInside = function () {};
 
   /* One hall, one canvas. It moves to whichever of the three places is on screen. */
   function through(el) { var r = el.getBoundingClientRect(), h = innerHeight; return clamp(-r.top / Math.max(1, r.height - h), 0, 1); }
   function across(el) { var r = el.getBoundingClientRect(); return clamp((innerHeight * 0.5 - r.top) / r.height, 0, 1); }
+  var tickets = $$('.tickets li');
+  function nearest() { var best = 0, d = 1e9, mid = innerHeight * 0.55; tickets.forEach(function (li, i) { var r = li.getBoundingClientRect(), k = Math.abs(r.top + r.height / 2 - mid); if (k < d) { d = k; best = i; } }); tickets.forEach(function (li, i) { li.classList.toggle('now', i === best); }); return best; }
   function place() {
     var seen = function (el) { var r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
-    var m = seen(hero) ? 'show' : seen(inside) ? 'inside' : seen(outside) ? 'out' : '', p = 0;
+    var m = seen(hero) ? 'show' : seen(inside) && !(inside.getBoundingClientRect().bottom < innerHeight * 0.5) ? 'inside' : seen(outside) ? 'out' : '', p = 0;
     if (m === 'show') { p = through(hero); onHero(p); }
-    if (m === 'inside') { p = across(parts[0]) + across(parts[1]) + across(parts[2]); onInside(p); }
+    if (m === 'inside') { p = across(parts[0]) + across(parts[1]) + across(parts[2]) + across(parts[3]); onInside(p); if (room && p > 2.9) room.setRule(nearest()); }
     if (m === 'out') p = across($('#visit')) + across(foot);
     if (!room) return;
     if (m && m !== mode) { room.setShow(p, true); room.mount(m, { show: heroStage, inside: insideStage, out: outsideStage }[m]); }
@@ -43,9 +48,9 @@
     window.paintRig();
     room.setMarquee(shows.slice(0, 3).map(function (e) { return (L.shortDate(e.date).split(' ')[0] + ' ' + e.act.title.replace(/:.*/, '')).toUpperCase(); }));
     root.classList.add('room-on');
-    if (motion) { place(); document.addEventListener('visibilitychange', function () { room.run(!!mode && !document.hidden); }); return; }
-    // less motion: one still in each place, and the desk still answers
     function still(m, host, p, to) { var cv = room.still(m, host, p), im = to || host.appendChild(new Image()); im.alt = ''; im.src = cv.toDataURL('image/jpeg', 0.86); return im; }
+    if (motion) { still('inside', insideStage, 4); still('out', outsideStage, 0); room.mount('show', heroStage); mode = ''; place(); document.addEventListener('visibilitychange', function () { room.run(!!mode && !document.hidden); }); return; }
+    // less motion: one still in each place, and the desk still answers
     var desk = still('inside', insideStage, 2.6); still('out', outsideStage, 0.2); room.still('show', heroStage, 0);
     $('.rig-desk').addEventListener('change', function () { still('inside', insideStage, 2.6, desk); room.still('show', heroStage, 0); });
   }).catch(function () { /* no WebGL or no network: the drawn room stays */ });
@@ -70,7 +75,7 @@
 
   /* strip: hides going down, returns going up, and its fader tracks the page */
   var strip = $('.strip'), cap = $('.strip-cap');
-  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: function (s) { gsap.set(cap, { x: s.progress * (innerWidth - 40) }); if (s.scroll() < 120 || s.getVelocity() < -250) strip.classList.remove('away'); else if (s.direction > 0) strip.classList.add('away'); } });
+  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: function (s) { gsap.set(cap, { x: s.progress * (strip.offsetWidth - 2 * cap.offsetLeft - 40) }); if (s.scroll() < 120 || s.getVelocity() < -250) strip.classList.remove('away'); else if (s.direction > 0) strip.classList.add('away'); } });
   $$('.strip li a').forEach(function (a) {
     ScrollTrigger.create({ trigger: a.getAttribute('href'), start: 'top 50%', end: 'bottom 50%', onToggle: function (s) { if (s.isActive) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); } });
   });
@@ -147,8 +152,6 @@
     var walk = gsap.timeline({ defaults: { ease: 'sine.inOut' }, scrollTrigger: { trigger: plan, start: 'top 80%', end: 'bottom 20%', scrub: 0.4 } });
     [[250, 180], [840, 320], [300, 470], [760, 640]].forEach(function (k, i) { walk[i ? 'to' : 'set']('.plan-spot', { attr: { cx: k[0], cy: k[1] } }); });
 
-    /* rules: the reel turns as the tickets pay out */
-    gsap.to('.reel-turn', { rotation: 720, svgOrigin: '0 0', ease: 'none', scrollTrigger: { trigger: '.rules', start: 'top bottom', end: 'bottom top', scrub: 0.4 } });
     ScrollTrigger.refresh(); place();
   });
 })();
