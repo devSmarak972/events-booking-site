@@ -43,7 +43,7 @@ One Three.js hall, one canvas. It moves to whichever of three places is on scree
 | Street and footer | The front of the hall with its next three shows on the marquee, then the ghost light on the empty stage. |
 | Everywhere | The header is a mixing desk scribble strip whose rail fills with the page. |
 
-Libraries from jsDelivr at exact versions: GSAP 3.13.0 (ScrollTrigger, SplitText, Flip), Lenis 1.1.13, Three.js 0.170.0. With reduced motion nothing is pinned or hidden and each scene is a still. Without WebGL or the CDN a drawn room stands in. Without JavaScript the bills and rules are still readable.
+Libraries from jsDelivr at exact versions: GSAP 3.13.0 (ScrollTrigger, SplitText, Flip), Lenis 1.1.13, Three.js 0.170.0. With reduced motion nothing is pinned or hidden and each scene is a still. When WebGL is missing, refused, lost or too slow, photographs of the same hall take over (`stills/`, taken by `tools/stills.py`, under 1.5 MB and loaded only when needed), with the right band, marquee and beams laid over them. The live hall is retried three times. Without JavaScript the bills and rules are still readable.
 
 ## Files
 
@@ -55,6 +55,7 @@ js/posters.js   twelve posters
 js/art.js       seating plan
 js/booking.js   wall, plan and slip
 js/room.js      the Three.js hall and street
+js/stills.js    photographs for when the hall cannot be drawn live
 js/motion.js    scroll motion
 tests/logic.test.js
 ```

@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@500..900&family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Big+Shoulders+Stencil:wght@600..900&family=Chango&family=Limelight&family=Monoton&family=Nanum+Pen+Script&family=Rye&family=Shrikhand&family=Special+Elite&family=UnifrakturCook:wght@700&family=Yeseva+One&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<noscript><style>.seats-grid, .night, .cue, .rig-desk, .inside-stage, .outside-stage { display: none; } .part { margin-top: 0; } .hold { min-height: 0; }</style></noscript>
+<noscript><style>.seats-grid, .night, .cue, .rig-desk { display: none; } .inside-stage { background: url(stills/d/inside0.webp) center/cover; } .outside-stage { background: url(stills/d/out0.webp) center/cover; }</style></noscript>
 </head>
 <body>
 <a class="skip" href="#posters">Skip to what is on</a>
@@ -37,11 +37,7 @@
 <main id="main">
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="hero-stage">
-    <svg class="hero-still" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <rect width="1440" height="900" fill="#dd9580"/><path d="M270 720V330Q270 190 720 190T1170 330V720Z" fill="#d9a13c"/><path d="M296 716V340Q296 214 720 214T1144 340V716Z" fill="#0f6b55"/>
-      <g stroke="#0a4a3b" stroke-width="12" opacity=".7"><path d="M340 300V716M400 270V716M460 250V716M520 240V716M580 230V716M640 225V716M700 222V716M760 222V716M820 225V716M880 232V716M940 240V716M1000 252V716M1060 270V716M1110 300V716"/></g><path d="M240 720H1200V790H240Z" fill="#0c4639"/>
-      <g fill="#3a1c2b"><circle cx="120" cy="800" r="46"/><path d="M50 900q0-70 70-70t70 70z"/><circle cx="330" cy="820" r="46"/><path d="M260 900q0-60 70-60t70 60z"/><circle cx="540" cy="800" r="46"/><path d="M470 900q0-70 70-70t70 70z"/><circle cx="760" cy="826" r="46"/><path d="M690 900q0-50 70-50t70 50z"/><circle cx="980" cy="804" r="46"/><path d="M910 900q0-70 70-70t70 70z"/><circle cx="1200" cy="820" r="46"/><path d="M1130 900q0-60 70-60t70 60z"/></g>
-    </svg>
+    <picture><source media="(max-aspect-ratio: 1/1)" srcset="stills/m/show0.webp"><img class="hero-still" src="stills/d/show0.webp" alt="" width="1120" height="700"></picture>
     <canvas class="hero-room" aria-hidden="true"></canvas>
     <h1 id="hero-title" class="sr">Quarter Inch Hall, a live room in Logan Square, Chicago</h1>
     <div class="board">
@@ -186,6 +182,8 @@
 <script src="js/posters.js" defer></script>
 <script src="js/art.js" defer></script>
 <script src="js/booking.js" defer></script>
+<script src="js/stills-data.js" defer></script>
+<script src="js/stills.js" defer></script>
 <script src="js/motion.js" defer></script>
 </body>
 </html>

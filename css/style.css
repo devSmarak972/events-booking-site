@@ -52,9 +52,19 @@ a { color: inherit; }
 .hero-stage { position: relative; height: 100svh; min-height: 620px; overflow: hidden; }
 .motion .hero { height: 520vh; }
 .motion .hero-stage { position: sticky; top: 0; }
+.hero-still { object-fit: cover; }
 .hero-still, .hero-room { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero-room { opacity: 0; transition: opacity .6s; }
 .room-on .hero-room { opacity: 1; } .room-on .hero-still { display: none; }
+/* photographs of the hall, for when it cannot be drawn live */
+.stills { position: absolute; inset: 0; z-index: 2; overflow: hidden; } .hero .stills { z-index: 0; } .board { z-index: 1; }
+.still { position: absolute; left: 50%; top: 50%; min-width: 100%; min-height: 100%; translate: -50% -50%; opacity: 0; transition: opacity .25s; }
+.still.on { opacity: 1; }
+.stills .still img { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: fill; }
+.stills .still img.still-band { inset: auto; }
+.still svg { position: absolute; overflow: visible; }
+.still .still-beams { inset: 0; width: 100%; height: 100%; mix-blend-mode: screen; }
+@media (max-aspect-ratio: 1/1) { .still { top: 0; translate: -50% 0; } .hero .still { top: 50%; translate: -50% -50%; } }
 .board { position: absolute; left: var(--gut); top: calc(var(--strip) + 34px); width: min(33vw, 500px); }
 .sign { position: relative; transform-origin: 50% -40px; }
 .sign::before, .sign::after { content: ''; position: absolute; top: -120px; height: 130px; width: 8px; background: repeating-linear-gradient(#3a2a2e 0 10px, #8d7a70 10px 14px); left: 12%; }

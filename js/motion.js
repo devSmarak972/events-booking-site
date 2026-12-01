@@ -2,7 +2,7 @@
    Scroll drives the drawn hall. Nothing is pinned unless GSAP loaded and the visitor has not asked for less motion. */
 (function () {
   'use strict';
-  var root = document.documentElement, L = window.HallLogic;
+  var Stills = window.Stills, root = document.documentElement, L = window.HallLogic;
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
@@ -23,7 +23,8 @@
   var shows = window.Hall.events.filter(function (e) { return e.act.type !== 'class'; }), next = shows[0];
   var parts = ['day', 'supper', 'classes', 'rules'].map(function (id) { return document.getElementById(id); });
   var hero = $('.hero'), heroStage = $('.hero-stage'), inside = $('.inside'), insideStage = $('.inside-stage'), outside = $('.outside'), outsideStage = $('.outside-stage'), foot = $('.foot');
-  var room = null, mode = '', onHero = function () {}, onInside = function () {};
+  var room = null, live = false, gaveUp = false, tries = 0, rule = 0, hosts = { show: heroStage, inside: insideStage, out: outsideStage };
+  var mode = '', onHero = function () {}, onInside = function () {};
 
   /* One hall, one canvas. It moves to whichever of the three places is on screen. */
   function through(el) { var r = el.getBoundingClientRect(), h = innerHeight; return clamp(-r.top / Math.max(1, r.height - h), 0, 1); }
@@ -34,26 +35,47 @@
     var seen = function (el) { var r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
     var m = seen(hero) ? 'show' : seen(inside) && !(inside.getBoundingClientRect().bottom < innerHeight * 0.5) ? 'inside' : seen(outside) ? 'out' : '', p = 0;
     if (m === 'show') { p = through(hero); onHero(p); }
-    if (m === 'inside') { p = across(parts[0]) + across(parts[1]) + across(parts[2]) + across(parts[3]); onInside(p); if (room && p > 2.9) room.setRule(nearest()); }
+    if (m === 'inside') { p = across(parts[0]) + across(parts[1]) + across(parts[2]) + across(parts[3]); onInside(p); if (p > 2.8) { rule = nearest(); if (room) room.setRule(rule); } }
     if (m === 'out') { var v = $('#visit').getBoundingClientRect(), f = foot.getBoundingClientRect(), h = innerHeight; p = clamp((h * 0.5 - v.top) / (v.height - h * 0.4), 0, 1) + clamp((h * 0.9 - f.top) / f.height, 0, 1); }
-    if (!room) return;
-    if (m && m !== mode) { room.setShow(p, true); room.mount(m, { show: heroStage, inside: insideStage, out: outsideStage }[m]); }
+    if (!live) { if (m && (gaveUp || m !== 'show' || p > 0.04)) Stills.show(m, hosts[m], p, rule); if (m) mode = ''; return; }
+    if (m && m !== mode) { room.setShow(p, true); room.mount(m, hosts[m]); }
     if (m !== mode) { mode = m; room.run(!!m && !document.hidden); }
     if (m) room.setShow(p);
   }
 
+  /* The live hall, or photographs of it. A lost or refused WebGL context falls back at once and is retried three times. */
   var fonts = document.fonts ? Promise.race([document.fonts.load('800 40px "Big Shoulders"', 'A¼'), new Promise(function (r) { setTimeout(r, 3000); })]) : Promise.resolve();
-  Promise.all([import('./room.js'), fonts]).then(function (a) {
-    room = window.hallRoom = a[0].createRoom($('.hero-room'), { show: next.act.id, day: window.Hall.events.find(function (e) { return e.act.type === 'concert'; }).act.id });
-    window.paintRig();
-    room.setMarquee(shows.slice(0, 3).map(function (e) { return (L.shortDate(e.date).split(' ')[0] + ' ' + e.act.title.replace(/:.*/, '')).toUpperCase(); }));
-    root.classList.add('room-on');
+  var bill = { show: next.act.id, day: window.Hall.events.find(function (e) { return e.act.type === 'concert'; }).act.id };
+  Stills.setup(bill, shows.slice(0, 3).map(function (e) { return (L.shortDate(e.date).split(' ')[0] + ' ' + e.act.title.replace(/:.*/, '')).toUpperCase(); }));
+  function photos(forGood) {
+    if (room) { try { room.kill(); } catch (e) { /* the context is already gone */ } }
+    live = false; room = window.hallRoom = null; mode = ''; gaveUp = true; root.classList.remove('room-on');
+    if (!forGood && tries < 3) { tries++; setTimeout(open, tries * 2500); }
+    place();
+  }
+  function open() {
+    Promise.all([import('./room.js'), fonts]).then(function (a) {
+      var old = $('.hero-room') || $('.room-canvas'), cv = document.createElement('canvas');
+      if (old) old.remove();
+      cv.className = 'hero-room room-canvas'; cv.setAttribute('aria-hidden', 'true'); heroStage.prepend(cv);
+      cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (live) photos(); });
+      room = window.hallRoom = a[0].createRoom(cv, bill);
+      room.onCrawl(function () { photos(true); });
+      window.paintRig(); room.setMarquee(Stills.lines);
+      live = true; gaveUp = false; Stills.hide(); root.classList.add('room-on');
+      if (motion) { place(); return; }
+      stillHall();
+    }).catch(function () { live = false; gaveUp = true; place(); });
+  }
+  // less motion: one still in each place, and the desk still answers
+  function stillHall() {
     function still(m, host, p, to) { var cv = room.still(m, host, p), im = to || host.appendChild(new Image()); im.alt = ''; im.src = cv.toDataURL('image/jpeg', 0.86); return im; }
-    if (motion) { room.setRule(5, true); still('inside', insideStage, 4); still('out', outsideStage, 0); room.mount('show', heroStage); mode = ''; place(); document.addEventListener('visibilitychange', function () { room.run(!!mode && !document.hidden); }); return; }
-    // less motion: one still in each place, and the desk still answers
     var desk = still('inside', insideStage, 2.6); still('out', outsideStage, 0.2); room.still('show', heroStage, 0);
-    $('.rig-desk').addEventListener('change', function () { still('inside', insideStage, 2.6, desk); room.still('show', heroStage, 0); });
-  }).catch(function () { /* no WebGL or no network: the drawn room stays */ });
+    $('.rig-desk').addEventListener('change', function () { if (!live) return; still('inside', insideStage, 2.6, desk); room.still('show', heroStage, 0); });
+  }
+  document.addEventListener('visibilitychange', function () { if (motion && live) room.run(!!mode && !document.hidden); });
+  if (!motion) { addEventListener('scroll', function () { if (!live) place(); }, { passive: true }); addEventListener('resize', function () { if (!live) place(); }); }
+  open();
 
   if (!motion) return;
   gsap.registerPlugin(ScrollTrigger, SplitText);

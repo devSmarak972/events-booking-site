@@ -46,7 +46,7 @@ function bake(root, keep) {
 }
 
 export function createRoom(canvas, bill) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.25));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   const scene = new THREE.Scene();
@@ -602,7 +602,7 @@ export function createRoom(canvas, bill) {
 
   /* ---------- one state in, one picture out ---------- */
   let mode = 'show', target = 0, show = 0, px = 0, py = 0, tx = 0, ty = 0, intro = 0, frameNo = 0;
-  let rule = 0; const levels = [.8, .35, .95, .6, .2, .7];
+  let rule = 0, bare = false, onCrawl = null, crawl = 0; const levels = [.8, .35, .95, .6, .2, .7];
   const v1 = V(0, 0, 0), look = V(0, 0, 0), dir = V(0, 0, 0), q1 = new THREE.Quaternion(), down = V(0, -1, 0), warmFog = new THREE.Color(0xc98674), darkFog = new THREE.Color(0x24141f), tmp = V(0, 0, 0);
   function aim(x, ax, y, z) { dir.set(ax - x.root.position.x, y - x.root.position.y + .32, z - x.root.position.z).normalize(); x.pivot.quaternion.copy(q1.setFromUnitVectors(down, dir)); }
   function hall(s, t) {
@@ -615,7 +615,7 @@ export function createRoom(canvas, bill) {
     bulbs.forEach((_, i) => { const on = (((i + Math.floor(t * 7)) % 3 === 0) ? 1 : .42) * intro * (s.bulbs === undefined ? 1 : s.bulbs); bulbI.setColorAt(i, bulbC.setRGB(on, .84 * on, .55 * on)); }); bulbI.instanceColor.needsUpdate = true;
     foot.position.set(...s.lamp[0]); foot.intensity = s.lamp[1]; foot.distance = s.lamp[2];
     if (open < .25) micG.visible = false; // closed curtain: no loose mic head shining in front of it
-    setCurtain(open, t); const cur = mode === 'show' ? showL : dayL; acts.forEach((l) => { l.g.visible = l === cur && s.band; }); kit.visible = mode !== 'show' || cur.drums; amps.forEach((g) => { g.visible = mode !== 'show' || cur.loud; });
+    setCurtain(open, t); const cur = mode === 'show' ? showL : dayL; acts.forEach((l) => { l.g.visible = l === cur && s.band && !bare; }); kit.visible = mode !== 'show' || (cur.drums && !bare); amps.forEach((g) => { g.visible = mode !== 'show' || (cur.loud && !bare); });
     wash.intensity = stageUp * (5 + energy * 2); drop.material.color.setScalar(.1 + stageUp * .5 + hit * .25 + (s.fill ? .5 : 0)); backLight.intensity = s.backL;
     const chase = Math.floor(t * 2.4 + show * 40);
     front.forEach((x, i) => {
@@ -707,14 +707,18 @@ export function createRoom(canvas, bill) {
   let running = false, raf = 0; const t0 = performance.now();
   // slow machine: draw fewer pixels rather than fewer frames
   let last = 0, slow = 0, ratio = renderer.getPixelRatio();
-  function watch(n) { if (n - last > 26 && n - last < 400) slow++; else slow = Math.max(0, slow - 1); last = n; if (slow > 60 && ratio > 0.9) { slow = 0; ratio *= 0.75; renderer.setPixelRatio(ratio); resize(); } }
-  function loop() { if (!running) return; watch(performance.now()); show += (target - show) * .14; intro = Math.min(1, .55 + (performance.now() - t0) / 1600); frame((performance.now() - t0) / 1000 + 3); raf = requestAnimationFrame(loop); }
+  function watch(n) { crawl = n - last > 130 && n - last < 1500 ? crawl + 1 : Math.max(0, crawl - 2); if (crawl > 25 && onCrawl) { crawl = 0; onCrawl(); return; } if (n - last > 26 && n - last < 400) slow++; else slow = Math.max(0, slow - 1); last = n; if (slow > 60 && ratio > 0.9) { slow = 0; ratio *= 0.75; renderer.setPixelRatio(ratio); resize(); } }
+  function loop() { if (!running || renderer.getContext().isContextLost()) return; watch(performance.now()); show += (target - show) * .14; intro = Math.min(1, .55 + (performance.now() - t0) / 1600); frame((performance.now() - t0) / 1000 + 3); raf = requestAnimationFrame(loop); }
   resize();
   return {
     levels, setMarquee, setRule(n, now) { rule = n; if (now) RP.forEach((x, i) => x.scale.setScalar(i === n ? 1 : .001)); },
     mount(m, host) { if (host !== canvas.parentNode) host.prepend(canvas); if (m !== mode) { mode = m; show = target; } resize(); },
     setShow(p, jump) { target = p; if (jump) show = p; },
     pointer(x, y) { tx = x; ty = y; },
+    onCrawl(f) { onCrawl = f; },
+    kill() { this.run(false); removeEventListener('resize', resize); renderer.dispose(); },
+    // the next two are used by tools/stills.py
+    bare(on) { bare = on; }, project(x, y, z) { const q = new THREE.Vector3(x, y, z).project(cam); return [(q.x + 1) * 50, (1 - q.y) * 50]; },
     run(on) { if (on === running) return; running = on; if (on) loop(); else cancelAnimationFrame(raf); },
     still(m, host, p) { this.mount(m, host); show = target = p; intro = 1; frameNo = 1; setCrowd(0, 3, 0, 0); frame(3.6); frame(3.6); frame(3.6); return canvas; }
   };
