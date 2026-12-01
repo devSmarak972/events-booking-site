@@ -39,7 +39,7 @@ One Three.js hall, one canvas. It moves to whichever of three places is on scree
 | A concert day | The same hall at 2, 4, 5, 7 and 8 pm: road cases, a cable run to the microphone, a monitor with a live meter, the ticket roll as the crowd walks in, then house lights down. The run sheet marks the hour. |
 | Supper club | A lazy Susan turns one course at a time and the menu marks it. |
 | Lighting class | Six faders drive the lamps in the hall. Scroll rides them until you touch one. |
-| House rules | The ticket reel turns beside the strip. |
+| House rules | On the box office counter, one prop for the rule you are reading: an ID card, a price card, a telephone, the side door, earplugs, a clock. |
 | Street and footer | The front of the hall with its next three shows on the marquee, then the ghost light on the empty stage. |
 | Everywhere | The header is a mixing desk scribble strip with a fader that tracks the page. |
 
@@ -52,7 +52,7 @@ index.html
 css/style.css
 js/logic.js     pure rules: dates, seats, holds, totals, waitlist, code
 js/posters.js   twelve posters
-js/art.js       seating plan and ticket reel
+js/art.js       seating plan
 js/booking.js   wall, plan and slip
 js/room.js      the Three.js hall and street
 js/motion.js    scroll motion

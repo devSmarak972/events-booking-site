@@ -29,13 +29,13 @@
   function through(el) { var r = el.getBoundingClientRect(), h = innerHeight; return clamp(-r.top / Math.max(1, r.height - h), 0, 1); }
   function across(el) { var r = el.getBoundingClientRect(); return clamp((innerHeight * 0.5 - r.top) / r.height, 0, 1); }
   var tickets = $$('.tickets li');
-  function nearest() { var best = 0, d = 1e9, mid = innerHeight * 0.55; tickets.forEach(function (li, i) { var r = li.getBoundingClientRect(), k = Math.abs(r.top + r.height / 2 - mid); if (k < d) { d = k; best = i; } }); tickets.forEach(function (li, i) { li.classList.toggle('now', i === best); }); return best; }
+  function nearest() { var best = 0, d = 1e9, mid = innerHeight * 0.55; tickets.forEach(function (li, i) { var r = li.getBoundingClientRect(), k = Math.abs(r.top + r.height / 2 - mid); if (k <= d + 1) { d = Math.min(d, k); best = i; } }); tickets.forEach(function (li, i) { li.classList.toggle('now', i === best); }); return best; }
   function place() {
     var seen = function (el) { var r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
     var m = seen(hero) ? 'show' : seen(inside) && !(inside.getBoundingClientRect().bottom < innerHeight * 0.5) ? 'inside' : seen(outside) ? 'out' : '', p = 0;
     if (m === 'show') { p = through(hero); onHero(p); }
     if (m === 'inside') { p = across(parts[0]) + across(parts[1]) + across(parts[2]) + across(parts[3]); onInside(p); if (room && p > 2.9) room.setRule(nearest()); }
-    if (m === 'out') p = across($('#visit')) + across(foot);
+    if (m === 'out') { var v = $('#visit').getBoundingClientRect(), f = foot.getBoundingClientRect(), h = innerHeight; p = clamp((h * 0.5 - v.top) / (v.height - h * 0.4), 0, 1) + clamp((h * 0.9 - f.top) / f.height, 0, 1); }
     if (!room) return;
     if (m && m !== mode) { room.setShow(p, true); room.mount(m, { show: heroStage, inside: insideStage, out: outsideStage }[m]); }
     if (m !== mode) { mode = m; room.run(!!m && !document.hidden); }
@@ -49,7 +49,7 @@
     room.setMarquee(shows.slice(0, 3).map(function (e) { return (L.shortDate(e.date).split(' ')[0] + ' ' + e.act.title.replace(/:.*/, '')).toUpperCase(); }));
     root.classList.add('room-on');
     function still(m, host, p, to) { var cv = room.still(m, host, p), im = to || host.appendChild(new Image()); im.alt = ''; im.src = cv.toDataURL('image/jpeg', 0.86); return im; }
-    if (motion) { still('inside', insideStage, 4); still('out', outsideStage, 0); room.mount('show', heroStage); mode = ''; place(); document.addEventListener('visibilitychange', function () { room.run(!!mode && !document.hidden); }); return; }
+    if (motion) { room.setRule(5, true); still('inside', insideStage, 4); still('out', outsideStage, 0); room.mount('show', heroStage); mode = ''; place(); document.addEventListener('visibilitychange', function () { room.run(!!mode && !document.hidden); }); return; }
     // less motion: one still in each place, and the desk still answers
     var desk = still('inside', insideStage, 2.6); still('out', outsideStage, 0.2); room.still('show', heroStage, 0);
     $('.rig-desk').addEventListener('change', function () { still('inside', insideStage, 2.6, desk); room.still('show', heroStage, 0); });

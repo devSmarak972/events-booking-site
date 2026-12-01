@@ -381,7 +381,7 @@ export function createRoom(canvas) {
   const stacked = group(1.1, 1.06 + 1.28, -1.5); [0, 1, 2].forEach((i) => { const m = add(new THREE.TorusGeometry(.2 - i * .02, .03, 8, 26), std([0xe23b28, 0x2f8ab0, 0xf0b04a][i], { roughness: .5 }), -.3 + i * .3, .05, 0, stacked); m.rotation.x = Math.PI / 2; });
   // one cable across the stage, with its jack
   const cablePath = new THREE.CatmullRomCurve3([[-6, 1.1, -1.2], [-4.4, 1.1, -.8], [-3.2, 1.1, -1.3], [-2, 1.1, -.75], [-1, 1.1, -1.4], [-.2, 1.1, -.9], [.6, 1.1, -1.3], [.35, 1.12, -1.75], [.03, 1.3, -1.92], [.02, 2.3, -1.9], [0, 2.5, -1.92]].map((q) => V(...q)));
-  const cableM = add(new THREE.TubeGeometry(cablePath, 260, .02, 8), std(0xe23b28, { roughness: .45 }));
+  const cableM = add(new THREE.TubeGeometry(cablePath, 260, .013, 8), std(0xe23b28, { roughness: .45 }));
   const jack = group(0, 0, 0); add(cyl(.045, .03, .16, 12), rubber, 0, -.02, 0, jack); add(cyl(.05, .05, .16, 14), chrome, 0, .13, 0, jack); add(cyl(.026, .026, .2, 12), gold, 0, .3, 0, jack); add(new THREE.ConeGeometry(.026, .07, 12), gold, 0, .43, 0, jack);
   // microphone on its clip, big enough to look at
   const micG = group(0, 2.52, -1.95); (function () {
@@ -402,10 +402,10 @@ export function createRoom(canvas) {
     const rt = tex(256, 256, (c) => { c.fillStyle = '#f2afa3'; c.fillRect(0, 0, 256, 256); for (let i = 0; i < 22; i++) { c.strokeStyle = i % 2 ? '#d98f84' : '#e29f94'; c.lineWidth = 2; c.beginPath(); c.arc(128 + (i % 2), 128, 124 - i * 4.4, 0, 7); c.stroke(); } c.strokeStyle = '#7a2d3a'; c.lineWidth = 3; for (let i = 0; i < 18; i++) { c.beginPath(); c.moveTo(128 + Math.cos(i * .349) * 112, 128 + Math.sin(i * .349) * 112); c.lineTo(128 + Math.cos(i * .349) * 126, 128 + Math.sin(i * .349) * 126); c.stroke(); } });
     const d = add(cyl(.34, .34, .2, 40), std(0xe9a396), 0, 0, 0, reel); d.rotation.x = Math.PI / 2; [1, -1].forEach((s) => { const m = add(new THREE.CircleGeometry(.34, 40), lam(0xffffff, { map: rt, side: THREE.DoubleSide }), 0, 0, s * .102, reel); }); add(cyl(.09, .09, .24, 18), std(0xc9a36a), 0, 0, 0, reel).rotation.x = Math.PI / 2; add(cyl(.04, .04, .3, 12), rubber, 0, 0, 0, reel).rotation.x = Math.PI / 2;
   })();
-  add(box(.06, .42, .06), chrome, -.45, 1.2, -.16, booth); add(box(.06, .42, .06), chrome, -.45, 1.2, .16, booth);
+  const tkit = group(0, 0, 0, booth); add(box(.06, .42, .06), chrome, -.45, 1.2, -.16, tkit); add(box(.06, .42, .06), chrome, -.45, 1.2, .16, tkit);
   const stripT = tex(512, 64, (c) => { c.fillStyle = '#f2afa3'; c.fillRect(0, 0, 512, 64); c.fillStyle = '#7a2d3a'; c.font = '800 26px "Big Shoulders",sans-serif'; c.textAlign = 'center'; for (let i = 0; i < 4; i++) { c.fillText('ADMIT ONE', 64 + i * 128, 30); c.fillText('0447' + (i + 1), 64 + i * 128, 56); c.fillRect(i * 128, 0, 3, 64); } });
-  stripT.wrapS = THREE.RepeatWrapping; (function () { const g = new THREE.PlaneGeometry(1.5, .19, 30, 1), P = g.attributes.position; for (let i = 0; i < P.count; i++) { const u2 = P.getX(i) / 1.5 + .5; P.setXYZ(i, -.45 + u2 * 1.5, 1.7 - Math.min(1, u2 * 1.7) ** 2 * .67, P.getY(i)); } g.computeVertexNormals(); const m = add(g, lam(0xffffff, { map: stripT, side: THREE.DoubleSide }), 0, 0, 0, booth); m.position.y = 0; })();
-  (function () { add(box(.5, .16, .34), std(0x2b2730), .75, 1.09, 0, booth); add(cyl(.03, .05, .3, 10), gold, .2, 1.16, -.2, booth); add(new THREE.SphereGeometry(.13, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffdfa0, toneMapped: false }), .2, 1.4, -.2, booth); })();
+  stripT.wrapS = THREE.RepeatWrapping; (function () { const g = new THREE.PlaneGeometry(1.5, .19, 30, 1), P = g.attributes.position; for (let i = 0; i < P.count; i++) { const u2 = P.getX(i) / 1.5 + .5; P.setXYZ(i, -.45 + u2 * 1.5, 1.7 - Math.min(1, u2 * 1.7) ** 2 * .67, P.getY(i)); } g.computeVertexNormals(); const m = add(g, lam(0xffffff, { map: stripT, side: THREE.DoubleSide }), 0, 0, 0, tkit); m.position.y = 0; })();
+  (function () { add(box(.5, .16, .34), std(0x2b2730), 1.0, 1.09, -.1, booth); add(cyl(.03, .05, .3, 10), gold, -1, 1.16, -.2, booth); add(new THREE.SphereGeometry(.13, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffdfa0, toneMapped: false }), -1, 1.38, -.2, booth); })();
   // one prop on the ticket table for each house rule
   const rp = group(-.1, 1.02, .12, booth), RP = [];
   (function () {
@@ -414,7 +414,7 @@ export function createRoom(canvas) {
     let q = g(); // ages: an ID card and a wristband
     const id = add(box(.74, .47, .016), [0, 0, 0, 0, 1, 0].map((f) => f ? card(1, 1, (c) => { c.fillStyle = '#dfe9ee'; c.fillRect(0, 0, 370, 236); c.fillStyle = '#24566e'; c.fillRect(0, 0, 370, 48); c.fillStyle = '#fff'; c.font = '800 34px "Big Shoulders",sans-serif'; c.fillText('PHOTO ID', 18, 37); c.fillStyle = '#b9cbd4'; c.fillRect(20, 66, 110, 146); c.fillStyle = '#8d5a3f'; c.beginPath(); c.arc(75, 118, 28, 0, 7); c.fill(); c.fillStyle = '#1d1311'; c.beginPath(); c.arc(75, 110, 30, 3.1, 6.3); c.fill(); c.fillStyle = '#b5402e'; c.beginPath(); c.ellipse(75, 212, 48, 58, 0, 3.14, 6.29); c.fill(); c.fillStyle = '#241127'; c.font = '700 27px "Big Shoulders",sans-serif'; c.fillText('Date of birth', 150, 98); c.font = '900 40px "Big Shoulders",sans-serif'; c.fillText('03 14 2001', 150, 140); c.fillStyle = '#7f9fb0'; c.fillRect(150, 166, 190, 10); c.fillRect(150, 186, 150, 10); }, 370, 236) : std(0xdfe9ee)), 0, .3, 0, q); id.rotation.x = -.16; add(cyl(.025, .025, .2, 10), chrome, 0, .1, -.12, q).rotation.x = .5; const band = add(new THREE.CylinderGeometry(.15, .15, .07, 32, 1, true), std(0xe9a020, { side: THREE.DoubleSide, roughness: .4 }), .52, .05, .12, q); band.rotation.z = .12;
     q = g(); // price: a tent card and coins
-    const tent = add(box(.62, .42, .02), [0, 0, 0, 0, 1, 0].map((f) => f ? card(1, 1, (c) => { c.fillStyle = '#fff7e2'; c.fillRect(0, 0, 310, 210); c.strokeStyle = '#b3201a'; c.lineWidth = 12; c.strokeRect(12, 12, 286, 186); c.fillStyle = '#b3201a'; c.font = '900 130px "Big Shoulders",sans-serif'; c.textAlign = 'center'; c.fillText('$22', 155, 148); }, 310, 210) : std(0xfff7e2)), 0, .22, .06, q); tent.rotation.x = -.22; const tb = add(box(.62, .42, .02), std(0xe8dcc0), 0, .22, -.07, q); tb.rotation.x = .22; [[.48, 5], [.64, 3], [.56, 2]].forEach(([x, n], j) => { for (let i = 0; i < n; i++) add(cyl(.075, .075, .018, 26), j === 1 ? gold : chrome, x, .012 + i * .02, .1 + (j === 2 ? .17 : 0) + (i % 2) * .006, q); });
+    const tent = add(box(.62, .42, .02), [0, 0, 0, 0, 1, 0].map((f) => f ? card(1, 1, (c) => { c.fillStyle = '#fff7e2'; c.fillRect(0, 0, 310, 210); c.strokeStyle = '#b3201a'; c.lineWidth = 12; c.strokeRect(12, 12, 286, 186); c.fillStyle = '#b3201a'; c.font = '900 84px "Big Shoulders",sans-serif'; c.textAlign = 'center'; c.fillText('ONE', 155, 98); c.fillText('PRICE', 155, 176); }, 310, 210) : std(0xfff7e2)), 0, .22, .06, q); tent.rotation.x = -.22; const tb = add(box(.62, .42, .02), std(0xe8dcc0), 0, .22, -.07, q); tb.rotation.x = .22; [[.48, 5], [.64, 3], [.56, 2]].forEach(([x, n], j) => { for (let i = 0; i < n; i++) add(cyl(.075, .075, .018, 26), j === 1 ? gold : chrome, x, .012 + i * .02, .1 + (j === 2 ? .17 : 0) + (i % 2) * .006, q); });
     q = g(); // changing your mind: a desk telephone
     const ph = std(0xb3201a, { roughness: .22 }); const base = add(new THREE.CylinderGeometry(.22, .36, .24, 4, 1), ph, 0, .13, 0, q); base.rotation.y = Math.PI / 4; base.scale.set(1.2, 1, .95); const dial = add(cyl(.15, .15, .03, 32), std(0xf7efe2, { roughness: .3 }), 0, .17, .19, q); dial.rotation.x = 1.08; for (let i = 0; i < 10; i++) { const a = .6 + i * .5; const h = add(cyl(.021, .021, .012, 12), rubber, 0, 0, 0, dial); h.position.set(Math.cos(a) * .105, .014, Math.sin(a) * .105); } add(cyl(.045, .045, .016, 18), gold, 0, .016, 0, dial); [-.2, .2].forEach((x) => add(box(.05, .1, .16), ph, x, .3, -.02, q)); const hs = add(new THREE.CapsuleGeometry(.045, .5, 6, 14), ph, 0, .37, -.02, q); hs.rotation.z = Math.PI / 2; [-.31, .31].forEach((x) => { const e1 = add(cyl(.075, .09, .1, 20), ph, x, .34, -.02, q); }); add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({ length: 60 }, (_, k) => V(-.36 - k * .006 + Math.cos(k * 1.25) * .025, .26 - k * .0042 + Math.sin(k * 1.25) * .025, .02 + k * .002))), 240, .008, 6), rubber, 0, 0, 0, q);
     q = g(); // access: the side door and its ramp
@@ -530,7 +530,7 @@ export function createRoom(canvas) {
   fixtures.forEach((x) => { bake(x.pivot, new Set([x.lens])); bake(x.root, new Set([x.root.children[2]])); });
   const players = [singer, picker, bassist, drummer];
   players.forEach((g) => { const h = g.userData.head; bake(h, new Set()); bake(g, new Set([h, ...sticks])); });
-  cases.forEach((g) => bake(g, new Set())); bake(reel, new Set()); RP.forEach((x) => bake(x, new Set())); bake(booth, new Set([reel, rp])); plates.forEach((p) => bake(p, new Set())); bake(turn, new Set(plates)); bake(sup, new Set([turn, flame])); bake(ghost, new Set([gbulb, halo])); bake(micG, new Set()); bake(wedge, new Set([face])); bake(jack, new Set());
+  cases.forEach((g) => bake(g, new Set())); bake(reel, new Set()); RP.forEach((x) => bake(x, new Set())); bake(booth, new Set([reel, rp, tkit])); plates.forEach((p) => bake(p, new Set())); bake(turn, new Set(plates)); bake(sup, new Set([turn, flame])); bake(ghost, new Set([gbulb, halo])); bake(micG, new Set()); bake(wedge, new Set([face])); bake(jack, new Set());
   bake(scene, new Set([...players, ...fixtures.map((x) => x.root), ...halves, ...trim, ...globes, ...lampShades, ...cymbals, ...haze, drop, bulbI, conf, ...cases, stacked, cableM, jack, micG, wedge, booth, sup, ghost]));
 
   /* ---------- one state in, one picture out ---------- */
@@ -572,7 +572,7 @@ export function createRoom(canvas) {
     setConfetti(s.confetti || 0, t);
   }
   const DESKGEL = [0xff8a3a, 0xff6a5a, 0xffd868, 0x6fbcff, 0xff8ab4, 0x8fe0a8];
-  const props = (on) => { cases.forEach((c) => { c.visible = on === 'load' || on === 'line'; }); stacked.visible = on === 'load'; cableM.visible = jack.visible = on === 'line' || on === 'check'; micG.visible = true; micG.scale.setScalar(on === 'line' ? 1 : .62); wedge.visible = on === 'check'; booth.visible = on === 'doors' || on === 'rules'; reel.visible = on === 'doors'; rp.visible = on === 'rules'; sup.visible = on === 'supper'; ghost.visible = on === 'ghost'; };
+  const props = (on) => { cloth.color.setHex(on === 'load' || on === 'line' || on === 'check' || on === 'ghost' ? 0x5c3c36 : 0xf6efe4); cases.forEach((c) => { c.visible = on === 'load' || on === 'line'; }); stacked.visible = on === 'load'; cableM.visible = jack.visible = on === 'line' || on === 'check'; micG.visible = true; micG.scale.setScalar(on === 'line' ? 1 : .62); wedge.visible = on === 'check'; booth.visible = on === 'doors' || on === 'rules'; reel.visible = tkit.visible = on === 'doors'; rp.visible = on === 'rules'; exm.visible = on !== 'rules'; sup.visible = on === 'supper'; ghost.visible = on === 'ghost'; };
   const none = () => 0;
   function showFrame(t) {
     const p = show, out = seg(p, .05, .2) * (1 - seg(p, .93, 1)), house = (1 - out) * intro, open = seg(p, .2, .42), energy = seg(p, .44, .62) * (1 - seg(p, .95, 1) * .35), hit = seg(p, .78, .86) * (1 - seg(p, .94, 1)), stageUp = seg(p, .26, .46) * (1 - seg(p, .965, 1) * .3);
@@ -586,7 +586,7 @@ export function createRoom(canvas) {
     cam.position.copy(v1); cam.lookAt(look); cam.rotation.z += Math.sin(t * .5) * .004 + Math.sin(p * 20) * .012 * energy;
   }
   // camera stops through the day: position, target
-  const STOPS = [[0, [-.6, 2.7, 3.2], [.1, 1.75, -2]], [.17, [.9, 2.35, 2.4], [.3, 1.8, -2]], [.24, [1.05, 2.75, -.75], [0, 2.5, -1.95]], [.38, [.75, 2.7, -.6], [0, 2.5, -1.95]], [.46, [2.5, 2.0, 1.5], [.1, 1.95, -2.4]], [.58, [1.7, 2.1, 1.7], [0, 2, -2.4]], [.66, [2.3, 1.9, 12.9], [1.75, 1.25, 9.4]], [.8, [1.9, 2.0, 13.1], [1.6, 1.4, 9.2]], [.88, [0, 3.1, 12.6], [0, 3.1, -3]], [1.02, [0, 3.1, 12.2], [0, 3.1, -3]], [1.16, [1.15, 2.35, 9.35], [0, .72, 7.1]], [1.72, [-.9, 2.15, 9.2], [0, .78, 7.0]], [1.8, [.1, 1.95, 8.95], [0, .8, 6.9]], [2.06, [0, 1.9, 8.9], [0, .8, 6.9]], [2.2, [0, 3.0, 11.8], [0, 1.5, -3]], [2.96, [0, 2.9, 10.8], [0, 1.5, -3]], [3.1, [2.1, 1.62, 12.9], [2.1, 1.3, 10.6]], [4, [2.1, 1.58, 12.75], [2.1, 1.3, 10.6]]];
+  const STOPS = [[0, [-.6, 2.7, 3.2], [.1, 1.75, -2]], [.17, [.9, 2.35, 2.4], [.3, 1.8, -2]], [.24, [1.05, 2.75, -.75], [0, 2.5, -1.95]], [.38, [.75, 2.7, -.6], [0, 2.5, -1.95]], [.46, [2.5, 2.0, 1.5], [.1, 1.95, -2.4]], [.61, [1.7, 2.1, 1.7], [0, 2, -2.4]], [.67, [2.3, 1.9, 12.9], [1.75, 1.15, 9.4]], [.8, [1.9, 2.0, 13.1], [1.6, 1.25, 9.2]], [.88, [0, 3.1, 12.6], [0, 3.1, -3]], [1.02, [0, 3.1, 12.2], [0, 3.1, -3]], [1.16, [1.1, 2.35, 9.8], [0, .92, 6.4]], [1.72, [-.8, 2.3, 9.8], [0, .92, 6.4]], [1.8, [.1, 2.2, 9.7], [0, .86, 6.4]], [2.06, [0, 2.15, 9.6], [0, .86, 6.4]], [2.2, [0, 3.0, 11.8], [0, 1.5, -3]], [2.96, [0, 2.9, 10.8], [0, 1.5, -3]], [3.1, [2.1, 1.62, 12.9], [2.1, 1.3, 10.6]], [4, [2.1, 1.58, 12.75], [2.1, 1.3, 10.6]]];
   function follow2(list, s) { let i = 0; while (i < list.length - 2 && s > list[i + 1][0]) i++; const k = seg(s, list[i][0], list[i + 1][0]); v1.set(...list[i][1]).lerp(tmp.set(...list[i + 1][1]), k); look.set(...list[i][2]).lerp(tmp.set(...list[i + 1][2]), k); }
   function insideFrame(t) {
     const s = show, on = s < .2 ? 'load' : s < .42 ? 'line' : s < .62 ? 'check' : s < .84 ? 'doors' : s > 1.06 && s < 2.12 ? 'supper' : s > 2.98 ? 'rules' : '';
@@ -597,14 +597,14 @@ export function createRoom(canvas) {
     if (wedge.visible) { const b = Math.abs(Math.sin(t * 6)); dust.position.z = .29 + b * .05; leds.forEach((l, i) => { const lit = i < 3 + b * 5; l.material.color.set(lit ? (i > 6 ? 0xff4a30 : i > 4 ? 0xffb84a : 0x6fe09a) : 0x1c2a22); }); }
     reel.rotation.z = -s * 26; turn.rotation.y = mix(.3, 0, seg(s, 1, 1.1)) + [1, 2, 3].reduce((n, k) => n + seg(s, 1 + k * .22, 1.12 + k * .22), 0) * Math.PI / 2; flame.scale.y = 1.6 + Math.sin(t * 11) * .3;
     const deskOn = seg(s, 2.04, 2.2) * (1 - seg(s, 2.94, 3.08)), day = 1 - seg(s, .84, .98), house = on === 'supper' ? .5 * (1 - deskOn * .9) : on === 'rules' ? .85 * (1 - deskOn) : mix(1, .5, seg(s, .9, 1)) * (1 - deskOn * .96) , out = deskOn, open = s < .64 ? 1 : s < 1.06 ? 1 - seg(s, .64, .7) : seg(s, 2.08, 2.16) * (1 - seg(s, 2.94, 3.02));
-    hall({ house: clamp(house), out: deskOn, open, energy: on === 'check' ? .5 : deskOn * .3, hit: 0, stageUp: deskOn * .7, fill: s < .62 ? .55 : 0, band: on === 'check' || (deskOn > 0 && open > .02), crowd: s > .6 && on !== 'supper' && s < 2 ? 1 : deskOn > 0 || on === 'supper' ? 1 : 0, walk: s < .9 ? 1 - seg(s, .62, .84) : 0, gap: on === 'supper' ? 4.4 : on === 'rules' ? 8.4 : 0, backL: deskOn * 40, follow: on === 'supper' ? 90 * (1 - deskOn) : deskOn * 16, haze: deskOn * .16, bulbs: s < .62 ? .25 : 1, desk: deskOn > 0,
+    hall({ house: clamp(house), out: deskOn, open, energy: on === 'check' ? .5 : deskOn * .3, hit: 0, stageUp: deskOn * .7, fill: s < .62 ? .55 : 0, band: on === 'check' || (deskOn > 0 && open > .02), crowd: s > .6 && on !== 'supper' && s < 2 ? 1 : deskOn > 0 || on === 'supper' ? 1 : 0, walk: s < .9 ? 1 - seg(s, .62, .84) : 0, gap: on === 'supper' ? 4.4 : on === 'rules' ? 8.4 : 0, backL: deskOn * 40, follow: on === 'supper' ? 26 * (1 - deskOn) : deskOn * 16, haze: deskOn * .16, bulbs: s < .62 ? .25 : 1, desk: deskOn > 0,
       lamp: on === 'rules' ? [[2.0, 2.6, 12], 7, 6] : on === 'supper' ? [[.2, 2.1, 7.3], 7, 6] : on === 'load' || on === 'line' || on === 'check' ? [[1.5, 4.6, 1.6], 26, 16] : [[0, 6, 4.5], 24 * house, 22], front: (i) => levels[Math.floor(i * .75)] * deskOn, back: (i) => levels[i] * deskOn }, t);
     if (rp.visible) RP.forEach((x, i) => { const k = x.scale.x + ((i === rule ? 1 : .001) - x.scale.x) * .22; x.scale.setScalar(k); x.visible = k > .02; x.rotation.y = Math.sin(t * .5) * .16 + (1 - k) * 2; });
     follow2(STOPS, s); v1.x += px * .25 + Math.sin(t * .2) * .05; v1.y += py * .1;
-    if (cam.aspect < 1) { v1.lerp(look, s > 1.1 && s < 2.1 ? -.02 : s > 3 ? -.1 : s > .2 && s < .42 ? -.12 : s < .62 ? -.25 : 0); }
+    if (cam.aspect < 1) { v1.lerp(look, s > 1.1 && s < 2.1 ? -.02 : s > 3 ? .16 : s > .2 && s < .42 ? -.12 : s < .62 ? -.04 : 0); const k = seg(s, 1.02, 1.14) * (1 - seg(s, 2.06, 2.18)); look.y = mix(look.y, .62, k); look.z = mix(look.z, 7, k); v1.y = mix(v1.y, 2.6, k); }
     cam.position.copy(v1); cam.lookAt(look);
   }
-  const EXT = [[0, [-2.4, 2.4, 25], [0, 4.9, 0]], [.5, [1.2, 2, 22], [0, 4.7, 0]], [1, [.4, 2.1, 19.5], [0, 4.5, 0]]];
+  const EXT = [[0, [-2.4, 2.4, 25], [0, 4.9, 0]], [.5, [1.2, 2, 22], [0, 4.7, 0]], [1, [.4, 2.1, 20.8], [0, 4.5, 0]]];
   function outFrame(t) {
     const s = show;
     if (s < 1) {
@@ -618,7 +618,7 @@ export function createRoom(canvas) {
   function frame(t) {
     frameNo++; px += (tx - px) * .05; py += (ty - py) * .05;
     let sc = scene; if (mode === 'show') showFrame(t); else if (mode === 'inside') insideFrame(t); else sc = outFrame(t);
-    slide(mode === 'inside' ? (1 - seg(show, 2.06, 2.2)) - seg(show, 2.98, 3.1) : mode === 'out' ? 1 - seg(show, .97, 1.03) : 1);
+    slide(mode === 'inside' ? (1 - seg(show, 2.06, 2.2)) - seg(show, 2.98, 3.1) * 1.45 : mode === 'out' ? 1 - seg(show, .97, 1.03) : 1);
     renderer.render(sc, cam);
   }
   let size = [1, 1, [0, 0], false];
@@ -628,7 +628,7 @@ export function createRoom(canvas) {
     renderer.setSize(w, h, false); cam.aspect = w / h; const tall = cam.aspect < 1, hf = tall ? 46 : mode === 'show' ? 70 : 60;
     cam.fov = clamp(2 * Math.atan(Math.tan(hf * Math.PI / 360) / cam.aspect) * 180 / Math.PI, 34, tall ? 78 : 52);
     // the sign or the paper sits on the left (or, on a phone, at one end), so the picture moves over
-    const shift = { show: [-.135, .0], inside: [-.15, .19], out: [-.155, .13] }[mode];
+    const shift = { show: [-.135, .0], inside: [-.15, .19], out: [-.18, .13] }[mode];
     size = [w, h, shift, tall]; cam.updateProjectionMatrix();
   }
   addEventListener('resize', resize);
@@ -639,7 +639,7 @@ export function createRoom(canvas) {
   function loop() { if (!running) return; watch(performance.now()); show += (target - show) * .14; intro = Math.min(1, .55 + (performance.now() - t0) / 1600); frame((performance.now() - t0) / 1000 + 3); raf = requestAnimationFrame(loop); }
   resize();
   return {
-    levels, setMarquee, setRule(n) { rule = n; },
+    levels, setMarquee, setRule(n, now) { rule = n; if (now) RP.forEach((x, i) => x.scale.setScalar(i === n ? 1 : .001)); },
     mount(m, host) { if (host !== canvas.parentNode) host.prepend(canvas); if (m !== mode) { mode = m; show = target; } resize(); },
     setShow(p, jump) { target = p; if (jump) show = p; },
     pointer(x, y) { tx = x; ty = y; },

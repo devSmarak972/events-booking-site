@@ -188,6 +188,7 @@ a { color: inherit; }
 .inside, .outside { position: relative; background: #3a1c22; }
 .inside-stage, .outside-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: radial-gradient(90% 80% at 62% 40%, #e2a08a, #8a4a44 60%, #3a1c22); }
 .inside-stage canvas, .outside-stage canvas, .inside-stage img, .outside-stage img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 1; object-fit: cover; }
+.inside-stage canvas, .outside-stage canvas { z-index: 1; }
 .part { position: relative; }
 .part-day, .part-visit { margin-top: -100svh; }
 .hold { position: sticky; top: 0; min-height: 100svh; display: flex; align-items: center; padding: calc(var(--strip) + 16px) var(--gut) 24px; }
@@ -249,8 +250,8 @@ a { color: inherit; }
   .board { left: 16px; right: 16px; width: auto; top: calc(var(--strip) + 14px); bottom: 12px; display: flex; flex-direction: column; justify-content: space-between; max-width: 620px; margin: 0 auto; }
   .sign-name { font-size: min(9.4vw, 3.8rem); padding: 8px 12px 5px; white-space: nowrap; } .sign-face { padding: 10px; } .sign-row { height: clamp(30px, 4.5vh, 54px); } .cue { padding: 5px 14px; } .stub { margin-top: 0; padding: 12px 16px 14px 50px; } .stub p { font-size: 1rem; margin-bottom: 8px; } .stub .btn { min-height: 46px; padding: 8px 20px; } .line { font-size: min(8vw, 5vh, 3rem); }
   .hold, .part-desk .hold { align-items: flex-end; padding: 16px 16px 20px; }
-  .paper-card { width: min(100%, 640px); margin: 0 auto; padding: 18px; rotate: 0deg; } .runsheet { padding: 52px 24px 24px; } .clip { width: 120px; height: 46px; margin-left: -60px; } .menu { width: min(calc(100% - 20px), 620px); padding: 26px 26px 28px; } .plate { width: min(calc(100% - 12px), 630px); padding: 24px 22px; } .paper-card h2 { margin-bottom: 8px; font-size: 2.5rem; } .paper-card ol li { padding: 6px 8px; font-size: 1rem; line-height: 1.25; } .paper-card p { font-size: 1rem; line-height: 1.35; } .paper-card li b { font-size: 1.3rem; } .paper-card ol { margin-bottom: 12px; }
-  .part-rules { padding: 56svh 16px 40px; } .part-rules h2 { margin-bottom: 12px; font-size: 2.6rem; } .tickets { filter: none; } .tickets li { border-bottom: 0; margin-bottom: 46svh; } .tickets li:last-child { margin-bottom: 0; } .tickets li.now { translate: 0 0; }
+  .paper-card { width: min(100%, 640px); margin: 0 auto; padding: 18px; rotate: 0deg; } .runsheet { padding: 52px 24px 24px; } .clip { width: 120px; height: 46px; margin-left: -60px; } .menu { width: min(calc(100% - 12px), 620px); padding: 16px 18px 18px; outline-offset: -8px; box-shadow: 0 0 0 5px #5a1420, 0 20px 30px rgba(20,4,8,.55); } .menu h2 { font-size: 2.2rem; } .menu .btn { min-height: 46px; padding: 8px 20px; } .plate { width: min(calc(100% - 12px), 630px); padding: 28px 22px 20px; } .plate::before, .plate::after { top: 8px; width: 11px; height: 11px; } .paper-card h2 { margin-bottom: 8px; font-size: 2.5rem; } .paper-card ol li { padding: 6px 8px; font-size: 1rem; line-height: 1.25; } .paper-card p { font-size: 1rem; line-height: 1.35; } .paper-card li b { font-size: 1.3rem; } .paper-card ol { margin-bottom: 12px; }
+  .part-rules { padding: 56svh 16px 40px; } .part-rules h2 { margin-bottom: 12px; font-size: 2.6rem; } .tickets { filter: none; } .tickets li { position: sticky; top: calc(100svh - 256px); min-height: 236px; border-bottom: 0; margin-bottom: 60svh; } .tickets li:last-child { margin-bottom: 18svh; } .tickets li.now { translate: 0 0; }
   .console { grid-template-columns: minmax(0, 1fr); padding: 18px 12px; gap: 10px; } .console .rig-desk { grid-column: 1; grid-row: auto; } .console h2 { font-size: 2.3rem; margin-bottom: 4px; } .console p { margin: 0; font-size: 1rem; line-height: 1.35; } .ch input { width: 46px; height: 130px; } .ch label { padding: 4px 2px; flex-direction: column; justify-content: center; gap: 4px; width: 94%; font-size: 1.1rem; }
 }
 @media (max-width: 760px) {
@@ -262,7 +263,7 @@ a { color: inherit; }
   .days { grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0 -8px 12px; gap: 2px; } .days button { min-height: 74px; }
   .types { gap: 8px; } .types button { padding: 6px 14px; font-size: 1.25rem; }
   .plan-scroll { overflow-x: auto; margin: 0 calc(var(--gut) * -1); padding: 4px 16px 14px; overscroll-behavior-x: contain; } .plan { width: 880px; }
-  .tickets li { padding: 20px 20px 22px 70px; min-height: 0; }
+  .tickets li { padding: 20px 20px 22px 70px; }
   .seats { padding: 56px 16px 70px; }
   .wall::after { height: 52px; border-top-width: 8px; } .wall { padding-bottom: 84px; } .motion .hero { height: 400vh; } .motion .part-day { height: 360vh; } .motion .part-supper { height: 270vh; } .motion .part-visit { height: 200vh; }
 }
