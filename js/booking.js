@@ -226,6 +226,7 @@
     var b = $('.ticket + p + .btn, .btn', slip); if (b) b.focus({ preventScroll: true });
   });
 
+  var pan = $('.plan-scroll'); pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) / 2; // a phone opens on the stage, not the bar
   applyFilter();
   choose(active ? active.eventId : (events.find(function (e) { return e.act.price.floor && L.placesLeft(e, holds) > 15; }) || events[0]).id);
 

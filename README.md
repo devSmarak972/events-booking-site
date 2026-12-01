@@ -33,15 +33,15 @@ One Three.js hall, one canvas. It moves to whichever of three places is on scree
 
 | Where | What it does |
 | --- | --- |
-| Opening | Scroll runs the show: house lights out, curtain, lamps through haze, crowd up, ticket confetti, house lights back. The marquee drops its letters and slides the next ones onto the rails. |
+| Opening | The line-up on stage is the one on the bill. Scroll runs the show: house lights out, curtain, lamps through haze, crowd up, ticket confetti, house lights back. The marquee drops its letters and slides the next ones onto the rails. |
 | Poster wall | Sheets of different sizes over torn older bills. Each rolls down the wall as it comes up from the bottom edge, a spot walks the wall, and the filters rearrange the sheets with Flip. |
-| Seating plan | Tables and chairs are set out, and a spot walks down the floor. |
+| Seating plan | Tables and chairs are set out. |
 | A concert day | The same hall at 2, 4, 5, 7 and 8 pm: road cases, a cable run to the microphone, a monitor with a live meter, the ticket roll as the crowd walks in, then house lights down. The run sheet marks the hour. |
 | Supper club | A lazy Susan turns one course at a time and the menu marks it. |
 | Lighting class | Six faders drive the lamps in the hall. Scroll rides them until you touch one. |
 | House rules | On the box office counter, one prop for the rule you are reading: an ID card, a price card, a telephone, the side door, earplugs, a clock. |
 | Street and footer | The front of the hall with its next three shows on the marquee, then the ghost light on the empty stage. |
-| Everywhere | The header is a mixing desk scribble strip with a fader that tracks the page. |
+| Everywhere | The header is a mixing desk scribble strip whose rail fills with the page. |
 
 Libraries from jsDelivr at exact versions: GSAP 3.13.0 (ScrollTrigger, SplitText, Flip), Lenis 1.1.13, Three.js 0.170.0. With reduced motion nothing is pinned or hidden and each scene is a still. Without WebGL or the CDN a drawn room stands in. Without JavaScript the bills and rules are still readable.
 

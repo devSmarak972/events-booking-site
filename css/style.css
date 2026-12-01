@@ -38,7 +38,7 @@ a { color: inherit; }
 .strip { position: fixed; inset: 0 0 auto 0; z-index: 60; height: var(--strip); background: #2b2730; box-shadow: 0 2px 0 #4c4652, 0 10px 24px rgba(20,6,18,.35); transition: transform .3s; }
 .strip.away:not(:focus-within) { transform: translateY(-140%); }
 .strip-rail { position: absolute; left: 0; right: 0; bottom: -4px; height: 5px; background: #0d0a10; }
-.strip-cap { position: absolute; left: var(--gut); bottom: -9px; width: 40px; height: 22px; border-radius: 3px; background: linear-gradient(90deg, #8d8791, #e9e6ea 14%, #a19ba5 46%, #17131a 47%, #17131a 53%, #a19ba5 54%, #e9e6ea 86%, #777); box-shadow: 0 3px 5px rgba(0,0,0,.5); }
+.strip-rail i { position: absolute; inset: 0; background: var(--gold); transform: scaleX(0); transform-origin: 0 50%; }
 .strip nav { height: 100%; display: flex; align-items: center; gap: 16px; padding: 0 var(--gut); }
 .strip-logo { color: #ffe3a3; display: flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; font: 900 1.75rem/1 var(--display); white-space: nowrap; }
 .strip-logo svg { width: 84px; fill: var(--gold); color: var(--gold); flex: none; }
@@ -134,6 +134,7 @@ a { color: inherit; }
 .night select { width: 100%; min-height: 56px; padding: 0 14px; border: 3px solid var(--ink); background: var(--white); font: 800 1.4rem/1 var(--display); border-radius: 3px; }
 .night p { margin: 12px 0 0; font-weight: 500; }
 .seats-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 36px; align-items: start; }
+.pan-cue { display: none; margin: 0 0 10px; font-weight: 600; }
 .plan { position: relative; aspect-ratio: 1000/760; box-shadow: 0 26px 40px rgba(0,20,14,.5); }
 .plan-art { width: 100%; height: 100%; overflow: visible; }
 .plan-word { font: 900 30px var(--display); }
@@ -224,7 +225,7 @@ a { color: inherit; }
 
 /* ---------- rules: tickets beside the box office counter */
 .part-rules { margin-left: auto; padding: 90px var(--gut) 90px 52vw; }
-.part-rules h2 { color: #fff3d6; font-size: clamp(3rem, 6vw, 6rem); margin-bottom: 22px; text-shadow: 0 3px 18px rgba(40,6,10,.8); }
+.part-rules h2 { color: #fff3d6; font-size: clamp(3rem, 6vw, 6rem); margin-bottom: 22px; width: fit-content; padding: 10px 22px 8px; background: #4a121b; border: 3px solid #e0b25a; border-radius: 6px; box-shadow: 0 12px 20px rgba(20,4,8,.5); }
 .tickets { counter-reset: tk; filter: drop-shadow(0 14px 14px rgba(20,4,10,.5)); }
 .tickets li { counter-increment: tk; position: relative; padding: 24px 40px 26px 86px; min-height: 150px; transition: translate .25s; background-color: var(--pink); background-image: linear-gradient(100deg, rgba(255,255,255,.35), transparent 30% 64%, rgba(80,20,30,.16)); border-bottom: 3px dashed var(--ink); -webkit-mask: radial-gradient(circle 10px at 0 50%, #0000 98%, #000) 0 0/51% 30px repeat-y, radial-gradient(circle 10px at 100% 50%, #0000 98%, #000) 100% 0/51% 30px repeat-y; mask: radial-gradient(circle 10px at 0 50%, #0000 98%, #000) 0 0/51% 30px repeat-y, radial-gradient(circle 10px at 100% 50%, #0000 98%, #000) 100% 0/51% 30px repeat-y; }
 .tickets li.now { translate: -18px 0; }
@@ -251,7 +252,7 @@ a { color: inherit; }
   .sign-name { font-size: min(9.4vw, 3.8rem); padding: 8px 12px 5px; white-space: nowrap; } .sign-face { padding: 10px; } .sign-row { height: clamp(30px, 4.5vh, 54px); } .cue { padding: 5px 14px; } .stub { margin-top: 0; padding: 12px 16px 14px 50px; } .stub p { font-size: 1rem; margin-bottom: 8px; } .stub .btn { min-height: 46px; padding: 8px 20px; } .line { font-size: min(8vw, 5vh, 3rem); }
   .hold, .part-desk .hold { align-items: flex-end; padding: 16px 16px 20px; }
   .paper-card { width: min(100%, 640px); margin: 0 auto; padding: 18px; rotate: 0deg; } .runsheet { padding: 52px 24px 24px; } .clip { width: 120px; height: 46px; margin-left: -60px; } .menu { width: min(calc(100% - 12px), 620px); padding: 16px 18px 18px; outline-offset: -8px; box-shadow: 0 0 0 5px #5a1420, 0 20px 30px rgba(20,4,8,.55); } .menu h2 { font-size: 2.2rem; } .menu .btn { min-height: 46px; padding: 8px 20px; } .plate { width: min(calc(100% - 12px), 630px); padding: 28px 22px 20px; } .plate::before, .plate::after { top: 8px; width: 11px; height: 11px; } .paper-card h2 { margin-bottom: 8px; font-size: 2.5rem; } .paper-card ol li { padding: 6px 8px; font-size: 1rem; line-height: 1.25; } .paper-card p { font-size: 1rem; line-height: 1.35; } .paper-card li b { font-size: 1.3rem; } .paper-card ol { margin-bottom: 12px; }
-  .part-rules { padding: 56svh 16px 40px; } .part-rules h2 { margin-bottom: 12px; font-size: 2.6rem; } .tickets { filter: none; } .tickets li { position: sticky; top: calc(100svh - 256px); min-height: 236px; border-bottom: 0; margin-bottom: 60svh; } .tickets li:last-child { margin-bottom: 18svh; } .tickets li.now { translate: 0 0; }
+  .part-rules { padding: 24px 16px 40px; } .part-rules h2 { margin-bottom: 12px; font-size: 2.6rem; } .tickets { filter: none; } .tickets li { position: sticky; top: calc(100svh - 256px); min-height: 236px; border-bottom: 0; margin-bottom: 60svh; } .tickets li:last-child { margin-bottom: 18svh; } .tickets li.now { translate: 0 0; }
   .console { grid-template-columns: minmax(0, 1fr); padding: 18px 12px; gap: 10px; } .console .rig-desk { grid-column: 1; grid-row: auto; } .console h2 { font-size: 2.3rem; margin-bottom: 4px; } .console p { margin: 0; font-size: 1rem; line-height: 1.35; } .ch input { width: 46px; height: 130px; } .ch label { padding: 4px 2px; flex-direction: column; justify-content: center; gap: 4px; width: 94%; font-size: 1.1rem; }
 }
 @media (max-width: 760px) {
@@ -262,7 +263,7 @@ a { color: inherit; }
   .date-btn { flex-basis: 45%; }
   .days { grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0 -8px 12px; gap: 2px; } .days button { min-height: 74px; }
   .types { gap: 8px; } .types button { padding: 6px 14px; font-size: 1.25rem; }
-  .plan-scroll { overflow-x: auto; margin: 0 calc(var(--gut) * -1); padding: 4px 16px 14px; overscroll-behavior-x: contain; } .plan { width: 880px; }
+  .pan-cue { display: block; } .plan-scroll { background: linear-gradient(90deg, rgba(0,20,14,.6), transparent 22px, transparent calc(100% - 22px), rgba(0,20,14,.6)); overflow-x: auto; margin: 0 calc(var(--gut) * -1); padding: 4px 16px 14px; overscroll-behavior-x: contain; } .plan { width: 880px; }
   .tickets li { padding: 20px 20px 22px 70px; }
   .seats { padding: 56px 16px 70px; }
   .wall::after { height: 52px; border-top-width: 8px; } .wall { padding-bottom: 84px; } .motion .hero { height: 400vh; } .motion .part-day { height: 360vh; } .motion .part-supper { height: 270vh; } .motion .part-visit { height: 200vh; }

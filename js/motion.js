@@ -44,7 +44,7 @@
 
   var fonts = document.fonts ? Promise.race([document.fonts.load('800 40px "Big Shoulders"', 'A¼'), new Promise(function (r) { setTimeout(r, 3000); })]) : Promise.resolve();
   Promise.all([import('./room.js'), fonts]).then(function (a) {
-    room = window.hallRoom = a[0].createRoom($('.hero-room'));
+    room = window.hallRoom = a[0].createRoom($('.hero-room'), { show: next.act.id, day: window.Hall.events.find(function (e) { return e.act.type === 'concert'; }).act.id });
     window.paintRig();
     room.setMarquee(shows.slice(0, 3).map(function (e) { return (L.shortDate(e.date).split(' ')[0] + ' ' + e.act.title.replace(/:.*/, '')).toUpperCase(); }));
     root.classList.add('room-on');
@@ -73,9 +73,9 @@
   });
   if (matchMedia('(pointer: fine)').matches) addEventListener('pointermove', function (e) { if (room) room.pointer(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); });
 
-  /* strip: hides going down, returns going up, and its fader tracks the page */
-  var strip = $('.strip'), cap = $('.strip-cap');
-  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: function (s) { gsap.set(cap, { x: s.progress * (strip.offsetWidth - 2 * cap.offsetLeft - 40) }); if (s.scroll() < 120 || s.getVelocity() < -250) strip.classList.remove('away'); else if (s.direction > 0) strip.classList.add('away'); } });
+  /* strip: hides going down, returns going up, and its rail fills with the page */
+  var strip = $('.strip'), cap = $('.strip-rail i');
+  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: function (s) { gsap.set(cap, { scaleX: s.progress }); if (s.scroll() < 120 || s.getVelocity() < -250) strip.classList.remove('away'); else if (s.direction > 0) strip.classList.add('away'); } });
   $$('.strip li a').forEach(function (a) {
     ScrollTrigger.create({ trigger: a.getAttribute('href'), start: 'top 50%', end: 'bottom 50%', onToggle: function (s) { if (s.isActive) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); } });
   });
@@ -144,14 +144,11 @@
     var spot = gsap.timeline({ defaults: { ease: 'sine.inOut' }, scrollTrigger: { trigger: '.wall', start: 'top bottom', end: 'bottom bottom', scrub: 0.4, invalidateOnRefresh: true } });
     [[0.15, 0.06], [0.8, 0.36], [0.25, 0.64], [0.75, 0.94]].forEach(function (k, i) { var v = { x: function () { return innerWidth * k[0]; }, y: function () { return $('.wall').offsetHeight * k[1]; } }; if (i) spot.to('.wall-spot', v); else spot.set('.wall-spot', v); });
 
-    /* seats: the floor is set while a spot walks down the plan */
+    /* seats: the floor is set */
     var plan = $('#plan');
     gsap.timeline({ scrollTrigger: { trigger: plan, start: 'top 92%', once: true } })
       .from('.plan-table', { x: function (i) { return i % 2 ? 420 : -420; }, duration: 0.45, stagger: 0.02, ease: 'power3.out' }, 0)
       .from('.seat i', { x: function (i, el) { return (plan.offsetWidth * 0.93 - el.parentNode.offsetLeft) * 0.6; }, y: function (i, el) { return (plan.offsetHeight * 0.88 - el.parentNode.offsetTop) * 0.6; }, rotation: function (i) { return 120 + i * 20; }, duration: 0.4, stagger: 0.006, ease: 'power3.out' }, 0.08);
-    var walk = gsap.timeline({ defaults: { ease: 'sine.inOut' }, scrollTrigger: { trigger: plan, start: 'top 80%', end: 'bottom 20%', scrub: 0.4 } });
-    [[250, 180], [840, 320], [300, 470], [760, 640]].forEach(function (k, i) { walk[i ? 'to' : 'set']('.plan-spot', { attr: { cx: k[0], cy: k[1] } }); });
-
     ScrollTrigger.refresh(); place();
   });
 })();
