@@ -235,7 +235,7 @@ export function createRoom(canvas, bill) {
   // exit sign
   const ex = tex(128, 64, (g) => { g.fillStyle = '#b3201a'; g.fillRect(0, 0, 128, 64); g.fillStyle = '#fff6ea'; g.font = '800 46px "Big Shoulders",sans-serif'; g.textAlign = 'center'; g.fillText('EXIT', 64, 48); });
   const exm = add(new THREE.PlaneGeometry(.8, .4), new THREE.MeshBasicMaterial({ map: ex }), 7.1, 3.2, -1.46);
-  add(box(1.5, 2.7, .12), std(0x0c4a3d), 7.25, 1.35, -1.5); add(box(.5, .06, .1), steel, 7.1, 1.2, -1.4);
+  add(box(1.5, 2.7, .12), std(0x1a7a62), 7.25, 1.35, -1.5); add(box(.5, .06, .1), steel, 7.1, 1.2, -1.4);
 
   /* ---------- backline ---------- */
   const st = new THREE.Group(); st.position.set(0, 1.06, 0); scene.add(st);
@@ -252,7 +252,7 @@ export function createRoom(canvas, bill) {
   cable([[.05, .03, -1.95], [.4, .02, -1.6], [1.1, .02, -1.75], [2, .02, -1.5], [3.1, .02, -2], [3.8, .02, -1.8], [4.3, .05, -2.4]], 0x2f8ab0);
   cable([[-2.6, .05, -1.0], [-3, .02, -1.5], [-3.5, .02, -1.3], [-3.9, .02, -1.9], [-4.3, .05, -2.4]], 0x2c8f6a);
   function micStand(x, z, h, bare) { add(cyl(.0085, .0085, h * .55, 10), steel, x, h * .725, z, st); add(cyl(.013, .013, h * .48, 10), black, x, h * .24, z, st); add(cyl(.022, .022, .07, 12), black, x, h * .47, z, st); add(cyl(.17, .2, .05, 20), black, x, .03, z, st); if (bare) return; const m = add(cyl(.026, .02, .18, 10), black, x, h + .04, z - .05, st); m.rotation.x = 1.2; add(new THREE.SphereGeometry(.052, 14, 10), steel, x, h + .07, z - .15, st); }
-  micStand(0, -1.95, 1.42, true); micStand(-2.1, -2.3, 1.36);
+  micStand(0, -1.95, 1.42, true);
   [-2.6, 0, 2.6].forEach((x) => { const g = new THREE.Group(); g.position.set(x, 0, -.95); st.add(g); const m = add(box(.75, .36, .4), black, 0, .18, 0, g); m.rotation.x = .5; });
   // drums on a riser
   const kit = new THREE.Group(); kit.position.set(.35, .3, -5.2); st.add(kit);
@@ -497,7 +497,7 @@ export function createRoom(canvas, bill) {
     for (let k = 0; k < 9; k++) { const a = R() * 6.3, r = .03 + R() * .1; put(0, box(.03, .026, .03), std(0x7a4a25), Math.cos(a) * r, .115, Math.sin(a) * r, R(), R() * 3, R()); } for (let k = 0; k < 20; k++) { const a = R() * 6.3, r = R() * .17; put(0, cyl(.006, .006, .006, 6), std(0x5f9a3c), Math.cos(a) * r, .108, Math.sin(a) * r); }
     // whitefish, whole: head, gill, fins and a forked tail
     const fs = new THREE.Shape(); fs.moveTo(-.25, .005); fs.bezierCurveTo(-.2, .085, -.05, .1, .12, .035); fs.lineTo(.23, .1); fs.lineTo(.205, .01); fs.lineTo(.235, -.085); fs.lineTo(.12, -.025); fs.bezierCurveTo(-.04, -.085, -.2, -.07, -.25, .005);
-    const fishM = std(0xc7b27c, { roughness: .22, metalness: .55 }), fishD = std(0x5f4a24, { roughness: .35, metalness: .4 }); put(1, new THREE.SphereGeometry(.15, 20, 12).scale(1.15, .16, .3), std(0x6b5a30, { roughness: .25, metalness: .5 }), -.06, .098, -.055, 0, .12, 0);
+    const fishM = std(0xe0c88e, { roughness: .3, metalness: .2 }), fishD = std(0x5f4a24, { roughness: .35, metalness: .4 }); put(1, new THREE.SphereGeometry(.15, 20, 12).scale(1.15, .16, .3), std(0xa88a4e, { roughness: .3, metalness: .25 }), -.06, .098, -.055, 0, .12, 0);
     put(1, new THREE.ExtrudeGeometry(fs, { depth: .03, bevelSize: .014, bevelThickness: .022, bevelSegments: 4, curveSegments: 20 }), fishM, 0, .05, -.02, -Math.PI / 2, 0, .12);
     const fishAt = (x, z) => [x * Math.cos(.12) + z * Math.sin(.12), z * Math.cos(.12) - x * Math.sin(.12) - .02];
     { const [x, z] = fishAt(-.2, -.02); put(1, new THREE.SphereGeometry(.02, 14, 10), std(0xfaf3dc), x, .096, z); put(1, new THREE.SphereGeometry(.011, 10, 8), rubber, x, .112, z); const [gx, gz] = fishAt(-.135, 0); put(1, new THREE.TorusGeometry(.055, .006, 6, 16, 2.4), fishD, gx, .104, gz, -Math.PI / 2, 0, -1.2); }
@@ -507,6 +507,7 @@ export function createRoom(canvas, bill) {
     put(1, cyl(.05, .05, .014, 24), std(0xf1c634, { roughness: .35 }), .14, .05, -.14, .2); put(1, cyl(.04, .04, .016, 24), std(0xfdf0a6), .14, .051, -.14, .2); put(1, new THREE.SphereGeometry(.032, 12, 9), std(0xfffdf6), -.12, .05, -.16);
     // chop
     const cs2 = new THREE.Shape(); cs2.moveTo(-.04, .12); cs2.bezierCurveTo(.1, .15, .18, .06, .16, -.04); cs2.bezierCurveTo(.12, -.12, 0, -.12, -.06, -.06); cs2.bezierCurveTo(-.1, 0, -.1, .08, -.04, .12);
+    put(2, new THREE.ExtrudeGeometry(cs2, { depth: .026, bevelSize: .026, bevelThickness: .012, bevelSegments: 3 }), std(0xe9cfa0, { roughness: .4 }), .02, .03, 0, -Math.PI / 2);
     put(2, new THREE.ExtrudeGeometry(cs2, { depth: .04, bevelSize: .016, bevelThickness: .016, bevelSegments: 3 }), std(0x9a5229, { roughness: .4 }), .02, .04, 0, -Math.PI / 2); for (let k = 0; k < 5; k++) put(2, new THREE.CapsuleGeometry(.006, .13, 2, 6), std(0x3a1a0c), -.03 + k * .04, .104, -.02, Math.PI / 2, 0, .35); put(2, new THREE.CapsuleGeometry(.016, .13, 3, 8), std(0xf0e6d2), -.14, .06, .02, Math.PI / 2, 0, 1.2);
     for (let k = 0; k < 6; k++) { const q = put(2, new THREE.SphereGeometry(.05, 10, 8, 0, 4), std(k % 2 ? 0xbcd58c : 0x8fb35e), -.13 + k * .05, .06, .15 - Math.abs(k - 2.5) * .014, k, k * 2, 0); q.scale.y = .7; } put(2, new THREE.SphereGeometry(.03, 10, 8), std(0xd9a42a), .18, .045, .1);
     // pie: a whole small one, crimped edge, lattice, cherries in the gaps, one slice cut out
@@ -516,7 +517,7 @@ export function createRoom(canvas, bill) {
     for (let d = 0; d < 2; d++) for (let k = -2; k <= 2; k++) { const o = k * .078, half = Math.sqrt(.2 * .2 - o * o); for (let m = 0; m < 12; m++) { const u2 = -half + (m + .5) * half / 6, x = d ? u2 : o, z = d ? o : u2, a = (Math.atan2(x, z) + Math.PI * 2 - .95) % (Math.PI * 2); if (a < CUT - .06 && a > .04) put(3, box(d ? half / 6 + .012 : .044, .016, d ? .044 : half / 6 + .012), d ? crust : crustL, -.03 + x, .136 + (d ? .004 : 0), z); } }
     for (let k = 0; k < 26; k++) { const a = 1.05 + R() * (CUT - .2), r = .03 + R() * .15; put(3, new THREE.SphereGeometry(.019, 10, 8), fill, -.03 + Math.sin(a) * r, .126, Math.cos(a) * r); }
     for (let side = 0; side < 2; side++) for (let k = 0; k < 6; k++) { const a = side ? .95 + CUT : .95; put(3, new THREE.SphereGeometry(.024, 10, 8), fill, -.03 + Math.sin(a) * (.05 + k * .028), .085 + (k % 2) * .016, Math.cos(a) * (.05 + k * .028)); }
-    put(3, new THREE.SphereGeometry(.06, 18, 14), std(0xfdf5df), .16, .1, .17); put(3, new THREE.SphereGeometry(.05, 16, 12), std(0xfdf5df), .2, .085, .1);
+    { const van = std(0xf6e3b0, { roughness: .75 }), bump = new THREE.SphereGeometry(.07, 26, 20), P2 = bump.attributes.position; for (let k = 0; k < P2.count; k++) { const q = 1 + Math.sin(P2.getX(k) * 160) * Math.sin(P2.getY(k) * 130 + P2.getZ(k) * 150) * .035; P2.setXYZ(k, P2.getX(k) * q, P2.getY(k) * q, P2.getZ(k) * q); } bump.computeVertexNormals(); put(3, bump, van, .15, .1, .17); const sk2 = put(3, new THREE.TorusGeometry(.062, .018, 8, 22), van, .15, .065, .17, Math.PI / 2); put(3, cyl(.1, .11, .008, 26), std(0xfff0c8, { roughness: .2 }), .15, .046, .17); for (let k = 0; k < 14; k++) { const a = R() * 6.3, h = .3 + R() * 1.1; put(3, new THREE.SphereGeometry(.004, 5, 4), rubber, .15 + Math.cos(a) * Math.cos(h) * .07, .1 + Math.sin(h) * .07, .17 + Math.sin(a) * Math.cos(h) * .07); } }
     add(cyl(.14, .16, .04, 24), gold, 0, .05, 0, turn); add(cyl(.062, .055, .1, 18, true), std(0xeaf4f2, { roughness: .05, transparent: true, opacity: .4 }), 0, .115, 0, turn); add(cyl(.045, .045, .05, 18), std(0xf6ecd4), 0, .09, 0, turn);
   })();
   const flame = add(new THREE.SphereGeometry(.02, 12, 12), new THREE.MeshBasicMaterial({ color: 0xffc860, toneMapped: false }), 0, .955, 0, sup); flame.scale.y = 1.6;
@@ -613,6 +614,7 @@ export function createRoom(canvas, bill) {
     scene.fog.color.lerpColors(darkFog, warmFog, house); scene.fog.density = mix(.016, .004, house); renderer.setClearColor(scene.fog.color);
     bulbs.forEach((_, i) => { const on = (((i + Math.floor(t * 7)) % 3 === 0) ? 1 : .42) * intro * (s.bulbs === undefined ? 1 : s.bulbs); bulbI.setColorAt(i, bulbC.setRGB(on, .84 * on, .55 * on)); }); bulbI.instanceColor.needsUpdate = true;
     foot.position.set(...s.lamp[0]); foot.intensity = s.lamp[1]; foot.distance = s.lamp[2];
+    if (open < .25) micG.visible = false; // closed curtain: no loose mic head shining in front of it
     setCurtain(open, t); const cur = mode === 'show' ? showL : dayL; acts.forEach((l) => { l.g.visible = l === cur && s.band; }); kit.visible = mode !== 'show' || cur.drums; amps.forEach((g) => { g.visible = mode !== 'show' || cur.loud; });
     wash.intensity = stageUp * (5 + energy * 2); drop.material.color.setScalar(.1 + stageUp * .5 + hit * .25 + (s.fill ? .5 : 0)); backLight.intensity = s.backL;
     const chase = Math.floor(t * 2.4 + show * 40);
@@ -666,8 +668,8 @@ export function createRoom(canvas, bill) {
     if (cableM.visible) { const k = clamp((s - .2) / .16) * .995 + .004, n = Math.floor(k * 260); cableM.geometry.setDrawRange(0, n * 8 * 6); cablePath.getPointAt(k, tmp); jack.position.copy(tmp); cablePath.getTangentAt(k, dir); jack.quaternion.setFromUnitVectors(UP, dir); jack.visible = k < .97; }
     if (wedge.visible) { const b = Math.abs(Math.sin(t * 6)); dust.position.z = .29 + b * .05; leds.forEach((l, i) => { const lit = i < 3 + b * 5; l.material.color.set(lit ? (i > 6 ? 0xff4a30 : i > 4 ? 0xffb84a : 0x6fe09a) : 0x1c2a22); }); }
     reel.rotation.z = -s * 26; turn.rotation.y = mix(.3, 0, seg(s, 1, 1.1)) + [1, 2, 3].reduce((n, k) => n + seg(s, 1 + k * .22, 1.12 + k * .22), 0) * Math.PI / 2; flame.scale.y = 1.6 + Math.sin(t * 11) * .3;
-    const deskOn = seg(s, 2.04, 2.2) * (1 - seg(s, 2.78, 2.9)), day = 1 - seg(s, .84, .98), house = on === 'supper' ? .5 * (1 - deskOn * .9) : on === 'rules' ? .85 * (1 - deskOn) : (1 - .93 * seg(s, .8, .85)) * (1 - deskOn * .96) , out = deskOn, open = s < .64 ? 1 : s < 1.06 ? 1 - seg(s, .64, .7) : seg(s, 2.08, 2.16) * (1 - seg(s, 2.78, 2.86));
-    hall({ house: clamp(house), out: deskOn, open, energy: on === 'check' ? .5 : deskOn * .3, hit: 0, stageUp: deskOn * .7, fill: s < .62 ? .55 : 0, band: on === 'check' || (deskOn > 0 && open > .02), crowd: s > .6 && on !== 'supper' && s < 2 ? 1 : deskOn > 0 || on === 'supper' ? 1 : 0, walk: s < .9 ? 1 - seg(s, .62, .84) : 0, gap: on === 'supper' ? 4.4 : on === 'rules' ? 8.4 : 0, backL: deskOn * 40, follow: on === 'supper' ? 26 * (1 - deskOn) : deskOn * 16, haze: deskOn * .16, bulbs: s < .62 ? .25 : 1, desk: deskOn > 0,
+    const deskOn = seg(s, 2.04, 2.2) * (1 - seg(s, 2.86, 2.98)), day = 1 - seg(s, .84, .98), house = on === 'supper' ? .8 * (1 - deskOn * .9) : on === 'rules' ? .85 * (1 - deskOn) : (1 - .93 * seg(s, .8, .85)) * (1 - deskOn * .96) , out = deskOn, open = s < .64 ? 1 : s < 1.06 ? 1 - seg(s, .64, .7) : seg(s, 2.01, 2.06);
+    hall({ house: clamp(house), out: deskOn, open, energy: on === 'check' ? .5 : deskOn * .3, hit: 0, stageUp: Math.max(deskOn * .7, on === 'rules' ? .45 : 0), fill: s < .62 ? .55 : 0, band: on === 'check' || on === 'rules' || (deskOn > 0 && open > .02), crowd: s > .6 && on !== 'supper' && s < 2 ? 1 : deskOn > 0 || on === 'supper' ? 1 : 0, walk: s < .9 ? 1 - seg(s, .62, .84) : 0, gap: on === 'supper' ? 4.4 : on === 'rules' ? 8.4 : 0, backL: deskOn * 40, follow: on === 'supper' ? 26 * (1 - deskOn) : deskOn * 16, haze: deskOn * .16, bulbs: s < .62 ? .25 : 1, desk: deskOn > 0,
       lamp: on === 'rules' ? [[2.0, 2.6, 12], 7, 6] : on === 'supper' ? [[.2, 2.1, 7.3], 7, 6] : on === 'load' || on === 'line' || on === 'check' ? [[1.5, 4.6, 1.6], 26, 16] : s > .84 && s < 1.07 ? [[0, 1.5, .2], 13, 9] : [[0, 6, 4.5], 24 * house, 22], front: (i) => levels[Math.floor(i * .75)] * deskOn, back: (i) => levels[i] * deskOn }, t);
     if (rp.visible) RP.forEach((x, i) => { const k = x.scale.x + ((i === rule ? 1 : .001) - x.scale.x) * .22; x.scale.setScalar(k); x.visible = k > .02; x.rotation.y = Math.sin(t * .5) * .16 + (1 - k) * 2; });
     follow2(STOPS, s); v1.x += px * .25 + Math.sin(t * .2) * .05; v1.y += py * .1;

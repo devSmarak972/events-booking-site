@@ -22,7 +22,7 @@
     var dates = events.filter(function (e) { return e.act.id === a.id; });
     if (!dates.length) return '';
     return '<li class="bill" data-id="' + a.id + '"><button type="button" class="bill-poster" data-ev="' + dates[0].id + '" aria-label="Choose seats for ' + esc(a.title) + ', ' + L.longDate(dates[0].date) + '"><span class="paper">' + P.svg(a, L.shortDate(dates[0].date).replace(' ', ', ')) + '<i class="curl" aria-hidden="true"></i><i class="tape" aria-hidden="true"></i></span></button>' +
-      '<div class="bill-info"><h3>' + esc(a.title) + '</h3><p>' + esc(a.blurb) + ' ' + a.ages + '.</p><p class="bill-price">' + (Object.keys(a.price).length > 1 ? 'From ' : '') + L.usd(L.fromPrice(a)) + ', show ' + L.clock12(a.start) + '</p><div class="bill-dates"></div></div></li>';
+      '<div class="bill-info"><h3>' + esc(a.title) + '</h3><p>' + esc(a.blurb) + ' ' + a.ages + '.</p><p class="bill-price">' + (Object.keys(a.price).length > 1 ? 'From ' : '') + L.usd(L.fromPrice(a)) + ', ' + (a.type === 'class' ? 'class' : a.type === 'supper' ? 'seating' : 'show') + ' ' + L.clock12(a.start) + '</p><div class="bill-dates"></div></div></li>';
   }).join('');
   $$('.bill').forEach(function (li) {
     var h = L.hash(li.dataset.id);
@@ -41,7 +41,7 @@
   var dayHtml = '';
   for (var i = 0; i < L.DAYS_AHEAD; i++) {
     var iso = L.addDays(now.date, i), some = events.some(function (e) { return e.date === iso; }), sd = L.shortDate(iso).split(' ');
-    dayHtml += '<button type="button" data-date="' + iso + '" aria-pressed="false" aria-label="' + L.longDate(iso) + (some ? '' : ', no show') + '"' + (some ? '' : ' class="dark"') + '><span>' + sd[0] + '</span><b>' + sd[2] + '</b><span>' + (some ? sd[1] : 'closed') + '</span></button>';
+    dayHtml += '<button type="button" data-date="' + iso + '" aria-pressed="false" aria-label="' + L.longDate(iso) + (some ? '' : ', closed') + '"' + (some ? '' : ' class="dark"') + '><span>' + sd[0] + '</span><b>' + sd[2] + '</b><span>' + (some ? sd[1] : 'closed') + '</span></button>';
   }
   days.innerHTML = dayHtml;
 
@@ -62,7 +62,7 @@
       var next = L.filterEvents(events, filt.type, '').find(function (e) { return e.date > filt.date; }) || events[0];
       none.innerHTML = 'Nothing like that on ' + L.longDate(filt.date) + '. Next up is ' + esc(next.act.title) + ', ' + L.longDate(next.date) + '. <button type="button" class="link" data-reset>Show every night</button>';
     }
-    $('.count').textContent = list.length + (list.length === 1 ? ' show' : ' shows') + (filt.date ? ' on ' + L.longDate(filt.date) : ' from ' + L.longDate(now.date) + ' to ' + L.longDate(L.addDays(now.date, L.DAYS_AHEAD - 1)));
+    $('.count').textContent = list.length + (list.length === 1 ? ' event' : ' events') + (filt.date ? ' on ' + L.longDate(filt.date) : ' from ' + L.longDate(now.date) + ' to ' + L.longDate(L.addDays(now.date, L.DAYS_AHEAD - 1)));
     if (Flip) Flip.from(state, { duration: 0.7, ease: 'power3.inOut', stagger: 0.02, absolute: true, onEnter: function (els) { return gsap.fromTo(els, { rotation: -14, scale: 0.6, opacity: 0 }, { rotation: 0, scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(1.8)' }); }, onComplete: function () { window.ScrollTrigger.refresh(); } });
   }
   types.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { filt.type = b.dataset.type; applyFilter(); } });

@@ -84,7 +84,7 @@
   var act = next.act, today = next.date === window.Hall.now.date, rows = $$('.sign-row'), shown = 0;
   function wrap(s, n) { var out = ['']; s.toUpperCase().split(' ').forEach(function (w) { var l = out[out.length - 1]; if ((l + ' ' + w).trim().length > n) out.push(w); else out[out.length - 1] = (l + ' ' + w).trim(); }); return out; }
   var name = wrap(act.title.replace(/:.*/, ''), 14);
-  var states = [['A LOUD LITTLE', 'ROOM IN LOGAN', 'SQUARE'], [today ? 'TONIGHT' : L.longDate(next.date).split(',')[0].toUpperCase(), name[0] || '', name.slice(1).join(' ')], ['DOORS ' + L.clock12(next.doors).toUpperCase(), 'SHOW ' + L.clock12(next.start).toUpperCase(), (Object.keys(act.price).length > 1 ? 'FROM ' : 'SEATS ') + L.usd(L.fromPrice(act))]];
+  var states = [['A LOUD LITTLE', 'ROOM IN LOGAN', 'SQUARE'], [today ? 'TONIGHT' : L.longDate(next.date).split(',')[0].toUpperCase(), name[0] || '', name.slice(1).join(' ')], ['DOORS ' + L.clock12(next.doors).toUpperCase(), (act.type === 'supper' ? 'SUPPER ' : 'SHOW ') + L.clock12(next.start).toUpperCase(), (Object.keys(act.price).length > 1 ? 'FROM ' : 'SEATS ') + L.usd(L.fromPrice(act))]];
   function letters(el, s) { el.textContent = ''; s.split('').forEach(function (c) { var i = document.createElement('i'); i.textContent = c === ' ' ? ' ' : c; el.appendChild(i); }); return $$('i', el); }
   function setSign(n) {
     if (n === shown) return; shown = n;
