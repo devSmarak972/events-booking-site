@@ -272,7 +272,10 @@ export function createRoom(canvas, bill) {
     const skinM = std(o.skin, { roughness: .7 }), top = std(o.top), leg = std(o.leg), hair = std(o.hair);
     const hip = o.seat ? .55 : .92, sh = hip + .52;
     [-1, 1].forEach((s) => { const k = V(s * (o.seat ? .28 : .13), o.seat ? .5 : .48, o.seat ? .34 : .05), f = V(s * (o.seat ? .3 : .17), .05, o.seat ? .32 : 0); limb(V(s * .1, hip, 0), k, .1, .075, leg, g); limb(k, f, .075, .05, leg, g); const shoe = add(box(.1, .08, .24), black, f.x, .04, f.z + .06, g); });
-    const torso = add(new THREE.CapsuleGeometry(.17, .34, 6, 14), top, 0, hip + .27, 0, g); torso.scale.set(1.12, 1, .75);
+    // shirt tucked into a waistband, hips that join the legs
+    const hips = add(new THREE.SphereGeometry(.165, 18, 12), leg, 0, hip - .01, 0, g); hips.scale.set(1.13, .8, .86);
+    const torso = add(new THREE.LatheGeometry([[0, 0], [.148, 0], [.152, .1], [.17, .26], [.182, .4], [.165, .5], [.1, .56], [.05, .59], [0, .6]].map(([r, y]) => new THREE.Vector2(r, y)), 24), top, 0, hip + .06, 0, g); torso.scale.set(1.1, 1, .78);
+    const belt = add(cyl(.163, .163, .045, 24), black, 0, hip + .075, 0, g); belt.scale.set(1.1, 1, .8); add(box(.05, .04, .02), gold, 0, hip + .075, .132, g);
     limb(V(-.17, sh, 0), V(.17, sh, 0), .085, .085, top, g); limb(V(0, sh, 0), V(0, sh + .12, 0), .05, .05, skinM, g);
     const head = new THREE.Group(); head.position.set(0, sh + .25, .02); g.add(head);
     const h = add(new THREE.SphereGeometry(.125, 20, 16), skinM, 0, 0, 0, head); h.scale.set(.9, 1.15, 1);
@@ -281,7 +284,7 @@ export function createRoom(canvas, bill) {
     const mouth = add(new THREE.SphereGeometry(.026, 10, 8), std(0x7a2d2a), 0, -.06, .108, head); mouth.scale.set(1.1, .7, .5);
     if (o.long) add(new THREE.CapsuleGeometry(.11, .2, 4, 10), hair, 0, -.13, -.07, head);
     if (o.hat) { add(cyl(.24, .24, .02, 24), std(o.hat), 0, .1, 0, head); add(cyl(.12, .14, .13, 18), std(o.hat), 0, .16, 0, head); }
-    o.hands.forEach(([e, w], i) => { const s = i ? 1 : -1; limb(V(s * .2, sh, 0), V(...e), .065, .05, top, g); limb(V(...e), V(...w), .045, .035, skinM, g); add(new THREE.SphereGeometry(.05, 10, 8), skinM, ...w, g); });
+    o.hands.forEach(([e, w], i) => { const s = i ? 1 : -1; limb(V(s * .19, sh, 0), V(...e), .068, .06, top, g); { const a0 = V(...e), b0 = V(...w), cuff = a0.clone().lerp(b0, .32); limb(a0, cuff, .06, .052, top, g); limb(cuff, b0, .04, .034, skinM, g); } add(new THREE.SphereGeometry(.05, 10, 8), skinM, ...w, g); });
     g.userData.head = head; return g;
   }
   function guitar(g, color, len) { const b = new THREE.Group(); b.position.set(.02, 1.08, .24); b.rotation.z = .28; g.add(b); const s = new THREE.Shape(); s.moveTo(-.3, 0); s.bezierCurveTo(-.34, .24, -.1, .22, -.02, .13); s.bezierCurveTo(.06, .2, .2, .2, .2, .06); s.bezierCurveTo(.17, 0, .17, -.02, .2, -.08); s.bezierCurveTo(.2, -.2, .06, -.2, -.02, -.14); s.bezierCurveTo(-.1, -.24, -.34, -.24, -.3, 0); add(new THREE.ExtrudeGeometry(s, { depth: .06, bevelSize: .015, bevelThickness: .015, bevelSegments: 2 }), std(color, { roughness: .25 }), 0, 0, 0, b); add(box(len, .06, .03), std(0x5a3318), .2 + len / 2, 0, .07, b); add(box(.14, .09, .03), std(0x5a3318), .24 + len, .01, .07, b); add(cyl(.05, .05, .02, 14), black, .02, 0, .08, b).rotation.x = Math.PI / 2; }
@@ -296,7 +299,7 @@ export function createRoom(canvas, bill) {
   const LOOK = [{ skin: 0xb9785a, top: 0xf0efe6, leg: 0x2c3f6b, hair: 0x1f1412 }, { skin: 0xe3b08e, top: 0xd8452f, leg: 0x23222a, hair: 0x6b3a1a }, { skin: 0x6f4430, top: 0xe9c25a, leg: 0x2a2430, hair: 0x120c0b }, { skin: 0xd39b78, top: 0x2c8f6a, leg: 0x23222a, hair: 0x8f2a18 }, { skin: 0xe8b797, top: 0x3f6f9e, leg: 0x3a2a26, hair: 0xc79a52 }, { skin: 0x8d5a3f, top: 0xb5402e, leg: 0x1d2a3f, hair: 0x1d1311 }];
   const GTR = [[[-.4, 1.16, .1], [-.12, 1.0, .32]], [[.43, .98, .16], [.5, 1.19, .3]]], REST = [[[-.26, 1.16, .02], [-.2, .92, .12]], [[.26, 1.16, .02], [.2, .92, .12]]], HORNS = [[[-.3, 1.22, .18], [-.05, 1.55, .44]], [[.3, 1.22, .18], [.05, 1.57, .4]]];
   const LINEUPS = {
-    odile: [['trumpet', -.25, -2.75], ['piano', -2.55, -3.5], ['bass', 1.75, -3.2], ['drums']],
+    odile: [['trumpet', -.84, -2.85], ['piano', -2.55, -3.5], ['bass', 1.75, -3.2], ['drums']],
     'salt-lick': [['hat', 0, -2.75], ['guitar', -1.75, -3.1], ['bass', 1.95, -3.2], ['organ', 3.5, -3.3], ['drums']],
     swans: [['voice', 0, -2.75], ['organ', -2.5, -3.4], ['fiddle', 1.3, -3], ['fiddle', 2.3, -3.3], ['bass', 3.3, -3.5, .78]],
     grackle: [['guitar', -1.7, -2.9], ['guitar', 1.7, -2.9], ['drums']],
@@ -494,7 +497,7 @@ export function createRoom(canvas, bill) {
     for (let k = 0; k < 9; k++) { const a = R() * 6.3, r = .03 + R() * .1; put(0, box(.03, .026, .03), std(0x7a4a25), Math.cos(a) * r, .115, Math.sin(a) * r, R(), R() * 3, R()); } for (let k = 0; k < 20; k++) { const a = R() * 6.3, r = R() * .17; put(0, cyl(.006, .006, .006, 6), std(0x5f9a3c), Math.cos(a) * r, .108, Math.sin(a) * r); }
     // whitefish, whole: head, gill, fins and a forked tail
     const fs = new THREE.Shape(); fs.moveTo(-.25, .005); fs.bezierCurveTo(-.2, .085, -.05, .1, .12, .035); fs.lineTo(.23, .1); fs.lineTo(.205, .01); fs.lineTo(.235, -.085); fs.lineTo(.12, -.025); fs.bezierCurveTo(-.04, -.085, -.2, -.07, -.25, .005);
-    const fishM = std(0xc98a3c, { roughness: .3, metalness: .15 }), fishD = std(0x7a4a1c, { roughness: .4 });
+    const fishM = std(0xc7b27c, { roughness: .22, metalness: .55 }), fishD = std(0x5f4a24, { roughness: .35, metalness: .4 }); put(1, new THREE.SphereGeometry(.15, 20, 12).scale(1.15, .16, .3), std(0x6b5a30, { roughness: .25, metalness: .5 }), -.06, .098, -.055, 0, .12, 0);
     put(1, new THREE.ExtrudeGeometry(fs, { depth: .03, bevelSize: .014, bevelThickness: .022, bevelSegments: 4, curveSegments: 20 }), fishM, 0, .05, -.02, -Math.PI / 2, 0, .12);
     const fishAt = (x, z) => [x * Math.cos(.12) + z * Math.sin(.12), z * Math.cos(.12) - x * Math.sin(.12) - .02];
     { const [x, z] = fishAt(-.2, -.02); put(1, new THREE.SphereGeometry(.02, 14, 10), std(0xfaf3dc), x, .096, z); put(1, new THREE.SphereGeometry(.011, 10, 8), rubber, x, .112, z); const [gx, gz] = fishAt(-.135, 0); put(1, new THREE.TorusGeometry(.055, .006, 6, 16, 2.4), fishD, gx, .104, gz, -Math.PI / 2, 0, -1.2); }
@@ -507,10 +510,10 @@ export function createRoom(canvas, bill) {
     put(2, new THREE.ExtrudeGeometry(cs2, { depth: .04, bevelSize: .016, bevelThickness: .016, bevelSegments: 3 }), std(0x9a5229, { roughness: .4 }), .02, .04, 0, -Math.PI / 2); for (let k = 0; k < 5; k++) put(2, new THREE.CapsuleGeometry(.006, .13, 2, 6), std(0x3a1a0c), -.03 + k * .04, .104, -.02, Math.PI / 2, 0, .35); put(2, new THREE.CapsuleGeometry(.016, .13, 3, 8), std(0xf0e6d2), -.14, .06, .02, Math.PI / 2, 0, 1.2);
     for (let k = 0; k < 6; k++) { const q = put(2, new THREE.SphereGeometry(.05, 10, 8, 0, 4), std(k % 2 ? 0xbcd58c : 0x8fb35e), -.13 + k * .05, .06, .15 - Math.abs(k - 2.5) * .014, k, k * 2, 0); q.scale.y = .7; } put(2, new THREE.SphereGeometry(.03, 10, 8), std(0xd9a42a), .18, .045, .1);
     // pie: a whole small one, crimped edge, lattice, cherries in the gaps, one slice cut out
-    const crust = std(0xdc9f4c, { roughness: .5 }), crustD = std(0xb9742c, { roughness: .55 }), fill = std(0xa50f22, { roughness: .18 }), CUT = 5.35;
+    const crust = std(0xdc9f4c, { roughness: .5 }), crustD = std(0xb9742c, { roughness: .55 }), crustL = std(0xe8b565, { roughness: .5 }), fill = std(0xa50f22, { roughness: .18 }), CUT = 5.35;
     put(3, new THREE.CylinderGeometry(.235, .19, .085, 44, 1, false, .95, CUT), crustD, -.03, .075, 0); put(3, new THREE.CylinderGeometry(.205, .205, .02, 44, 1, false, .95, CUT), fill, -.03, .118, 0);
     for (let k = 0; k < 30; k++) { const a = .95 + k / 29 * CUT; const q = put(3, new THREE.SphereGeometry(.026, 10, 8), crust, -.03 + Math.sin(a) * .222, .124, Math.cos(a) * .222, 0, a, 0); q.scale.set(1, .8, 1.15); }
-    for (let d = 0; d < 2; d++) for (let k = -2; k <= 2; k++) { const o = k * .078, half = Math.sqrt(.2 * .2 - o * o); for (let m = 0; m < 12; m++) { const u2 = -half + (m + .5) * half / 6, x = d ? u2 : o, z = d ? o : u2, a = (Math.atan2(x, z) + Math.PI * 2 - .95) % (Math.PI * 2); if (a < CUT - .06 && a > .04) put(3, box(d ? half / 6 + .002 : .036, .014, d ? .036 : half / 6 + .002), crust, -.03 + x, .136 + ((k + m + d) % 2) * .006, z); } }
+    for (let d = 0; d < 2; d++) for (let k = -2; k <= 2; k++) { const o = k * .078, half = Math.sqrt(.2 * .2 - o * o); for (let m = 0; m < 12; m++) { const u2 = -half + (m + .5) * half / 6, x = d ? u2 : o, z = d ? o : u2, a = (Math.atan2(x, z) + Math.PI * 2 - .95) % (Math.PI * 2); if (a < CUT - .06 && a > .04) put(3, box(d ? half / 6 + .012 : .044, .016, d ? .044 : half / 6 + .012), d ? crust : crustL, -.03 + x, .136 + (d ? .004 : 0), z); } }
     for (let k = 0; k < 26; k++) { const a = 1.05 + R() * (CUT - .2), r = .03 + R() * .15; put(3, new THREE.SphereGeometry(.019, 10, 8), fill, -.03 + Math.sin(a) * r, .126, Math.cos(a) * r); }
     for (let side = 0; side < 2; side++) for (let k = 0; k < 6; k++) { const a = side ? .95 + CUT : .95; put(3, new THREE.SphereGeometry(.024, 10, 8), fill, -.03 + Math.sin(a) * (.05 + k * .028), .085 + (k % 2) * .016, Math.cos(a) * (.05 + k * .028)); }
     put(3, new THREE.SphereGeometry(.06, 18, 14), std(0xfdf5df), .16, .1, .17); put(3, new THREE.SphereGeometry(.05, 16, 12), std(0xfdf5df), .2, .085, .1);
@@ -560,7 +563,7 @@ export function createRoom(canvas, bill) {
     const pn = put(new THREE.PlaneGeometry(4.3, 1.08), new THREE.MeshLambertMaterial({ map: pt, transparent: true }), 0, 9.82, .12); pn.renderOrder = 2;
     // a parked car and one going by
     const car = (c1, x, z, ry) => { const g = group(x, -.27, z, ext), m = std(c1, { roughness: .25, metalness: .2 }), sh = new THREE.Shape(); g.rotation.y = ry; sh.moveTo(-2.1, .34); sh.lineTo(-2.12, .72); sh.quadraticCurveTo(-1.9, .84, -1.3, .86); sh.lineTo(-.78, 1.34); sh.quadraticCurveTo(0, 1.46, .7, 1.34); sh.lineTo(1.25, .9); sh.quadraticCurveTo(2, .84, 2.12, .66); sh.lineTo(2.1, .34); sh.lineTo(-2.1, .34); add(new THREE.ExtrudeGeometry(sh, { depth: 1.5, bevelSize: .06, bevelThickness: .08, bevelSegments: 3 }), m, 0, 0, -.75, g); const wn = new THREE.Shape(); wn.moveTo(-1.12, .9); wn.lineTo(-.72, 1.27); wn.lineTo(.62, 1.27); wn.lineTo(1.05, .92); wn.lineTo(-1.12, .9); [-.84, .84].forEach((zz) => { const w = add(new THREE.ShapeGeometry(wn), new THREE.MeshBasicMaterial({ color: 0x2c3a4c, side: THREE.DoubleSide }), 0, 0, zz, g); add(box(.07, .38, .02), m, -.06, 1.08, zz * 1.004, g); add(box(4.1, .05, .02), chrome, 0, .58, zz * 1.005, g); }); [-1.3, 1.3].forEach((wx) => [-.76, .76].forEach((wz) => { const w = add(cyl(.34, .34, .22, 24), rubber, wx, .34, wz, g); w.rotation.x = Math.PI / 2; const hb = add(cyl(.17, .17, .24, 18), chrome, wx, .34, wz, g); hb.rotation.x = Math.PI / 2; })); [-.55, .55].forEach((z2) => { add(new THREE.SphereGeometry(.12, 12, 8), new THREE.MeshBasicMaterial({ color: 0xfff0c0, toneMapped: false }), 2.1, .62, z2, g); add(box(.04, .12, .24), new THREE.MeshBasicMaterial({ color: 0xd8301f, toneMapped: false }), -2.17, .66, z2, g); }); return g; };
-    car(0x2f6f8c, -7.2, 7.3, Math.PI); car(0xc88a2a, 8.2, 7.4, Math.PI); ext.userData.cab = car(0xe0a83e, 0, 13.4, 0); add(box(.5, .2, .24), new THREE.MeshBasicMaterial({ color: 0xfff3c8, toneMapped: false }), 0, 1.55, 0, ext.userData.cab);
+    car(0xc88a2a, 8.2, 7.4, Math.PI); ext.userData.cab = car(0xe0a83e, 0, 13.4, 0); add(box(.5, .2, .24), new THREE.MeshBasicMaterial({ color: 0xfff3c8, toneMapped: false }), 0, 1.55, 0, ext.userData.cab);
     for (let i = 0; i < 9; i++) put(box(.5, .012, 3.6), std(0xd8d2c8), -3.2 + i * .8, -.265, 9.4); put(cyl(.42, .42, .015, 28), std(0x2c2a30), 5.2, -.265, 11.4);
     const wet = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, map: tex(256, 256, (c) => { const g = c.createRadialGradient(128, 40, 0, 128, 60, 200); g.addColorStop(0, 'rgba(255,190,100,.75)'); g.addColorStop(1, 'rgba(255,140,60,0)'); c.fillStyle = g; c.fillRect(0, 0, 256, 256); c.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 260; i++) { c.fillStyle = 'rgba(0,0,0,.25)'; c.fillRect(R() * 256, R() * 256, 4 + R() * 40, 1 + R() * 2); } }) }); const wp = put(new THREE.PlaneGeometry(18, 13), wet, 0, -.25, 12); wp.rotation.x = -Math.PI / 2; [-9.5, 7.6].forEach((x) => { const q = put(new THREE.PlaneGeometry(5, 6), wet, x, -.245, 8.6); q.rotation.x = -Math.PI / 2; });
     // neighbours
@@ -629,7 +632,7 @@ export function createRoom(canvas, bill) {
         const h = p.userData.head, w = p.userData.what, ph = p.userData.ph;
         if (w === 'drums') { h.rotation.set(.1, Math.sin(t * 1.7) * .4 * e2, Math.sin(b / 2) * .15); cur.sticks.forEach((k, i) => { k.rotation.x = 1.3 + Math.sin(b + i * Math.PI) * .5 * e2; }); return; }
         if (p.userData.ry) { h.rotation.set(.15 + Math.sin(b / 2 + ph) * .16 * e2, 0, 0); return; }
-        p.rotation.y = (w === 'trumpet' ? (p.position.x > .5 ? -.75 : .75) : 0) + Math.sin(t * .7 + ph) * .16; p.position.y = Math.abs(Math.sin(b / 2 + ph)) * .025 * e2;
+        p.rotation.y = (w === 'trumpet' ? (p.position.x > .5 ? -.75 : .75) : 0) + Math.sin(t * .7 + ph) * (w === 'trumpet' ? .03 : .16); p.position.y = Math.abs(Math.sin(b / 2 + ph)) * .025 * e2;
         if (w === 'trumpet') p.rotation.x = Math.sin(t * 1.1 + ph) * -.1 * e2; else h.rotation.set(Math.sin(b / 2 + ph) * .16 * e2, Math.sin(t * .9 + ph) * .2, 0);
       });
       cymbals.forEach((c, i) => { c.rotation.x = .25 + Math.sin(t * 9 + i) * .08 * energy; });
@@ -639,7 +642,7 @@ export function createRoom(canvas, bill) {
     setConfetti(s.confetti || 0, t);
   }
   const DESKGEL = [0xff8a3a, 0xff6a5a, 0xffd868, 0x6fbcff, 0xff8ab4, 0x8fe0a8];
-  const props = (on) => { cloth.color.setHex(on === 'load' || on === 'line' || on === 'check' || on === 'ghost' ? 0x5c3c36 : 0xf6efe4); cases.forEach((c) => { c.visible = on === 'load' || on === 'line'; }); stacked.visible = on === 'load'; cableM.visible = jack.visible = on === 'line' || on === 'check'; micG.visible = true; micG.scale.setScalar(on === 'line' ? 1 : .62); wedge.visible = on === 'check'; booth.visible = on === 'doors' || on === 'rules'; reel.visible = tkit.visible = on === 'doors'; rp.visible = on === 'rules'; exm.visible = on !== 'rules'; sup.visible = on === 'supper'; ghost.visible = on === 'ghost'; };
+  const props = (on) => { cloth.color.setHex(on === 'load' || on === 'line' || on === 'check' || on === 'ghost' ? 0x5c3c36 : 0xf6efe4); cases.forEach((c) => { c.visible = on === 'load' || on === 'line'; }); stacked.visible = on === 'load'; cableM.visible = jack.visible = on === 'line' || on === 'check'; micG.visible = true; micG.rotation.y = on === 'line' ? 0 : Math.PI + .5; micG.scale.setScalar(on === 'line' ? 1 : .62); wedge.visible = on === 'check'; booth.visible = on === 'doors' || on === 'rules'; reel.visible = tkit.visible = on === 'doors'; rp.visible = on === 'rules'; exm.visible = on !== 'rules'; sup.visible = on === 'supper'; ghost.visible = on === 'ghost'; };
   const none = () => 0;
   function showFrame(t) {
     const p = show, out = seg(p, .05, .2) * (1 - seg(p, .93, 1)), house = (1 - out) * intro, open = seg(p, .2, .42), energy = seg(p, .44, .62) * (1 - seg(p, .95, 1) * .35), hit = seg(p, .78, .86) * (1 - seg(p, .94, 1)), stageUp = seg(p, .26, .46) * (1 - seg(p, .965, 1) * .3);
@@ -653,7 +656,7 @@ export function createRoom(canvas, bill) {
     cam.position.copy(v1); cam.lookAt(look); cam.rotation.z += Math.sin(t * .5) * .004 + Math.sin(p * 20) * .012 * energy;
   }
   // camera stops through the day: position, target
-  const STOPS = [[0, [-.6, 2.7, 3.2], [.1, 1.75, -2]], [.17, [.9, 2.35, 2.4], [.3, 1.8, -2]], [.24, [1.05, 2.75, -.75], [0, 2.5, -1.95]], [.38, [.75, 2.7, -.6], [0, 2.5, -1.95]], [.46, [2.5, 2.0, 1.5], [.1, 1.95, -2.4]], [.61, [1.7, 2.1, 1.7], [0, 2, -2.4]], [.67, [2.3, 1.9, 12.9], [1.75, 1.15, 9.4]], [.8, [1.9, 2.0, 13.1], [1.6, 1.25, 9.2]], [.88, [0, 3.1, 12.6], [0, 3.1, -3]], [1.02, [0, 3.1, 12.2], [0, 3.1, -3]], [1.16, [1.0, 2.5, 10.1], [0, .9, 6.5]], [1.72, [-.7, 2.5, 10.1], [0, .9, 6.5]], [1.8, [.1, 2.2, 9.7], [0, .86, 6.4]], [2.06, [0, 2.15, 9.6], [0, .86, 6.4]], [2.2, [0, 3.0, 11.8], [0, 1.5, -3]], [2.79, [0, 2.9, 10.8], [0, 1.5, -3]], [2.93, [2.1, 1.62, 12.9], [2.1, 1.3, 10.6]], [4, [2.1, 1.58, 12.75], [2.1, 1.3, 10.6]]];
+  const STOPS = [[0, [-.6, 2.7, 3.2], [.1, 1.75, -2]], [.17, [.9, 2.35, 2.4], [.3, 1.8, -2]], [.24, [1.05, 2.75, -.75], [0, 2.5, -1.95]], [.38, [.75, 2.7, -.6], [0, 2.5, -1.95]], [.46, [2.2, 2.45, 2.9], [-.1, 1.9, -2.6]], [.61, [1.4, 2.5, 3.1], [-.1, 1.9, -2.6]], [.67, [2.3, 1.9, 12.9], [1.75, 1.15, 9.4]], [.8, [1.9, 2.0, 13.1], [1.6, 1.25, 9.2]], [.88, [0, 3.1, 12.6], [0, 3.1, -3]], [1.02, [0, 3.1, 12.2], [0, 3.1, -3]], [1.16, [1.0, 2.5, 10.1], [0, .9, 6.5]], [1.72, [-.7, 2.5, 10.1], [0, .9, 6.5]], [1.8, [.1, 2.2, 9.7], [0, .86, 6.4]], [2.06, [0, 2.15, 9.6], [0, .86, 6.4]], [2.2, [0, 3.0, 11.8], [0, 1.5, -3]], [2.79, [0, 2.9, 10.8], [0, 1.5, -3]], [2.93, [2.1, 1.62, 12.9], [2.1, 1.3, 10.6]], [4, [2.1, 1.58, 12.75], [2.1, 1.3, 10.6]]];
   function follow2(list, s) { let i = 0; while (i < list.length - 2 && s > list[i + 1][0]) i++; const k = seg(s, list[i][0], list[i + 1][0]); v1.set(...list[i][1]).lerp(tmp.set(...list[i + 1][1]), k); look.set(...list[i][2]).lerp(tmp.set(...list[i + 1][2]), k); }
   function insideFrame(t) {
     const s = show, on = s < .2 ? 'load' : s < .42 ? 'line' : s < .62 ? 'check' : s < .84 ? 'doors' : s > 1.06 && s < 2.12 ? 'supper' : s > 2.83 ? 'rules' : '';
@@ -663,9 +666,9 @@ export function createRoom(canvas, bill) {
     if (cableM.visible) { const k = clamp((s - .2) / .16) * .995 + .004, n = Math.floor(k * 260); cableM.geometry.setDrawRange(0, n * 8 * 6); cablePath.getPointAt(k, tmp); jack.position.copy(tmp); cablePath.getTangentAt(k, dir); jack.quaternion.setFromUnitVectors(UP, dir); jack.visible = k < .97; }
     if (wedge.visible) { const b = Math.abs(Math.sin(t * 6)); dust.position.z = .29 + b * .05; leds.forEach((l, i) => { const lit = i < 3 + b * 5; l.material.color.set(lit ? (i > 6 ? 0xff4a30 : i > 4 ? 0xffb84a : 0x6fe09a) : 0x1c2a22); }); }
     reel.rotation.z = -s * 26; turn.rotation.y = mix(.3, 0, seg(s, 1, 1.1)) + [1, 2, 3].reduce((n, k) => n + seg(s, 1 + k * .22, 1.12 + k * .22), 0) * Math.PI / 2; flame.scale.y = 1.6 + Math.sin(t * 11) * .3;
-    const deskOn = seg(s, 2.04, 2.2) * (1 - seg(s, 2.78, 2.9)), day = 1 - seg(s, .84, .98), house = on === 'supper' ? .5 * (1 - deskOn * .9) : on === 'rules' ? .85 * (1 - deskOn) : mix(1, .5, seg(s, .9, 1)) * (1 - deskOn * .96) , out = deskOn, open = s < .64 ? 1 : s < 1.06 ? 1 - seg(s, .64, .7) : seg(s, 2.08, 2.16) * (1 - seg(s, 2.78, 2.86));
+    const deskOn = seg(s, 2.04, 2.2) * (1 - seg(s, 2.78, 2.9)), day = 1 - seg(s, .84, .98), house = on === 'supper' ? .5 * (1 - deskOn * .9) : on === 'rules' ? .85 * (1 - deskOn) : (1 - .93 * seg(s, .8, .85)) * (1 - deskOn * .96) , out = deskOn, open = s < .64 ? 1 : s < 1.06 ? 1 - seg(s, .64, .7) : seg(s, 2.08, 2.16) * (1 - seg(s, 2.78, 2.86));
     hall({ house: clamp(house), out: deskOn, open, energy: on === 'check' ? .5 : deskOn * .3, hit: 0, stageUp: deskOn * .7, fill: s < .62 ? .55 : 0, band: on === 'check' || (deskOn > 0 && open > .02), crowd: s > .6 && on !== 'supper' && s < 2 ? 1 : deskOn > 0 || on === 'supper' ? 1 : 0, walk: s < .9 ? 1 - seg(s, .62, .84) : 0, gap: on === 'supper' ? 4.4 : on === 'rules' ? 8.4 : 0, backL: deskOn * 40, follow: on === 'supper' ? 26 * (1 - deskOn) : deskOn * 16, haze: deskOn * .16, bulbs: s < .62 ? .25 : 1, desk: deskOn > 0,
-      lamp: on === 'rules' ? [[2.0, 2.6, 12], 7, 6] : on === 'supper' ? [[.2, 2.1, 7.3], 7, 6] : on === 'load' || on === 'line' || on === 'check' ? [[1.5, 4.6, 1.6], 26, 16] : [[0, 6, 4.5], 24 * house, 22], front: (i) => levels[Math.floor(i * .75)] * deskOn, back: (i) => levels[i] * deskOn }, t);
+      lamp: on === 'rules' ? [[2.0, 2.6, 12], 7, 6] : on === 'supper' ? [[.2, 2.1, 7.3], 7, 6] : on === 'load' || on === 'line' || on === 'check' ? [[1.5, 4.6, 1.6], 26, 16] : s > .84 && s < 1.07 ? [[0, 1.5, .2], 13, 9] : [[0, 6, 4.5], 24 * house, 22], front: (i) => levels[Math.floor(i * .75)] * deskOn, back: (i) => levels[i] * deskOn }, t);
     if (rp.visible) RP.forEach((x, i) => { const k = x.scale.x + ((i === rule ? 1 : .001) - x.scale.x) * .22; x.scale.setScalar(k); x.visible = k > .02; x.rotation.y = Math.sin(t * .5) * .16 + (1 - k) * 2; });
     follow2(STOPS, s); v1.x += px * .25 + Math.sin(t * .2) * .05; v1.y += py * .1;
     if (cam.aspect < 1) { v1.lerp(look, s > 1.1 && s < 2.1 ? -.02 : s > 2.85 ? .16 : s > .2 && s < .42 ? -.12 : s < .62 ? -.04 : 0); const k = seg(s, 1.02, 1.14) * (1 - seg(s, 2.06, 2.18)); look.y = mix(look.y, .62, k); look.z = mix(look.z, 7, k); v1.y = mix(v1.y, 2.6, k); }
@@ -685,7 +688,7 @@ export function createRoom(canvas, bill) {
   function frame(t) {
     frameNo++; px += (tx - px) * .05; py += (ty - py) * .05;
     let sc = scene; if (mode === 'show') showFrame(t); else if (mode === 'inside') insideFrame(t); else sc = outFrame(t);
-    slide(mode === 'inside' ? (1 - seg(show, 2.06, 2.2)) * (1 + .4 * seg(show, 1.04, 1.16)) - seg(show, 2.8, 2.94) * 1.45 : mode === 'out' ? 1 - seg(show, .97, 1.03) : 1);
+    slide(mode === 'inside' ? (1 - seg(show, 2.06, 2.2)) * mix(1, -1.4, seg(show, .98, 1.14)) - seg(show, 2.8, 2.94) * 1.45 : mode === 'out' ? 1 - seg(show, .97, 1.03) : 1);
     renderer.render(sc, cam);
   }
   let size = [1, 1, [0, 0], false];

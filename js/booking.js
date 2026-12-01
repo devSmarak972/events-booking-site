@@ -12,7 +12,7 @@
   var live = function (x) { return x && L.findEvent(events, x.eventId); };
   var holds = load('qih-holds').filter(live), waits = load('qih-waitlist').filter(live);
   var active = load('qih-active').filter(function (h) { return live(h) && h.expires > Date.now(); })[0] || null;
-  var ev = null, picked = [], floor = 0, note = '', shown = null;
+  var ev = null, picked = [], floor = 0, note = '', shown = null, openTable = '';
   var filt = { type: 'all', date: '' };
   window.Hall = { events: events, now: now };
 
@@ -89,6 +89,14 @@
     b.innerHTML = '<i style="rotate:' + Math.round(ang) + 'deg"></i>';
     plan.appendChild(b);
   });
+  // a phone cannot fit 53 finger-sized chairs, so there you tap a table or the bar and pick the chair below
+  var tables = {}; L.SEATS.forEach(function (s) { var k = s.table || 'bar'; (tables[k] = tables[k] || []).push(s); });
+  Object.keys(tables).forEach(function (k) {
+    var b = document.createElement('button'), s = tables[k][0];
+    b.type = 'button'; b.className = 'table-btn'; b.dataset.table = k; b.textContent = k === 'bar' ? '' : k;
+    b.style.left = (k === 'bar' ? 14 : s.tx / 10) + '%'; b.style.top = (k === 'bar' ? 422 : s.ty) / 7.6 + '%';
+    plan.appendChild(b);
+  });
   function sight(id) {
     var s = id && L.seatById(id), el = $('.sight');
     el.setAttribute('d', s ? 'M' + s.x + ' ' + s.y + 'L' + (L.MIC.x - 70) + ' ' + L.MIC.y + 'L' + (L.MIC.x + 70) + ' ' + L.MIC.y + 'Z' : '');
@@ -98,6 +106,7 @@
   plan.addEventListener('pointerleave', function () { sight(picked[picked.length - 1]); });
   function tell(id) { var s = L.seatById(id), el = $('.slip-tell'); if (el) el.textContent = s.label + ', ' + s.feet + ' feet from the microphone.'; }
   plan.addEventListener('click', function (e) {
+    var tb = e.target.closest('.table-btn'); if (tb) { if (!active && !shown) { openTable = tb.dataset.table; renderSlip(); } return; }
     var b = e.target.closest('.seat'); if (!b || b.getAttribute('aria-disabled') === 'true' || active) return;
     var id = b.dataset.seat, at = picked.indexOf(id);
     if (at >= 0) picked.splice(at, 1);
@@ -110,7 +119,7 @@
   function choose(id) {
     if (active) { if (active.eventId !== id) note = 'You are holding places for another night. Save or release them first.'; id = active.eventId; }
     var next = L.findEvent(events, id) || events[0];
-    if (next !== ev) { picked = []; floor = 0; if (!active) note = ''; shown = null; }
+    if (next !== ev) { picked = []; floor = 0; if (!active) note = ''; shown = null; openTable = ''; }
     ev = next;
     if (active) { picked = active.seats.slice(); floor = active.floor; }
     night.value = ev.id;
@@ -131,7 +140,20 @@
     var left = L.floorLeft(ev, holds), full = L.STANDING - left, has = !!ev.act.price.floor;
     $('.plan-stand').style.opacity = has ? 1 : 0.15;
     $$('.standers > g').forEach(function (g, i) { g.setAttribute('class', i < full ? 'busy' : i < full + floor ? 'me' : ''); });
+    $$('.table-btn', plan).forEach(function (b) {
+      var k = b.dataset.table, set = tables[k], free = set.filter(function (s) { return ev.act.price[s.zone] && !L.isTaken(ev, s.id) && mine.indexOf(s.id) < 0; }).length;
+      b.setAttribute('aria-label', (k === 'bar' ? 'Bar stools' : 'Table ' + k) + ', ' + free + ' free');
+      b.classList.toggle('has', set.some(function (s) { return picked.indexOf(s.id) >= 0; })); b.classList.toggle('none-left', !free);
+    });
     sight(picked[picked.length - 1]);
+  }
+  function chairs() {
+    if (!openTable) return '';
+    var mine = mineIds();
+    return '<div class="chairs"><p>' + (openTable === 'bar' ? 'Bar stools' : 'Table ' + openTable) + '</p>' + tables[openTable].map(function (s) {
+      var no = !ev.act.price[s.zone] || L.isTaken(ev, s.id) || mine.indexOf(s.id) >= 0;
+      return '<button type="button" data-chair="' + s.id + '" aria-pressed="' + (picked.indexOf(s.id) >= 0) + '"' + (no ? ' disabled' : '') + ' aria-label="' + s.label + (no ? ', taken' : ', ' + L.usd(ev.act.price[s.zone])) + '">' + s.id.replace(/^T\d+-|^B/, '') + '</button>';
+    }).join('') + '</div>';
   }
 
   /* ---------- slip ---------- */
@@ -156,7 +178,7 @@
         '<p>Leave your name and how many places you want.</p>' + contactFields('Join the waitlist', '<p><label for="c-size">Places</label><select id="c-size" name="size">' + [1, 2, 3, 4, 5, 6].map(function (n) { return '<option' + (n === 2 ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select><span class="err" id="e-form"></span></p>'));
     } else {
       var fl = L.floorLeft(ev, holds);
-      h = name + '<p class="slip-left">' + left + ' places left</p><p class="slip-tell">' + (picked.length ? '' : 'Tap a chair on the plan.') + '</p>' +
+      h = name + '<p class="slip-left">' + left + ' places left</p><p class="slip-tell">' + (picked.length ? '' : '<span class="on-wide">Tap a chair on the plan.</span><span class="on-phone">Tap a table or the bar, then choose a chair.</span>') + '</p>' + chairs() +
         '<div class="quick"><span>Seat us together</span>' + [2, 3, 4].map(function (n) { return '<button type="button" data-best="' + n + '" aria-label="Best ' + n + ' seats together">' + n + '</button>'; }).join('') + '</div>' +
         (fl ? '<div class="quick"><span>Standing, ' + fl + ' left</span><button type="button" data-floor="-1" aria-label="One fewer standing">&minus;</button><output>' + floor + '</output><button type="button" data-floor="1" aria-label="One more standing">+</button></div>' : '') +
         (picked.length + floor ? lines() + '<button class="btn" type="button" data-do="hold">Hold for 8 minutes</button>' : '');
@@ -191,6 +213,7 @@
     var b = e.target.closest('button'); if (!b) return;
     var d = b.dataset;
     if (d.best) { var s = L.bestSeats(ev, +d.best, holds); note = s.length ? '' : 'There are not ' + d.best + ' seats left together.'; if (s.length) { picked = s; floor = 0; } }
+    else if (d.chair) { var at = picked.indexOf(d.chair); if (at >= 0) picked.splice(at, 1); else if (picked.length + floor >= L.MAX_SEATS) note = 'You can hold up to ' + L.MAX_SEATS + ' places at once.'; else { picked.push(d.chair); note = ''; } }
     else if (d.floor) { var f = floor + (+d.floor); if (f >= 0 && f <= L.floorLeft(ev, holds) && picked.length + f <= L.MAX_SEATS) { floor = f; note = ''; } else if (f > 0) note = 'You can hold up to ' + L.MAX_SEATS + ' places at once.'; }
     else if (d.do === 'hold') { note = L.checkPick(ev, picked, floor, holds); if (!note) { active = L.startHold(ev, picked, floor, Date.now()); save('qih-active', [active]); } }
     else if (d.do === 'release') { active = null; save('qih-active', []); picked = []; floor = 0; note = 'Released.'; }
@@ -199,7 +222,7 @@
     else if (d.do === 'unwait') { waits = waits.filter(function (w) { return w.eventId !== ev.id; }); save('qih-waitlist', waits); note = 'You are off the list.'; }
     else if (d.show) { shown = holds.find(function (x) { return x.code === d.show; }) || null; }
     else return;
-    var key = d.do ? '' : d.best ? '[data-best="' + d.best + '"]' : d.floor ? '[data-floor="' + d.floor + '"]' : '';
+    var key = d.do ? '' : d.chair ? '[data-chair="' + d.chair + '"]' : d.best ? '[data-best="' + d.best + '"]' : d.floor ? '[data-floor="' + d.floor + '"]' : '';
     paintPlan(); renderSlip();
     var f2 = (key && $(key, slip)) || $('input, .btn', slip); if (f2) f2.focus({ preventScroll: true });
   });
@@ -226,7 +249,9 @@
     var b = $('.ticket + p + .btn, .btn', slip); if (b) b.focus({ preventScroll: true });
   });
 
-  var pan = $('.plan-scroll'); pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) / 2; // a phone opens on the stage, not the bar
+  // the run sheet follows the next concert's real times
+  var gig = events.find(function (e) { return e.act.type === 'concert'; }), runs = $$('.runsheet b');
+  runs[3].textContent = L.clock12(gig.doors); runs[4].textContent = L.clock12(gig.start);
   applyFilter();
   choose(active ? active.eventId : (events.find(function (e) { return e.act.price.floor && L.placesLeft(e, holds) > 15; }) || events[0]).id);
 

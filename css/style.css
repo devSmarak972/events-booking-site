@@ -134,7 +134,7 @@ a { color: inherit; }
 .night select { width: 100%; min-height: 56px; padding: 0 14px; border: 3px solid var(--ink); background: var(--white); font: 800 1.4rem/1 var(--display); border-radius: 3px; }
 .night p { margin: 12px 0 0; font-weight: 500; }
 .seats-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 36px; align-items: start; }
-.pan-cue { display: none; margin: 0 0 10px; font-weight: 600; }
+.table-btn, .on-phone, .chairs { display: none; }
 .plan { position: relative; aspect-ratio: 1000/760; box-shadow: 0 26px 40px rgba(0,20,14,.5); }
 .plan-art { width: 100%; height: 100%; overflow: visible; }
 .plan-word { font: 900 30px var(--display); }
@@ -192,6 +192,7 @@ a { color: inherit; }
 .inside-stage canvas, .outside-stage canvas { z-index: 1; }
 .part { position: relative; }
 .part-day, .part-visit { margin-top: -100svh; }
+@media (min-aspect-ratio: 1/1) { .part-supper .hold { justify-content: flex-end; } }
 .hold { position: sticky; top: 0; min-height: 100svh; display: flex; align-items: center; padding: calc(var(--strip) + 16px) var(--gut) 24px; }
 .motion .part-day { height: 420vh; } .motion .part-supper { height: 320vh; } .motion .part-desk { height: 220vh; } .motion .part-visit { height: 260vh; } .motion .part-foot { height: 160vh; }
 .paper-card { position: relative; width: min(37vw, 520px); padding: 30px 32px 32px; color: var(--ink); box-shadow: 0 24px 40px rgba(20,4,8,.5); }
@@ -199,7 +200,7 @@ a { color: inherit; }
 .paper-card ol { margin: 0 0 18px; } .paper-card ol:last-child { margin: 0; }
 .paper-card ol li { position: relative; padding: 10px 12px; border-top: 2px solid #d9caa6; line-height: 1.35; }
 .paper-card li b { font: 800 1.5rem/1.1 var(--display); }
-.runsheet li { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: baseline; }
+.runsheet li { display: grid; grid-template-columns: 86px 1fr; gap: 10px; align-items: baseline; }
 .courses li b, .courses li span { display: block; }
 .paper-card li.now { background: #f3cf6a; }
 .paper-card dl { margin: 0; } .paper-card dl div { display: grid; grid-template-columns: 110px 1fr; padding: 10px 0; border-top: 2px solid #d9caa6; line-height: 1.35; } .paper-card dt { font: 800 1.35rem/1.2 var(--display); } .paper-card dd { margin: 0; }
@@ -263,7 +264,10 @@ a { color: inherit; }
   .date-btn { flex-basis: 45%; }
   .days { grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0 -8px 12px; gap: 2px; } .days button { min-height: 74px; }
   .types { gap: 8px; } .types button { padding: 6px 14px; font-size: 1.25rem; }
-  .pan-cue { display: block; } .plan-scroll { background: linear-gradient(90deg, rgba(0,20,14,.6), transparent 22px, transparent calc(100% - 22px), rgba(0,20,14,.6)); overflow-x: auto; margin: 0 calc(var(--gut) * -1); padding: 4px 16px 14px; overscroll-behavior-x: contain; } .plan { width: 880px; }
+  .on-wide { display: none; } .on-phone { display: inline; }
+  .seat { width: 5.6%; pointer-events: none; } .plan-num { display: none; } .plan-word { font-size: 50px; } .plan-small { font-size: 46px; stroke-width: 8px; }
+  .table-btn { display: grid; place-items: center; position: absolute; width: 56px; height: 52px; padding: 0; border: 0; border-radius: 50%; background: none; transform: translate(-50%, -50%); font: 900 1.05rem/1 var(--display); color: var(--ink); cursor: pointer; } .table-btn[data-table=bar] { width: 44px; height: 150px; border-radius: 10px; } .table-btn.has { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--red); }
+  .chairs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; } .chairs p { flex: 1 0 100%; margin: 0; font: 800 1.4rem/1 var(--display); } .chairs button { min-width: 48px; height: 48px; border: 2px solid var(--ink); border-radius: 3px; background: #f3cf8a; font: 900 1.3rem/1 var(--display); } .chairs button[aria-pressed=true] { background: var(--red); color: #fff; } .chairs button:disabled { background: #d9d0d6; color: #4b2f45; text-decoration: line-through; border-color: #8a7385; }
   .tickets li { padding: 20px 20px 22px 70px; }
   .seats { padding: 56px 16px 70px; }
   .wall::after { height: 52px; border-top-width: 8px; } .wall { padding-bottom: 84px; } .motion .hero { height: 400vh; } .motion .part-day { height: 360vh; } .motion .part-supper { height: 270vh; } .motion .part-visit { height: 200vh; }
